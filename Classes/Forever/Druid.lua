@@ -39,8 +39,10 @@ Druid.Weights = {
     -- Spell Power 0, as on the raid healers: MSC.GetItemScore already scores it at the Healing weight.
 
     -- BALANCE_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the DRUID_HURRICANE_FARM build's
-    -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
-    ["BALANCE_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=1.92, ["ITEM_MOD_STAMINA_SHORT"]=0.08, ["ITEM_MOD_INTELLECT_SHORT"]=0.54, ["ITEM_MOD_SPIRIT_SHORT"]=2.08, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=2.33, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=0.9, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=0.9, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=6.4 },
+    -- talents at the main farm spot, mobs 3 levels below you, its best farm gear set), 2026-11-29 Farm pass.
+    -- Gathers 6 mobs: Moonfire each, Barkskin, Hurricane back to back (no cooldown in Forever); Healing Touch and a drink
+    -- between pulls. Pushback and health bind: Stamina leads.
+    ["BALANCE_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=1.94, ["ITEM_MOD_STAMINA_SHORT"]=4.35, ["ITEM_MOD_INTELLECT_SHORT"]=0.92, ["ITEM_MOD_SPIRIT_SHORT"]=2.14, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=2.29, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=1.43, ["ITEM_MOD_ARMOR_SHORT"]=0.6, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=27.3 },
 }
 -- Old names, kept so a saved profile choice still works.
 Druid.Weights["BALANCE_BOOMKIN"] = Druid.Weights["BALANCE_RAID"]

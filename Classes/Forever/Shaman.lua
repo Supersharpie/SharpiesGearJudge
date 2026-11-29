@@ -31,17 +31,8 @@ Shaman.Weights = {
     -- Healing weight, so a raid healer's Spell Power weight is 0 (it was 2.0, which counted Spell Power twice).
     ["RESTO_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=5.22, ["ITEM_MOD_SPIRIT_SHORT"]=2.44, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=7.11, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=21.8, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
 
-    -- TANK_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the SHAMAN_TANK_FARM build's
-    -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01. Also the level-60 weights
-    -- for the Tank: Dungeon Leveling build (there is no raid tank profile).
-    ["TANK_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_STRENGTH_SHORT"]=0.23, ["ITEM_MOD_AGILITY_SHORT"]=2.91, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.12, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=1.6, ["ITEM_MOD_STAMINA_SHORT"]=2.58, ["ITEM_MOD_INTELLECT_SHORT"]=3.38, ["ITEM_MOD_SPIRIT_SHORT"]=3.55, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=3.45, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=2.14, ["ITEM_MOD_ARMOR_SHORT"]=0.51, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=2.8, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=6.4, ["ITEM_MOD_DODGE_RATING_SHORT"]=32.6, ["ITEM_MOD_PARRY_RATING_SHORT"]=32.6, ["ITEM_MOD_BLOCK_RATING_SHORT"]=31.1, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=4.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=4.0 },
-
     -- Totem-support and hybrid profiles (not modelled).
     -- Healer Spell Crit 48 at Healing 20: 1% crit is worth ~2.4 Healing.
-
-    -- ELE_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the SHAMAN_ELE_FARM build's
-    -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
-    ["ELE_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=1.51, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=0.49, ["ITEM_MOD_STAMINA_SHORT"]=1.76, ["ITEM_MOD_INTELLECT_SHORT"]=1.69, ["ITEM_MOD_SPIRIT_SHORT"]=2.33, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.75, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=1.65, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=8.2 },
 }
 -- Old names, kept so a saved profile choice still works.
 Shaman.Weights["ELE_PVE"] = Shaman.Weights["ELE_RAID"]
@@ -54,7 +45,7 @@ Shaman.Weights["ELE_PVP"] = MSC.ForeverPvPFrom({ ["ITEM_MOD_SPELL_POWER_SHORT"]=
 -- RESTO_PVP: frozen 2026-11-17 at RESTO_RAID's values (user: raid and PvP at 60 keep their own data)
 Shaman.Weights["RESTO_PVP"] = MSC.ForeverPvPFrom({ ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=2.4, ["ITEM_MOD_SPIRIT_SHORT"]=1.95, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=2.83, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=13.6, ["ITEM_MOD_STAMINA_SHORT"]=0.5 })
 -- The study-built level-60 profiles (talents already in): ApplyScalers' talent hooks skip these.
-local SIM_PROFILES = { ELE_FARM = true, TANK_FARM = true, ENH_RAID = true, ELE_RAID = true, RESTO_RAID = true, ELE_PVE = true, ENH_STORMSTRIKE = true, RESTO_DEEP = true, ELE_PVP = true, RESTO_PVP = true }
+local SIM_PROFILES = { ENH_RAID = true, ELE_RAID = true, RESTO_RAID = true, ELE_PVE = true, ENH_STORMSTRIKE = true, RESTO_DEEP = true, ELE_PVP = true, RESTO_PVP = true }
 -- With Gear for PvP on, auto-detect shows the PvP profile in place of the raid one
 -- (same weights plus the PvP model; MSC:ApplyDynamicAdjustments).
 Shaman.PvPCounterpart = { ELE_RAID = "ELE_PVP", ELE_PVE = "ELE_PVP", RESTO_RAID = "RESTO_PVP", RESTO_DEEP = "RESTO_PVP" }
@@ -84,13 +75,11 @@ Shaman.PrettyNames = {
     ["ENH_RAID"]        = L["Enhancement: Raid"],
     ["ELE_RAID"]        = L["Elemental: Raid"],
     ["RESTO_RAID"]      = L["Restoration: Raid"],
-    ["TANK_FARM"]       = L["Tank: AoE Farming"],
     ["ENH_STORMSTRIKE"] = L["Enhancement: Raid (old profile)"],
     ["ELE_PVE"]         = L["Elemental: Raid (old profile)"],
     ["RESTO_DEEP"]      = L["Restoration: Raid (old profile)"],
     ["ELE_PVP"]             = L["PvP: Elemental (Burst)"],
     ["RESTO_PVP"]           = L["PvP: Restoration Healer"],
-    ["ELE_FARM"] = L["Elemental: AoE Farming"],
 
     ["Leveling_1_10"] = Band("Leveling", 1, 10),
 }
@@ -239,9 +228,7 @@ function Shaman:GetSpec()
         return "ELE_RAID"
     end
     if Rank("RIPTIDE") > 0 then return "RESTO_RAID" end
-    -- shield tank (Anticipation with Spirit Weapons): the farming weights (no raid tank profile); before Rage of the Farseer,
-    -- which the tank build takes too (2026-10-23: it returned ENH_RAID)
-    if Rank("ANTICIPATION") >= 2 and Rank("SPIRIT_WEAPONS") > 0 then return "TANK_FARM" end
+    -- (2026-11-29 Farm pass: the shield-tank build no longer has a level-60 farm profile; it scores as Enhancement: Raid)
     if Rank("RAGE_FARSEER") > 0 then return "ENH_RAID" end
     if Rank("STORMSTRIKE") > 0 then return "ENH_RAID" end
     local ele, enh, resto = MSC.GetTabPointsSpent(1), MSC.GetTabPointsSpent(2), MSC.GetTabPointsSpent(3)
@@ -459,14 +446,11 @@ function Shaman:ApplyScalers(weights, currentSpec)
     -- [[ 1b. Tank: defense toward 440, uncrushable (from 50) ]]
     -- Shield tanks like Warriors and Paladins, but with no active block
     -- ability, so only passive block counts toward uncrushable.
-    -- (upper-cased: the level-60 farm profile is TANK_FARM, the leveling rows Leveling_Tank)
+    -- (upper-cased: the leveling rows Leveling_Tank / Leveling_TankDungeon; the retired TANK_FARM scores as ENH_RAID, so it skips this)
     local specU = currentSpec:upper()
-    if specU:find("TANK") then
-        -- AoE farming has no defense target (normal mobs can't crush), as for Warriors and Paladins
-        if not specU:find("FARM") then
-            MSC.ApplyForeverDefenseTarget(weights, activeCaps)
-            MSC.ApplyForeverUncrushable(weights, 0, activeCaps)
-        end
+    if specU:find("TANK") and not (Shaman.RetiredProfiles and Shaman.RetiredProfiles[currentSpec]) then
+        MSC.ApplyForeverDefenseTarget(weights, activeCaps)
+        MSC.ApplyForeverUncrushable(weights, 0, activeCaps)
 
         -- Spirit Weapons (Enhancement t5): without it a Shaman cannot parry.
         if Rank("SPIRIT_WEAPONS") == 0 and weights["ITEM_MOD_PARRY_RATING_SHORT"] then
@@ -577,7 +561,10 @@ Shaman.Weights["Default"] = Shaman.Weights["ENH_RAID"]
 Shaman.Weights["RESTO_TOTEM_SUPPORT"] = Shaman.Weights["RESTO_RAID"]
 Shaman.Weights["HYBRID_ELE_RESTO"] = Shaman.Weights["ELE_RAID"]
 Shaman.Weights["HYBRID_ENH_RESTO"] = Shaman.Weights["ENH_RAID"]
-Shaman.RetiredProfiles = { Default = true, RESTO_TOTEM_SUPPORT = true, HYBRID_ELE_RESTO = true, HYBRID_ENH_RESTO = true }
+-- Retired farm profiles (2026-11-29 Farm pass): ELE_FARM and TANK_FARM point at ELE_RAID and ENH_RAID so a saved choice or an alt's profile still works.
+Shaman.Weights["ELE_FARM"] = Shaman.Weights["ELE_RAID"]
+Shaman.Weights["TANK_FARM"] = Shaman.Weights["ENH_RAID"]
+Shaman.RetiredProfiles = { Default = true, RESTO_TOTEM_SUPPORT = true, HYBRID_ELE_RESTO = true, HYBRID_ENH_RESTO = true, ELE_FARM = true, TANK_FARM = true }
 -- A saved retired name scores as the sim profile it points at, so the talent hooks skip it too.
 for k in pairs(Shaman.RetiredProfiles) do SIM_PROFILES[k] = true end
 

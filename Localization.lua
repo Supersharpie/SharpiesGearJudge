@@ -58,6 +58,7 @@ L["|cff00ff00SGJ gear point:|r %s, gear power %.0f, above the %s set (%.0f): usi
 L["pre-raid"] = "pre-raid"
 L["Phase 2"] = "Phase 2"
 L["fresh level 60"] = "fresh level 60"
+L["SGJ: weapons aren't judged while a fishing pole is equipped."] = "SGJ: weapons aren't judged while a fishing pole is equipped."
 L["|cff00ff00SGJ gear point:|r %s, gear power %.0f (quest rewards %.0f, best gear %.0f): %.0f%% toward the best-gear weights"] = "|cff00ff00SGJ gear point:|r %s, gear power %.0f (quest rewards %.0f, best gear %.0f): %.0f%% toward the best-gear weights"
 L["Melee"] = "Melee"
 L["Spell"] = "Spell"
@@ -189,6 +190,7 @@ L["|cff00ccffSharpie's Gear Judge|r\n\nProfile imported successfully!\n\nYou mus
 L["|cff00FF00Sharpie's Gear Judge|r\n\nI see RestedXP is active.\n\nIt is currently showing its own gear tips.\n\nDo you want me to disable their **Item Upgrade** setting?"] = "|cff00FF00Sharpie's Gear Judge|r\n\nI see RestedXP is active.\n\nIt is currently showing its own gear tips.\n\nDo you want me to disable their **Item Upgrade** setting?"
 L["|cff00FF00Sharpie's Gear Judge|r\n\nI see Zygor Guides is active.\n\nIt adds its own 'Gear Score' to tooltips.\n\nDo you want me to disable their **Auto Gear** system?"] = "|cff00FF00Sharpie's Gear Judge|r\n\nI see Zygor Guides is active.\n\nIt adds its own 'Gear Score' to tooltips.\n\nDo you want me to disable their **Auto Gear** system?"
 L["|cff00FF00Sharpie's Gear Judge|r\n\nI see Pawn is active.\n\nFor conflict-free use, we recommend disabling **Pawn's Tooltip Upgrades** so they don't overlap with our Verdict.\n\nDisable Pawn tooltip info?"] = "|cff00FF00Sharpie's Gear Judge|r\n\nI see Pawn is active.\n\nFor conflict-free use, we recommend disabling **Pawn's Tooltip Upgrades** so they don't overlap with our Verdict.\n\nDisable Pawn tooltip info?"
+L["|cff00FF00Sharpie's Gear Judge|r\n\nI see AllClassPlan is active.\n\nIts upgrade check adds lines to item tooltips that Gear Judge reads as item stats, so some items look like big upgrades.\n\nTurn off AllClassPlan's **Upgrade check in tooltips**?"] = "|cff00FF00Sharpie's Gear Judge|r\n\nI see AllClassPlan is active.\n\nIts upgrade check adds lines to item tooltips that Gear Judge reads as item stats, so some items look like big upgrades.\n\nTurn off AllClassPlan's **Upgrade check in tooltips**?"
 
 -- =============================================================
 -- 3. TOOLTIP TEXT (Evaluator)
@@ -1836,3 +1838,13 @@ L["Damage"] = "Damage"
 L["DPM"] = "DPM"
 L["HPS"] = "HPS"
 L["HPM"] = "HPM"
+
+-- ADDED 2026-11-29: item proc channels (farm profiles). Display names, then the tooltip patterns Parse.lua ParseProcChannels reads (lower-cased line).
+L["Thorns Damage"] = "Thorns Damage"
+L["Block Damage"] = "Block Damage"
+L["Block AoE Damage"] = "Block AoE Damage"
+L["Heal When Struck"] = "Heal When Struck"
+L["when struck in combat,? inflicts (%d+) %a+ damage to the attacker"] = "when struck in combat,? inflicts (%d+) %a+ damage to the attacker"
+L["deals (%d+) %a+ damage to anyone who strikes you with a melee attack"] = "deals (%d+) %a+ damage to anyone who strikes you with a melee attack"
+L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ damage to the attacker"] = "when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ damage to the attacker"
+L["deals (%d+) to (%d+) %a+ damage every time you block"] = "deals (%d+) to (%d+) %a+ damage every time you block"

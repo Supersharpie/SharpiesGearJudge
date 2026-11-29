@@ -412,6 +412,9 @@ MSC.StatShortNames = {
     ["ITEM_MOD_ALL_RESISTANCE_SHORT"] = MSC.L["All Res"],
     ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"] = MSC.L["Feral AP"],
     ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"] = MSC.L["Ranged AP"],
+    -- item proc channels (2026-11-29, the farm profiles: Parse.lua ParseProcChannels)
+    ["MSC_THORNS_DAMAGE"] = MSC.L["Thorns Damage"], ["MSC_BLOCK_DAMAGE"] = MSC.L["Block Damage"],
+    ["MSC_THORNS_AOE"] = MSC.L["Block AoE Damage"], ["MSC_STRUCK_HEAL"] = MSC.L["Heal When Struck"],
 }
 
 function MSC.Round(num, numDecimalPlaces)
@@ -1989,6 +1992,9 @@ for _, school in ipairs({ "SHADOW", "FIRE", "FROST", "ARCANE", "NATURE", "HOLY" 
     MSC.FOREVER_API_SCHOOL_DAMAGE["ITEM_MOD_" .. school .. "_DAMAGE_DONE_SHORT"] = "ITEM_MOD_" .. school .. "_DAMAGE_SHORT"
 end
 
+-- The item proc channels (Data/Database_Forever.lua ProcChannelOverrides).
+MSC.PROC_CHANNEL_KEYS = { "MSC_THORNS_DAMAGE", "MSC_BLOCK_DAMAGE", "MSC_THORNS_AOE", "MSC_STRUCK_HEAL" }
+
 function MSC.GetRawItemStats(itemLink)
     if not itemLink then return {} end
     if MSC.StatCache[itemLink] then return MSC.StatCache[itemLink] end
@@ -2133,6 +2139,21 @@ function MSC.GetRawItemStats(itemLink)
             else
                 unmodeled[#unmodeled + 1] = p
             end
+        end
+    end
+
+    -- 4c. ITEM PROC CHANNELS (2026-11-29): Parse.lua reads thorns / block damage lines as MSC_THORNS_DAMAGE and
+    -- MSC_BLOCK_DAMAGE; an item with a Data ProcChannelOverrides entry takes the entry's four values instead (the spell
+    -- the proc really triggers, so never both), and a shield spike enchant in the link adds its block damage.
+    -- Only profiles that weight these keys (the farm profiles) score them; MSC_THORNS_AP above is unchanged.
+    if itemID then
+        local ov = MSC.ProcChannelOverrides and MSC.ProcChannelOverrides[itemID]
+        if ov then
+            for _, k in ipairs(MSC.PROC_CHANNEL_KEYS) do finalStats[k] = ov[k] end
+        end
+        local spike = MSC.ShieldSpikeEnchants and MSC.ShieldSpikeEnchants[tonumber(string_match(itemLink, "item:%-?%d+:(%-?%d*)") or "") or 0]
+        if spike then
+            for k, v in pairs(spike.stats) do finalStats[k] = (finalStats[k] or 0) + v end
         end
     end
 
@@ -2484,6 +2505,12 @@ function MSC.SolveColorMatch(gemIDs, baseLink)
     return matched
 end
 
+-- An enchant's data: MSC.EnchantDB, or a shield spike (Data ShieldSpikeEnchants: block damage only, which only the
+-- farm profiles weight), so the Enchant Mode setting treats a spike like any other enchant.
+local function EnchantDataFor(id)
+    return (MSC.EnchantDB and MSC.EnchantDB[id]) or (MSC.ShieldSpikeEnchants and MSC.ShieldSpikeEnchants[id]) or nil
+end
+
 function MSC.SafeGetItemStats(itemLink, slotId, weights, specName, globalUniques)
     if not itemLink then return {} end
 
@@ -2550,8 +2577,8 @@ function MSC.SafeGetItemStats(itemLink, slotId, weights, specName, globalUniques
         physicalEnchantID = tonumber(eid) or 0
     end
 
-    if physicalEnchantID > 0 and MSC.EnchantDB and MSC.EnchantDB[physicalEnchantID] then
-        currentEnchantData = MSC.EnchantDB[physicalEnchantID]
+    if physicalEnchantID > 0 and EnchantDataFor(physicalEnchantID) then
+        currentEnchantData = EnchantDataFor(physicalEnchantID)
     elseif baseRaw then
         currentEnchantData = InferCurrentEnchantFromDelta(derivedSlotId, rawStats, baseRaw)
     end
@@ -2584,8 +2611,8 @@ function MSC.SafeGetItemStats(itemLink, slotId, weights, specName, globalUniques
                     eqEnchantID = tonumber(eid) or 0
                 end
                 
-                if eqEnchantID > 0 and MSC.EnchantDB and MSC.EnchantDB[eqEnchantID] then
-                    local eqData = MSC.EnchantDB[eqEnchantID]
+                if eqEnchantID > 0 and EnchantDataFor(eqEnchantID) then
+                    local eqData = EnchantDataFor(eqEnchantID)
                     if eqData.stats then
                         for k, v in pairs(eqData.stats) do
                             if type(v) == "number" then finalStats[k] = (finalStats[k] or 0) + v end
@@ -2926,7 +2953,11 @@ function MSC.GetItemScore(stats, weights, specName, slotId)
             
             local w = weights[weightKey] or 0
             if weightKey == "MSC_RANGED_WEAPON_DPS" and not weights[weightKey] then w = 0.5 end   -- melee class ranged slot (above)
-            if stat == "MSC_THORNS_AP" then w = MSC.ThornsCount(specName) and (weights["ITEM_MOD_ATTACK_POWER_SHORT"] or 0) or 0 end
+            if stat == "MSC_THORNS_AP" then
+                -- A profile with its own thorns weight (MSC_THORNS_DAMAGE, the farm profiles) scores the thorns there: not twice.
+                if weights["MSC_THORNS_DAMAGE"] ~= nil then w = 0
+                else w = MSC.ThornsCount(specName) and (weights["ITEM_MOD_ATTACK_POWER_SHORT"] or 0) or 0 end
+            end
 
             -- [[ WoW Forever Stat Unifications ]]
             if MSC.IsForever then

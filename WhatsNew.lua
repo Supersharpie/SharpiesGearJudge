@@ -17,20 +17,14 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.9.4
-    { text = "Holy Paladin dungeon leveling weights: Oath of Light now lasts 60 minutes (November 25 hotfix), so mana stats count slightly less.", forever = true },
-    { text = "Talents, Hunter: the theorycraft Survival: Melee Weave (Raid) build is removed.", forever = true },
-    { text = "Leveling weights from 50: with Gear for Raiding on they slide toward your level-60 raid weights; turn it off to keep pure leveling weights until 60.", forever = true },
-    { text = "PvP leveling weights from 50 slide toward the matching level-60 PvP weights.", forever = true },
-    { text = "Holy Paladin dungeon leveling weights: heal crit now counts as Spell Crit, so Illumination and Healing Light adjust it.", forever = true },
-    { text = "Enchanters: Bind on Equip gear that is already bound to you now gets the disenchant mark, since it can't be sold or sent.", forever = true },
-    { text = "Fixed: armor of 1,000 or more (like a shield's 1,739 Armor) counted as 0; numbers with a thousands separator now read in every language.", forever = true },
-    { text = "Level-60 raid weights measured again for every spec on its new raid build; at 60 they slide with your gear from a fresh 60 to pre-raid best in slot.", forever = true },
-    { text = "Healer weights at 60: Intellect, Spirit and Mp5 count more, since a level-60 healer runs short of mana.", forever = true },
-    { text = "Talents: all 29 raid builds searched again; the 8 hidden Warrior, Rogue, Elemental and Balance raid builds are back.", forever = true },
-    { text = "Fixed: Defense on gear no longer shows as a percent in the tooltip's losses.", forever = true },
-    { text = "Roster: \"This realm and faction only\" no longer hides your other characters when the game gave no realm name for one of them.", forever = true },
-    { text = "Characters played only while the game gave no realm name keep their settings, chosen build, XP log and Lab sets once the realm name is known.", forever = true },
+    -- v3.9.5
+    { text = "Fishing: while a fishing pole is equipped, weapons aren't judged, so Equip Best Upgrade, loot alerts and the Lab's Best in Bag no longer swap your pole for a weapon." },
+    { text = "Farming profiles: the Warrior Protection and Arms, Retribution, and Shaman Elemental and Tank AoE farming profiles are removed; a saved choice now uses the matching raid profile.", forever = true },
+    { text = "Talents, Shaman: the Tank: AoE Farming build is removed; Tank: Dungeon Leveling now leads to Enhancement: Raid at 60.", forever = true },
+    { text = "AllClassPlan: its tooltip upgrade check adds lines Gear Judge read as item stats, so some items looked like big upgrades. Gear Judge now offers to turn that check off, like it does for Pawn." },
+    { text = "Farming profiles: the Frost Mage, Protection Paladin, Shadow Priest, Demonology Warlock and Hurricane Druid farming weights are redone with a new farm model that keeps pulls safe.", forever = true },
+    { text = "Protection: AoE Farming now scores thorns, damage on block, Force Reactive Disk and heal-when-struck gear such as Demon Forged Breastplate.", forever = true },
+    { text = "Talents: the five farming builds are searched again on the new farm model, and Balance: Hurricane Farming is back with the talents the November 26 hotfix renamed or removed replaced.", forever = true },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

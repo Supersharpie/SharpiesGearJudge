@@ -1,5 +1,20 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.9.5
+
+### 🔧 Farming Profiles (WoW Forever)
+- Redone with a new farm model: Frost: AoE Farming, Protection: AoE Farming, Shadow: Multi-DoT Farming, Demonology: AoE Farming and Balance: Hurricane Farming. A death now costs a long corpse run, so pulls stay under a 4% wipe chance (risky pulls were scored as a small cost); Shadow Priests and Warlocks farm in chains of 2-3 mobs; the Druid heals with Healing Touch and drinks between pulls; Frost Mages get Fingers of Frost from Blizzard; Paladins can use Seal of Light. Each build's weights are measured on the gear set it farms best with.
+  - Frost Mage: Mp5 and Spirit lead (Hp5 was the top stat by mistake: gear Hp5 counted as extra health against dying).
+  - Hurricane Druid: Stamina leads. Shadow Priest: Stamina has a floor (Vampiric Embrace keeps 3-mob chains safe in the model).
+- Protection: AoE Farming scores item procs: thorns ("when struck" damage), damage when you block, Force Reactive Disk and Skullflame Shield's AoE, health when struck (Demon Forged Breastplate, Skullflame Shield, Uther's Strength) and shield spikes. Values are the client's where the tooltip differs (Vile Protector, Unearthed Barrier; Girdle of Extracted Answers and Bandsaw Wristbands have a 5 second cooldown). Other profiles score thorns as before.
+- Removed: the Warrior Protection: AoE Farming and Arms: Two-Hander AoE Farming, Paladin Retribution: AoE Farming, and Shaman Elemental: AoE Farming and Tank: AoE Farming profiles. A saved choice or an alt's profile with one of them now scores with Protection: Raid, Arms: Raid, Retribution: Raid, Elemental: Raid or Enhancement: Raid. The Mage, Paladin Protection, Priest, Warlock and Druid farming profiles stay and are being redone.
+- A Shaman shield-tank build at 60 is no longer detected as Tank: AoE Farming; it scores as Enhancement: Raid.
+
+### 🐛 Fixed
+- AllClassPlan conflict (GitHub issue 27): AllClassPlan's "Upgrade check in tooltips" adds lines such as "Spell power: -4 vs equipped" and "Worse overall (all stats weighted): -3.7" to every item tooltip, Gear Judge's hidden scan tooltip too, where they read as the item's own stats (Robe of the Keeper, +4 Stamina, scored as a big upgrade with spell crit). The conflict check now offers to turn that option off, as it does for Pawn, RestedXP and Zygor.
+- Talent detection (WoW Forever) reads talents by the current client's spell IDs again (client 71139): Mutilate and Venom had new IDs, so on a client whose talent names differ from Gear Judge's translations a Mutilate Rogue wasn't recognized. Talents removed in the November reworks are dropped from the list.
+- With a fishing pole in your main hand, every weapon in your bags looked like a big upgrade, so Equip Best Upgrade or a loot alert could put your weapon back on mid-fishing. While a fishing pole is equipped, weapons and off-hands aren't judged: no score, no bag arrow, nothing to equip; the tooltip says so.
+
 ## 🚀 v3.9.4
 
 ### 🔧 Level-60 Raid Weights (WoW Forever)

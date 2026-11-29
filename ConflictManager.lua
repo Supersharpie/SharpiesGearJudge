@@ -70,6 +70,19 @@ StaticPopupDialogs["SGJ_DISABLE_PAWN_TIPS"] = {
     end, timeout = 0, whileDead = true, hideOnEscape = false, preferredIndex = 3,
 }
 
+-- AllClassPlan (2026-11-29, GitHub issue 27): its tooltip upgrade check adds lines like "Spell power: -4 vs equipped" and
+-- "Worse overall (all stats weighted): -3.7" to every item tooltip, Gear Judge's hidden scan tooltip too, where they read as
+-- the item's own stats. Its per-character setting AllClassPlanDB.upgradeOff (true = off) is the "Upgrade check in tooltips" box.
+StaticPopupDialogs["SGJ_DISABLE_ACP_TIPS"] = {
+    text = MSC.L["|cff00FF00Sharpie's Gear Judge|r\n\nI see AllClassPlan is active.\n\nIts upgrade check adds lines to item tooltips that Gear Judge reads as item stats, so some items look like big upgrades.\n\nTurn off AllClassPlan's **Upgrade check in tooltips**?"],
+    button1 = MSC.L["Yes, Disable & Reload"],
+    button2 = MSC.L["No, Keep Both"],
+
+    OnAccept = function()
+        if type(AllClassPlanDB) == "table" then AllClassPlanDB.upgradeOff = true; ReloadUI() end
+    end, timeout = 0, whileDead = true, hideOnEscape = false, preferredIndex = 3,
+}
+
 local function CheckForConflicts()
     if SGJ_Settings and SGJ_Settings.DisableConflictCheck then return end
 
@@ -83,7 +96,10 @@ local function CheckForConflicts()
          StaticPopup_Show("SGJ_DISABLE_ZYGOR_GEAR"); return
     end
     if C_AddOns.IsAddOnLoaded("Pawn") and PawnCommon and PawnCommon.ShowUpgradesOnTooltips ~= false then
-        StaticPopup_Show("SGJ_DISABLE_PAWN_TIPS")
+        StaticPopup_Show("SGJ_DISABLE_PAWN_TIPS"); return
+    end
+    if C_AddOns.IsAddOnLoaded("AllClassPlan") and type(AllClassPlanDB) == "table" and not AllClassPlanDB.upgradeOff then
+        StaticPopup_Show("SGJ_DISABLE_ACP_TIPS")
     end
 end
 

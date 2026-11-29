@@ -157,6 +157,20 @@ function MSC:ShouldUseFastEval(itemLink, compSlot)
     return true
 end
 
+-- A fishing pole in the main hand (2026-11-29, a CurseForge report): every weapon in the bags then looked like a big
+-- upgrade, so Equip Best Upgrade or a loot alert put the weapon back on mid-fishing. While a pole is equipped the hand
+-- slots aren't judged at all: no score, no arrow, nothing to equip.
+local POLE_CLASS, POLE_SUBCLASS = 2, 20   -- Weapon / Fishing Pole
+function MSC.FishingPoleEquipped()
+    local id = GetInventoryItemID and GetInventoryItemID("player", 16)
+    if not id then return false end
+    local _, _, _, _, _, classID, subclassID = GetItemInfoInstant(id)
+    return classID == POLE_CLASS and subclassID == POLE_SUBCLASS
+end
+function MSC.HandSlotIgnored(slot)
+    return (slot == 16 or slot == 17) and MSC.FishingPoleEquipped()
+end
+
 function MSC:EvaluateUpgradeFast(newItemLink, targetSlotID, weights, specName)
     if not newItemLink then return 0, 0 end
     if not weights then weights, specName = MSC.GetCurrentWeights() end
@@ -169,6 +183,7 @@ function MSC:EvaluateUpgradeFast(newItemLink, targetSlotID, weights, specName)
         end
     end
     if not compSlot then return 0, 0 end
+    if MSC.HandSlotIgnored(compSlot) then return 0, 0 end
 
     MSC.EquippedSlotScoreCache = MSC.EquippedSlotScoreCache or {}
     local rev = MSC.ScoringRevision or 0
@@ -561,6 +576,8 @@ function MSC:EvaluateUpgrade(newItemLink, targetSlotID, weights, specName, basel
     -- pairedFromBags (true when the other hand was filled from the bags to
     -- complete the weapon set; added last so existing callers are unaffected).
     if not newItemLink then return 0, 0, {}, {}, {} end
+    -- worn fishing pole: the hand slots aren't compared (a set built elsewhere, baselineGear, still is)
+    if not baselineGear and MSC.HandSlotIgnored(targetSlotID) then return 0, 0, {}, {}, {} end
     if not weights then weights, specName = MSC.GetCurrentWeights() end
 
     -- [[ 1. CACHE CHECK ]]

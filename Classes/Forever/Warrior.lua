@@ -37,14 +37,6 @@ Warrior.Weights = {
     -- large, so dodge, parry and Defense lead; Hit, Crit and Expertise (no Overpower here: it removes parries too, from the
     -- front) carry the threat. Stamina 3.0 here; the leveling tank rows use 2.5.
     ["PROT_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=19.7, ["ITEM_MOD_PARRY_RATING_SHORT"]=19.7, ["ITEM_MOD_BLOCK_RATING_SHORT"]=0.2, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.36, ["ITEM_MOD_ARMOR_SHORT"]=0.18, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=1.62, ["ITEM_MOD_HIT_RATING_SHORT"]=20.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=10.8, ["ITEM_MOD_AGILITY_SHORT"]=1.88, ["ITEM_MOD_STRENGTH_SHORT"]=1.11, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.47, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=2.2, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=6.43, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=47.9 },
-
-    -- PROT_AOE: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the WARRIOR_PROT_FARM build's
-    -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
-    ["PROT_AOE"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.0, ["ITEM_MOD_STRENGTH_SHORT"]=2.0, ["ITEM_MOD_AGILITY_SHORT"]=2.08, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=5.6, ["ITEM_MOD_STAMINA_SHORT"]=0.84, ["ITEM_MOD_SPIRIT_SHORT"]=1.68, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=4.85, ["ITEM_MOD_ARMOR_SHORT"]=0.11, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=13.15, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=3.47, ["ITEM_MOD_DODGE_RATING_SHORT"]=18.9, ["ITEM_MOD_PARRY_RATING_SHORT"]=18.9, ["ITEM_MOD_BLOCK_RATING_SHORT"]=12.5, ["ITEM_MOD_HIT_RATING_SHORT"]=14.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=17.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=1.0 },
-
-    -- ARMS_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the WARRIOR_2H_FARM build's
-    -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
-    ["ARMS_FARM"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_STRENGTH_SHORT"]=3.0, ["ITEM_MOD_AGILITY_SHORT"]=2.1, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=19.5, ["ITEM_MOD_STAMINA_SHORT"]=2.15, ["ITEM_MOD_SPIRIT_SHORT"]=1.46, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=5.22, ["ITEM_MOD_ARMOR_SHORT"]=0.14, ["ITEM_MOD_HIT_RATING_SHORT"]=23.3, ["ITEM_MOD_CRIT_RATING_SHORT"]=35.4 },
 }
 -- PvP profile: a copy of Arms: Raid; the PvP model (Helpers 5.10) adds Stamina, armor and burst on top
 -- and keeps hit at the player-vs-player caps. Picked by the Talents plugin's PvP build or by hand.
@@ -83,9 +75,7 @@ Warrior.PrettyNames = {
     ["FURY_2H"]   = L["Fury: Raid (Two-Hander)"],
     ["PROT_RAID"] = L["Protection: Raid"],
     ["DEEP_PROT"] = L["Protection: Raid (old profile)"],
-    ["PROT_AOE"]  = L["Protection: AoE Farming"],
     ["ARMS_PVP"]  = L["PvP: Arms (Mortal Strike)"],
-    ["ARMS_FARM"] = L["Arms: Two-Hander AoE Farming"],
 
     ["Leveling_1_10"] = Band("Leveling", 1, 10),
 }
@@ -408,8 +398,8 @@ function Warrior:ApplyScalers(weights, currentSpec)
     end
 
     -- [[ 1b. TANK CAPS: defense toward 440, uncrushable (from 50) ]]
-    -- Not for AoE farming: normal mobs can't crush, and the pack sets its own needs.
-    if isTank and currentSpec ~= "PROT_AOE" then
+    -- (2026-11-29: the AoE farming exception went with the retired PROT_AOE profile, which now scores as PROT_RAID)
+    if isTank then
         MSC.ApplyForeverDefenseTarget(weights, activeCaps)
         -- Shield Block (learned at 16): +75% block chance for 2 attacks. Crushing blows come from mobs
         -- 3+ levels above you (dungeon bosses, raids), not from questing, so solo tank rows skip it.
@@ -470,7 +460,10 @@ end
 -- Retired hand-made profiles (2026-10-27 weight check): the old names point at sim profiles so a saved choice or an
 -- alt's profile still works; MSC lists skip them (RetiredProfiles).
 Warrior.Weights["Default"] = Warrior.Weights["ARMS_RAID"]
-Warrior.RetiredProfiles = { Default = true }
+-- Retired farm profiles (2026-11-29 Farm pass): PROT_AOE and ARMS_FARM point at PROT_RAID and ARMS_RAID so a saved choice or an alt's profile still works.
+Warrior.Weights["PROT_AOE"] = Warrior.Weights["PROT_RAID"]
+Warrior.Weights["ARMS_FARM"] = Warrior.Weights["ARMS_RAID"]
+Warrior.RetiredProfiles = { Default = true, PROT_AOE = true, ARMS_FARM = true }
 
 Warrior.Profiles = {}
 for k, v in pairs(Warrior.Weights) do Warrior.Profiles[k] = v end

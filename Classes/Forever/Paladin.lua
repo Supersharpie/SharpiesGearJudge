@@ -40,13 +40,12 @@ Paladin.Weights = {
     ["PROT_DEEP"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=22.0, ["ITEM_MOD_PARRY_RATING_SHORT"]=23.1, ["ITEM_MOD_BLOCK_RATING_SHORT"]=13.4, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=3.65, ["ITEM_MOD_ARMOR_SHORT"]=0.19, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=0.85, ["ITEM_MOD_AGILITY_SHORT"]=1.98, ["ITEM_MOD_STRENGTH_SHORT"]=0.58, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.25, ["ITEM_MOD_SPELL_POWER_SHORT"]=1.15, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=1.15, ["ITEM_MOD_HIT_RATING_SHORT"]=15.6, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=6.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=6.9, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=3.5, ["ITEM_MOD_INTELLECT_SHORT"]=1.58, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.41, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=9.01, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=35.4 },
 
     -- PROT_AOE: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the PALADIN_PROT_CONSECRATOR build's
-    -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
-    ["PROT_AOE"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=3.0, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=3.0, ["ITEM_MOD_STRENGTH_SHORT"]=0.93, ["ITEM_MOD_AGILITY_SHORT"]=0.59, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=4.4, ["ITEM_MOD_STAMINA_SHORT"]=0.47, ["ITEM_MOD_INTELLECT_SHORT"]=3.94, ["ITEM_MOD_SPIRIT_SHORT"]=2.51, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=3.37, ["ITEM_MOD_ARMOR_SHORT"]=0.05, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=8.5, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=0.71, ["ITEM_MOD_DODGE_RATING_SHORT"]=3.0, ["ITEM_MOD_PARRY_RATING_SHORT"]=3.0, ["ITEM_MOD_BLOCK_RATING_SHORT"]=2.0, ["ITEM_MOD_HIT_RATING_SHORT"]=9.3, ["ITEM_MOD_CRIT_RATING_SHORT"]=8.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=0.5 },
+    -- talents at the main farm spot, mobs 3 levels below you, its best farm gear set), 2026-11-29 Farm pass.
+    -- Gathers 6-7 mobs into Consecration, Holy Shield and Hammer of the Righteous with Seal of Fury; a death costs a corpse run,
+    -- so pulls stay under a 4% wipe chance. The MSC_* keys price item procs: thorns a hit taken, damage a block, Force
+    -- Reactive Disk style AoE a block (1 s cooldown), health back a hit taken (client 71139 values, Data/Database_Forever.lua).
+    ["PROT_AOE"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=3.0, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=2.93, ["ITEM_MOD_STRENGTH_SHORT"]=1.22, ["ITEM_MOD_AGILITY_SHORT"]=1.09, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=12.5, ["ITEM_MOD_STAMINA_SHORT"]=1.29, ["ITEM_MOD_INTELLECT_SHORT"]=3.95, ["ITEM_MOD_SPIRIT_SHORT"]=1.3, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=3.3, ["ITEM_MOD_ARMOR_SHORT"]=0.16, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=7.14, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.02, ["ITEM_MOD_DODGE_RATING_SHORT"]=6.1, ["ITEM_MOD_PARRY_RATING_SHORT"]=6.1, ["ITEM_MOD_BLOCK_RATING_SHORT"]=13.5, ["ITEM_MOD_HIT_RATING_SHORT"]=12.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=13.3, ["MSC_THORNS_DAMAGE"]=13.1, ["MSC_BLOCK_DAMAGE"]=4.6, ["MSC_THORNS_AOE"]=15.4, ["MSC_STRUCK_HEAL"]=28.3, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=0.5 },
 
-
-    -- RET_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the PALADIN_RET_FARM build's
-    -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
-    ["RET_FARM"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_SPELL_POWER_SHORT"]=6.71, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=6.71, ["ITEM_MOD_STRENGTH_SHORT"]=3.0, ["ITEM_MOD_AGILITY_SHORT"]=3.31, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=19.1, ["ITEM_MOD_STAMINA_SHORT"]=2.76, ["ITEM_MOD_INTELLECT_SHORT"]=5.81, ["ITEM_MOD_SPIRIT_SHORT"]=8.32, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=9.1, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=6.01, ["ITEM_MOD_HIT_RATING_SHORT"]=44.5, ["ITEM_MOD_CRIT_RATING_SHORT"]=37.4 },
 }
 -- PvP profiles: copies of the PvE profile each build plays like; the PvP model (Helpers 5.10) adds
 -- Stamina, armor and burst on top and keeps hit at the player-vs-player caps.
@@ -66,7 +65,7 @@ Paladin.PvPProfiles = { SHOCKADIN = true, RECK_BOMB = true }
 -- Old name for Holy: Raid, kept so a saved profile choice still works.
 Paladin.Weights["HOLY_DEEP"] = Paladin.Weights["HOLY_RAID"]
 -- The simulator-built level-60 profiles (talents already in): ApplyScalers' talent hooks skip these.
-local SIM_PROFILES = { RET_FARM = true, PROT_AOE = true, RET_STANDARD = true, PROT_DEEP = true, SHOCKADIN = true, RECK_BOMB = true, RET_PVP = true }
+local SIM_PROFILES = { PROT_AOE = true, RET_STANDARD = true, PROT_DEEP = true, SHOCKADIN = true, RECK_BOMB = true, RET_PVP = true }
 -- With Gear for PvP on, auto-detect shows the PvP profile in place of the raid one
 -- (same weights plus the PvP model; MSC:ApplyDynamicAdjustments).
 Paladin.PvPCounterpart = { RET_STANDARD = "RET_PVP" }
@@ -102,7 +101,6 @@ Paladin.PrettyNames = {
     ["SHOCKADIN"]    = L["PvP: Shockadin (Burst)"],
     ["RECK_BOMB"]    = L["PvP: Reck-Bomb (One-Shot)"],
     ["RET_PVP"]      = L["PvP: Retribution"],
-    ["RET_FARM"] = L["Retribution: AoE Farming"],
 
     ["Leveling_1_10"] = Band("Leveling", 1, 10),
 }
@@ -521,7 +519,9 @@ Paladin.Relics = {
 -- Retired hand-made profiles (2026-10-27 weight check): the old names point at sim profiles so a saved choice or an
 -- alt's profile still works; MSC lists skip them (RetiredProfiles).
 Paladin.Weights["Default"] = Paladin.Weights["RET_STANDARD"]
-Paladin.RetiredProfiles = { Default = true }
+-- Retired farm profiles (2026-11-29 Farm pass): RET_FARM points at RET_STANDARD so a saved choice or an alt's profile still works.
+Paladin.Weights["RET_FARM"] = Paladin.Weights["RET_STANDARD"]
+Paladin.RetiredProfiles = { Default = true, RET_FARM = true }
 -- A saved retired name scores as the sim profile it points at, so the talent hooks skip it too.
 for k in pairs(Paladin.RetiredProfiles) do SIM_PROFILES[k] = true end
 

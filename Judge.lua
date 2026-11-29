@@ -1052,6 +1052,10 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
         
         local slotId = MSC.GetComparisonSlot(link, equipLoc, weights, specName)
         if not slotId then return end
+        if MSC.HandSlotIgnored and MSC.HandSlotIgnored(slotId) then
+            tooltip:AddLine(MSC.L["SGJ: weapons aren't judged while a fishing pole is equipped."], 0.6, 0.6, 0.6, true)
+            return
+        end
 
         -- A worn ring/trinket/dual-wield weapon: GetComparisonSlot points at
         -- the other slot of the pair (right for a copy in the bags), so score
@@ -1198,8 +1202,9 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                         if est and est.ap and est.ap >= 0.5 then
                             tooltip:AddLine(string_format(MSC.L["Proc damage estimated as about %d Attack Power"], math.floor(est.ap + 0.5)), 0.53, 0.53, 0.53, true)
                         end
-                        -- thorns count only for tanks and solo leveling (MSC.ThornsCount)
-                        if est and est.thorns and est.thorns >= 0.5 then
+                        -- thorns count only for tanks and solo leveling (MSC.ThornsCount); a profile with its own
+                        -- thorns weight (MSC_THORNS_DAMAGE, the farm profiles) scores them directly, not as AP
+                        if est and est.thorns and est.thorns >= 0.5 and weights["MSC_THORNS_DAMAGE"] == nil then
                             if MSC.ThornsCount(specName) then
                                 tooltip:AddLine(string_format(MSC.L["Thorns damage estimated as about %d Attack Power"], math.floor(est.thorns + 0.5)), 0.53, 0.53, 0.53, true)
                             else

@@ -72,6 +72,10 @@ MSC.ShortNames = {
     ["MSC_WEAPON_DPS"]                   = MSC.L["Weapon DPS"],
     ["MSC_WEAPON_DPS_MELEE"]             = MSC.L["Melee Weapon DPS"],
     ["MSC_WAND_DPS"]                     = MSC.L["Wand DPS"],
+    ["MSC_THORNS_DAMAGE"]                = MSC.L["Thorns Damage"],
+    ["MSC_BLOCK_DAMAGE"]                 = MSC.L["Block Damage"],
+    ["MSC_THORNS_AOE"]                   = MSC.L["Block AoE Damage"],
+    ["MSC_STRUCK_HEAL"]                  = MSC.L["Heal When Struck"],
 }
 
 -- Canonical stat keys: map legacy/parser variants to one internal key
@@ -742,6 +746,40 @@ end
 -- repopulating organically with confirmed Forever item IDs only, same approach
 -- as the v3.0.4 Roadmap database wipe.
 AddOverrides({})
+
+-- [[ ITEM PROC CHANNELS (2026-11-29, farm pass 3B) ]]
+-- Four item stats for the farm profiles (Paladin PROT_AOE), in the SimStudio farm model's units
+-- (models/shared/farm_gear.py PROC_OVERRIDE): a profile scores them only through its own weights, so they are worth 0 elsewhere.
+--   MSC_THORNS_DAMAGE  damage to the attacker per melee hit taken (chance procs as chance x average)
+--   MSC_BLOCK_DAMAGE   damage to the attacker per block (a proc with a cooldown as its share of blocks)
+--   MSC_THORNS_AOE     damage to every nearby enemy per block
+--   MSC_STRUCK_HEAL    health back per hit taken
+-- Parse.lua reads the plain thorns / block lines; the items below use the spell each proc really triggers in client
+-- 71139 instead (the tooltip is wrong or doesn't parse), and their entry replaces the parsed values (never both).
+local PROC_BLOCKS_S, PROC_BLOCK_SHARE = 0.6, 0.3  -- a Protection farmer's blocks a second on a 5-mob pack; blocks per hit taken
+local function ProcCdShare(cd) return math.min(1, 1 / (cd * PROC_BLOCKS_S)) end
+MSC.ProcCdShare = ProcCdShare
+MSC.ProcChannelOverrides = {
+    [12628]  = { MSC_STRUCK_HEAL = 0.03 * 240 },                     -- Demon Forged Breastplate: 3% when struck, 240 life over 4 sec
+    [11302]  = { MSC_STRUCK_HEAL = 0.02 * 216 },                     -- Uther's Strength: 2% when struck, 216 absorb
+    [1168]   = { MSC_STRUCK_HEAL = 0.03 * 270, MSC_THORNS_AOE = 0.02 * 115 / PROC_BLOCK_SHARE }, -- Skullflame Shield: 3% leech 270; 2% Flamestrike 90-140 as its per-block equivalent
+    [18168]  = { MSC_THORNS_AOE = 30 },                              -- Force Reactive Disk: 25-35 Nature to all nearby a block (the model applies its 1 s cooldown)
+    [7747]   = { MSC_THORNS_DAMAGE = 0.05 * 93 },                    -- Vile Protector: 5% for 70-116 (the tooltip says 105-175)
+    [286982] = { MSC_BLOCK_DAMAGE = 15 },                            -- Unearthed Barrier: 4-26 a block (the tooltip says 6-38), no cooldown
+    [276742] = { MSC_BLOCK_DAMAGE = 25 * ProcCdShare(5) },           -- Girdle of Extracted Answers: 20-30 a block, 5 sec cooldown
+    [273293] = { MSC_BLOCK_DAMAGE = 6 * ProcCdShare(5) },            -- Bandsaw Wristbands: 5-7 a block, 5 sec cooldown
+    [11669]  = { MSC_THORNS_DAMAGE = 3 },                            -- Naglering: 3 Arcane to the attacker
+    [18815]  = { MSC_THORNS_DAMAGE = 13 },                           -- Essence of the Pure Flame: 13 Fire to the attacker
+    [228175] = {},                                                   -- Libram of Holy Alacrity: nothing for the farm
+}
+-- Shield spikes (enchant ID -> its block damage: the average of the triggered spell, 5 sec cooldown). The enchant's
+-- tooltip line ("Thorium Spike (20-30)") is not read: the enchant ID in the item link is, in every language.
+-- spell: the spike item's spell, so the game names the enchant in the player's language.
+MSC.ShieldSpikeEnchants = {
+    [43]   = { name = "Iron Shield Spike",    spell = 7216,  stats = { MSC_BLOCK_DAMAGE = 10 * ProcCdShare(5) } }, -- Iron Spike (8-12)
+    [463]  = { name = "Mithril Shield Spike", spell = 9781,  stats = { MSC_BLOCK_DAMAGE = 18 * ProcCdShare(5) } }, -- Mithril Spike (16-20)
+    [1704] = { name = "Thorium Shield Spike", spell = 16623, stats = { MSC_BLOCK_DAMAGE = 25 * ProcCdShare(5) } }, -- Thorium Spike (20-30)
+}
 
 -- [[ PVP UTILITY OVERRIDES ]]
 local function AddPvPTrinkets()

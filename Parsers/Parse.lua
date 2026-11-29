@@ -965,6 +965,32 @@ local function TryEquipPattern(pat, cleanText, text, outputStats, outputProcs)
     return false
 end
 
+-- [[ ITEM PROC CHANNELS (2026-11-29) ]]
+-- Thorns and block damage in the farm model's units (Data/Database_Forever.lua ProcChannelOverrides): MSC_THORNS_DAMAGE
+-- per melee hit taken, MSC_BLOCK_DAMAGE per block. Only these four wordings, as the model reads them; an item with an
+-- override entry gets the override instead (Helpers GetRawItemStats). Extra stats only: the line still goes on through
+-- the parser below as before (the "When struck" damage still becomes MSC_THORNS_AP).
+local procChannelPatterns
+local function ParseProcChannels(cleanText, outputStats)
+    if not outputStats then return end
+    if not procChannelPatterns then
+        procChannelPatterns = {
+            { p = MSC.L["when struck in combat,? inflicts (%d+) %a+ damage to the attacker"], key = "MSC_THORNS_DAMAGE", f = function(a) return a end },
+            { p = MSC.L["deals (%d+) %a+ damage to anyone who strikes you with a melee attack"], key = "MSC_THORNS_DAMAGE", f = function(a) return a end },
+            { p = MSC.L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ damage to the attacker"], key = "MSC_THORNS_DAMAGE",
+              f = function(c, a, b) return (b and c / 100 * (a + b) / 2) or nil end },
+            { p = MSC.L["deals (%d+) to (%d+) %a+ damage every time you block"], key = "MSC_BLOCK_DAMAGE", f = function(a, b) return b and (a + b) / 2 or nil end },
+        }
+    end
+    for _, pat in ipairs(procChannelPatterns) do
+        local m1, m2, m3 = string_match(cleanText, pat.p)
+        if m1 then
+            local v = pat.f(ScanNum(m1), m2 and ScanNum(m2), m3 and ScanNum(m3))
+            if v and v > 0 then outputStats[pat.key] = (outputStats[pat.key] or 0) + v end
+        end
+    end
+end
+
 function MSC.Scanner.ParseEquipLine(text, outputStats, outputProcs)
     text = StripEquipPrefix(text) or text
     if type(text) == "string" then text = string_gsub(text, "\194\160", " ") end
@@ -975,6 +1001,7 @@ function MSC.Scanner.ParseEquipLine(text, outputStats, outputProcs)
     local cleanText = string_gsub(string_gsub(string_gsub(string_gsub(string_lower(text), "|c%x%x%x%x%x%x%x%x", ""), "|r", ""), "\n", " "), MSC.L["^equip: "], "")
     cleanText = string_gsub(string_gsub(cleanText, "%s+", " "), MSC.L["^%s*equip:%s*"], "")
     if ParseNegated(cleanText, function(t, o) MSC.Scanner.ParseEquipLine(t, o, nil) end, outputStats) then return end
+    ParseProcChannels(cleanText, outputStats)
 
     -- [[ PROCS & BUFFS ESCAPE HATCH ]]
     -- Prevents temporary buffs from being read as permanent passive stats.

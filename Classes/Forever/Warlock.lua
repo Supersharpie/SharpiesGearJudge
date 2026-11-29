@@ -21,9 +21,11 @@ Warlock.Weights = {
     -- Destruction: Raid (Ruin with Pandemic: the Imp sacrificed). About 23% behind Demonology.
     ["DESTRO_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=1.78, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.22, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=18.0, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=18.1, ["ITEM_MOD_INTELLECT_SHORT"]=0.59, ["ITEM_MOD_SPIRIT_SHORT"]=0.25, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.45, ["ITEM_MOD_STAMINA_SHORT"]=0.3 },
     -- DEMO_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the WARLOCK_DEMO_FARM build's
-    -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
+    -- talents at the main farm spot, mobs 3 levels below you, its best farm gear set), 2026-11-29 Farm pass.
+    -- Chains of 2-3 mobs: the Voidwalker holds one with Torment, Hellfire or DoTs on the others, Drain Life and Shadow Bolt
+    -- to finish, 3 when Suffering is ready. Mana binds; Hit is worth something only up to 1% (10 rating) against mobs 3 below.
     -- Tempered (user): Intellect / Spirit / Mp5 / Stamina at most 3x Spell Power, Stamina at least 1x, Hit / Crit at most 25.
-    ["DEMO_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_STAMINA_SHORT"]=4.48, ["ITEM_MOD_INTELLECT_SHORT"]=3.48, ["ITEM_MOD_SPIRIT_SHORT"]=4.45, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.53, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=1.73, ["ITEM_MOD_ARMOR_SHORT"]=0.42, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=25.0, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.0 },
+    ["DEMO_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.93, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=0.64, ["ITEM_MOD_STAMINA_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=1.62, ["ITEM_MOD_SPIRIT_SHORT"]=0.27, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.65, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=0.08, ["ITEM_MOD_ARMOR_SHORT"]=0.01, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=16.0, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.0 },
 
 }
 -- PvP profiles: copies of the PvE profile each build plays like; the PvP model (Helpers 5.10) adds

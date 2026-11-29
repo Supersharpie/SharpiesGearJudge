@@ -12,17 +12,17 @@ Unlike addons that give items static points (e.g. "Hit = 10 pts"), SGJ understan
 
 Every build and its stat weights have been re-measured on **real gear** picked from the current items, in place of an older gear estimate: leveling builds on quest rewards and dungeon gear, raid builds from a fresh level 60 (the best leveling gear) to pre-raid best in slot.
 
-| Class | Solo leveling | Dungeon leveling | PvP leveling | Raid (60) |
-|---|---|---|---|---|
-| Warrior | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
-| Rogue | ✅ Done (3.4.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
-| Hunter | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
-| Paladin | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
-| Mage | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
-| Warlock | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
-| Priest | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
-| Shaman | ✅ Done (3.4.3) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
-| Druid | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) |
+| Class | Solo leveling | Dungeon leveling | PvP leveling | Raid (60) | Farming (60) |
+|---|---|---|---|---|---|
+| Warrior | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | — |
+| Rogue | ✅ Done (3.4.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | — |
+| Hunter | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | — |
+| Paladin | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Mage | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Warlock | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Priest | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Shaman | ✅ Done (3.4.3) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | — |
+| Druid | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
 
 ✅ done on real gear (raid: up to pre-raid gear, **Experimental** until tried at 60) · 🔄 in progress · ⏳ planned. Raid gear past pre-raid comes once the raids open.
 
@@ -35,6 +35,15 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 > Covers Gear Judge and its plugins (Talents, Roster, Roadmap, Laboratory, XP). Plugin changes start with the plugin's name, and each heading lists the plugin versions released with it.
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
+
+### 3.9.5 (Talents 1.4.12, Laboratory 3.1.6)
+
+- **Farming profiles:** the Warrior Protection and Arms, Retribution, and Shaman Elemental and Tank AoE farming profiles are removed; a saved choice uses the matching raid profile.
+- **Talents, Shaman:** the Tank: AoE Farming build is removed; Tank: Dungeon Leveling leads to Enhancement: Raid at 60.
+- **Fixed (fishing):** while a fishing pole is equipped, weapons aren't judged, so Equip Best Upgrade, loot alerts and the Lab's Best in Bag no longer swap your pole for a weapon.
+- **AllClassPlan:** its tooltip upgrade check adds lines Gear Judge read as item stats; Gear Judge now offers to turn that check off, like it does for Pawn.
+- **Farming profiles:** the Frost Mage, Protection Paladin, Shadow Priest, Demonology Warlock and Hurricane Druid farming weights and builds are redone with a new farm model.
+- **Protection: AoE Farming:** thorns, damage on block, Force Reactive Disk and heal-when-struck gear now count.
 
 ### 3.9.4 (Talents 1.4.11, Roster 1.2.3, Laboratory 3.1.5, XP 1.1.9)
 
@@ -395,7 +404,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.9.4 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.9.5 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!
