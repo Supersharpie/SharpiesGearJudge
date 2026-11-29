@@ -754,6 +754,32 @@ function MSC.Scanner.NormalizeQuotes(text)
     return (string_gsub(string_gsub(text, "\226\128\153", "'"), "\226\128\152", "'"))
 end
 
+-- Thousands separators (2026-11-29, Putridus Wall "1,739 Armor" scored 0): the client groups large numbers with the
+-- locale's LARGE_NUMBER_SEPERATOR ("," enUS, "." deDE, a space or no-break space frFR / ruRU), so the stat patterns
+-- read "1" or nothing. Drop the separator only between a digit and exactly three digits that end the number, so
+-- decimals ("Speed 2,60", "2.60") stay as they are.
+local THOUSANDS_SEPS
+local function ThousandsSeps()
+    if THOUSANDS_SEPS then return THOUSANDS_SEPS end
+    local sep = (type(LARGE_NUMBER_SEPERATOR) == "string" and LARGE_NUMBER_SEPERATOR ~= "") and LARGE_NUMBER_SEPERATOR or ","
+    local list = { sep }
+    if sep == " " or sep == "\194\160" or sep == "\226\128\175" then list = { " ", "\194\160", "\226\128\175" } end
+    THOUSANDS_SEPS = {}
+    for i, s in ipairs(list) do
+        THOUSANDS_SEPS[i] = "(%d)" .. string_gsub(s, "(%W)", "%%%1") .. "(%d%d%d)%f[%D]"
+    end
+    return THOUSANDS_SEPS
+end
+
+function MSC.Scanner.StripThousands(text)
+    if type(text) ~= "string" or not string_find(text, "%d") then return text end
+    for _, pat in ipairs(ThousandsSeps()) do
+        local n
+        repeat text, n = string_gsub(text, pat, "%1%2") until n == 0   -- "1,234,567" needs two passes
+    end
+    return text
+end
+
 -- The client's own "Equip:" prefix (2026-11-17, GitHub issue 23): frFR prints "Équipé :" with a capital É that
 -- string.lower can't lower and a no-break space before the colon, ptBR "Equipado:", ruRU "Если на персонаже:" and zhTW
 -- a full-width colon, so the translated L["equip"] keys missed them and the prefix stayed on the line.
@@ -1295,6 +1321,7 @@ function MSC.Scanner.Scan(itemLink)
             fullText = fullText .. " " .. rightText
         end
         fullText = MSC.Scanner.NormalizeQuotes(fullText)
+        fullText = MSC.Scanner.StripThousands(fullText)
 
         if fullText ~= "" then
             local type = MSC.Scanner.ClassifyLine(fullText)

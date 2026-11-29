@@ -147,7 +147,7 @@ SlashCmdList["SHARPIESGEARJUDGE"] = function(msg)
         local def = MSC.GetForeverDefenseTarget and MSC.GetForeverDefenseTarget()
         print(string.format(MSC.L["|cff00ff00SGJ:|r raid blend %.0f%%, defense %d, defense target %s"], (MSC.GetRaidBlend() or 0) * 100, MSC:GetPlayerStat("DEFENSE"), def and string.format("%d", def) or MSC.L["none below 50"]))
     elseif cmd == "gearpoint" and MSC.GearPointBlend then
-        -- Where the profile's weights sit between its pre-raid and Tier 1 gear points (WoW Forever).
+        -- Where the profile's weights sit between its gear points (WoW Forever: fresh level 60 and pre-raid since 3.9.4).
         local _, spec = MSC.GetCurrentWeights()
         local cls = MSC.CurrentClass
         local raw = cls and cls.Weights and spec and cls.Weights[spec]
@@ -174,9 +174,9 @@ SlashCmdList["SHARPIESGEARJUDGE"] = function(msg)
             local _, f, power, a, b = MSC.GearPointBlend(raw)
             if not power then
                 print(MSC.L["|cff00ff00SGJ gear point:|r your gear isn't read yet, try again in a moment"])
-            elseif MSC.IsEra then
-                -- Era: the raid tiers the gear sits between (labels from GearPoints_Era.lua)
-                local TIER = { pre = MSC.L["pre-raid"], P2 = MSC.L["Phase 2"] }
+            elseif MSC.IsEra or not gp.t1 then
+                -- Era, and Forever's named steps (2026-11-29: fresh60 -> pre): the sets the gear sits between
+                local TIER = { pre = MSC.L["pre-raid"], P2 = MSC.L["Phase 2"], fresh60 = MSC.L["fresh level 60"] }
                 if a == b then
                     -- outside the measured sets: the weights hold at the nearest one
                     local msg = power < a.power and "|cff00ff00SGJ gear point:|r %s, gear power %.0f, below the %s set (%.0f): using that set's weights"
@@ -1472,7 +1472,10 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                         -- the value already is the percent, so show it with "%" and skip the
                         -- rating conversion (it printed "(0.01%)" for Intellect's 0.15% crit).
                         local eraPct = MSC.IsEra and not d.label and ERA_PERCENT_STATS[d.key]
-                        if MSC.GetRatingPercent and not d.label and not MSC.IsEra then
+                        -- Forever's Defense and weapon skill on gear are skill points, not a rating: no "(%)" (2026-11-29,
+                        -- a +5 Defense shield showed "Defense (5.00%)")
+                        local skillPts = MSC.IsForever and (d.key == "ITEM_MOD_DEFENSE_SKILL_RATING_SHORT" or d.key == "ITEM_MOD_WEAPON_SKILL_RATING_SHORT")
+                        if MSC.GetRatingPercent and not d.label and not MSC.IsEra and not skillPts then
                              local percentVal = MSC:GetRatingPercent(d.key, math_abs(d.val), level)
                              if percentVal and percentVal > 0.01 then
                                  name = name .. string_format(" |cff888888(%.2f%%)|r", percentVal)

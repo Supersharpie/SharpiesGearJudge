@@ -8,23 +8,22 @@ Priest.Name = "PRIEST"
 Priest.Weights = {
     -- Fallback before a spec is known (healer). Spell Power 0: MSC.GetItemScore already scores an item's
     -- Spell Power at the Healing weight, so 20 here counted it twice.
-    -- The level-60 profiles (study/priest2, 2026-10-03; NOTES.md there has the numbers). Spell Power / Healing sit at
-    -- 2.0; Hit and Crit per 1%. Each was worked out with its build's own talents, so ApplyScalers' talent hooks skip them.
-    -- Shadow: Raid comes from the wowsims Forever sim (Shadow 538 DPS against Smite's 315-375; re-run 2026-10-13 with
-    -- Twin Disciplines on Mind Flay and Shadow Word: Death and Shadowform's crit bonus on Shadow Word: Death, the
-    -- forever-bugs #322/#328 fixes). Spirit and Mp5 come out at almost nothing there (the fight never runs a Shadow
+    -- Level-60 raid profiles: SimStudio raid pass (2026-11-29, wowsims Forever sim on the 71139 client, level-63 boss, raid
+    -- buffs, each build's own talents, so ApplyScalers' talent hooks skip them). These are the fresh level-60 weights (the
+    -- level-59 best leveling kit); GearPoints.lua slides them to the pre-raid best-in-slot weights as your gear improves.
+    -- Spell Power / Healing sit at 2.0; Hit and Crit per 1%.
+    -- Shadow: Raid (Shadow 32 / Discipline 19). Spirit and Mp5 come out at almost nothing (the fight never runs a Shadow
     -- priest dry); Intellect is its crit and a little mana.
-    ["SHADOW_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=21.1, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=23.0, ["ITEM_MOD_INTELLECT_SHORT"]=0.46, ["ITEM_MOD_STAMINA_SHORT"]=0.1 },
+    ["SHADOW_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=21.8, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=24.4, ["ITEM_MOD_INTELLECT_SHORT"]=0.49, ["ITEM_MOD_STAMINA_SHORT"]=0.1 },
     -- The healer profiles come from our healing model (the sim can't heal): a raid fight's healing done with the mana you
-    -- have, casting lower ranks where they save mana. Holy: Raid (Spiritual Guidance and Prayer of Mending) leans on Spirit
-    -- and Mp5; its crit came out at ~2.5 in the model, which misses Inspiration and Holy's crit talents, so it is set at 7.
+    -- have, casting lower ranks where they save mana. Holy: Raid (Spiritual Guidance and Prayer of Mending) leans on Mp5 and
+    -- Intellect: Spirit regenerates less past the first 50 points, so a level-60 healer runs short. Crit is the model's own value.
     -- Spell Power is the damage value only: an item's Spell Power also heals, and MSC.GetItemScore adds that at the
     -- Healing weight, so a raid healer's Spell Power weight is 0 (it was 2.0, which counted Spell Power twice).
-    ["HOLY_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=2.34, ["ITEM_MOD_SPIRIT_SHORT"]=2.73, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=3.16, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=7.0, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
-    -- Discipline: Raid (Penance, Divine Aegis and Power Infusion, 32/19): crits shield through Divine Aegis, so Crit leads.
-    -- Client 70291 cut Penance (spell power coefficient .285 -> .19, higher mana costs): the mana stats count a little
-    -- more (study/priest2/penance_70291.js).
-    ["DISC_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=2.79, ["ITEM_MOD_SPIRIT_SHORT"]=2.4, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=3.49, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=14.7, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
+    ["HOLY_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=3.61, ["ITEM_MOD_SPIRIT_SHORT"]=2.2, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=4.77, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=14.6, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
+    -- Discipline: Raid (Penance, Divine Aegis and Power Infusion): crits shield through Divine Aegis, so Crit leads, and the
+    -- mana stats count about twice what they did before Spirit's regeneration changed.
+    ["DISC_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=5.51, ["ITEM_MOD_SPIRIT_SHORT"]=2.47, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=7.2, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=18.4, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
     -- SHADOW_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the PRIEST_SHADOW_FARM build's
     -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
     -- Tempered (user): Intellect / Spirit / Mp5 / Stamina at most 3x Spell Power, Stamina at least 1x, Hit / Crit at most 25.

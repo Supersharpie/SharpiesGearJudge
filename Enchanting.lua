@@ -339,18 +339,53 @@ function E.ShowDisenchant()
     return E.IsEnchanter()
 end
 
--- BoE items (bind type 2) are left alone unless the "include BoE" option is on: they can sell. (A BoE item
--- that was worn once is bound, but the link can't tell; those stay unmarked too.)
-function E.SafeToDisenchant(link)
+-- Is the item in this bag slot bound to you? nil when the client can't tell.
+local function IsBoundAt(bag, slot)
+    if C_Container and C_Container.GetContainerItemInfo then
+        local ok, info = pcall(C_Container.GetContainerItemInfo, bag, slot)
+        if ok and type(info) == "table" and info.isBound ~= nil then return info.isBound and true or false end
+    end
+    if C_Item and C_Item.IsBound and ItemLocation and ItemLocation.CreateFromBagAndSlot then
+        local ok, bound = pcall(function() return C_Item.IsBound(ItemLocation:CreateFromBagAndSlot(bag, slot)) end)
+        if ok and bound ~= nil then return bound and true or false end
+    end
+    return nil
+end
+
+-- Is your copy of a Bind on Equip item already bound? Its own bag slot when known, else any copy in your bags.
+local function BoundCopy(link, bag, slot)
+    if bag and slot then return IsBoundAt(bag, slot) == true end
+    local getLink = (C_Container and C_Container.GetContainerItemLink) or GetContainerItemLink
+    local numSlots = (C_Container and C_Container.GetContainerNumSlots) or GetContainerNumSlots
+    if not getLink or not numSlots then return false end
+    for b = 0, NUM_BAG_SLOTS or 4 do
+        for s = 1, numSlots(b) or 0 do
+            if getLink(b, s) == link and IsBoundAt(b, s) then return true end
+        end
+    end
+    return false
+end
+
+-- BoE items (bind type 2) are left alone unless the "include BoE" option is on: they can sell. A BoE copy that is
+-- already bound (worn once, or crafted bound) can't sell, so it counts as soulbound (2026-11-28, in game: crafted Brown
+-- Linen Pants, Soulbound in the bags, kept the red arrow). bag, slot: the copy's bag slot, when the caller knows it;
+-- bound: true / false when the caller already knows (a tooltip's Soulbound line), nil to look it up.
+function E.SafeToDisenchant(link, bag, slot, bound)
     if not link or not E.ShowDisenchant() then return false end
-    local v = deCache[link]
-    if v ~= nil then return v end
     local _, _, quality, _, _, _, _, _, equipLoc, _, _, classID, _, bindType = GetItemInfo(link)
     if not quality then return false end   -- not loaded yet: asked again on the next bag update
+    if bindType == 2 and not (SGJ_Settings and SGJ_Settings.DisenchantBoE) then
+        if bound == nil then bound = BoundCopy(link, bag, slot) end
+        if not bound then return false end
+        bindType = 1   -- bound: it can't reach an alt either
+    end
+    local key = bindType == 1 and bound and (link .. "#bound") or link
+    local v = deCache[key]
+    if v ~= nil then return v end
     v = false
     if quality >= 2 and quality <= 4 and (classID == 2 or classID == 4) and equipLoc and equipLoc ~= ""
         and equipLoc ~= "INVTYPE_NON_EQUIP" and equipLoc ~= "INVTYPE_BAG" and equipLoc ~= "INVTYPE_TABARD"
-        and equipLoc ~= "INVTYPE_BODY" and (bindType ~= 2 or (SGJ_Settings and SGJ_Settings.DisenchantBoE)) then
+        and equipLoc ~= "INVTYPE_BODY" then
         v = true
         local weights, specName = MSC.GetCurrentWeights()
         if weights and MSC.IsItemUsable(link) then
@@ -380,7 +415,7 @@ function E.SafeToDisenchant(link)
             if ok and type(ups) == "table" and #ups > 0 then v = false end
         end
     end
-    deCache[link] = v
+    deCache[key] = v
     return v
 end
 
@@ -429,7 +464,9 @@ E.IsWorn = IsWorn
 function E.AddDisenchantLine(tip, link)
     if not tip or not link or not E.ShowDisenchant() then return false end
     if IsWorn(link) then return false end
-    if not E.SafeToDisenchant(link) then return false end
+    -- the game's own Soulbound line tells whether this copy is bound (nil without one: then the bags are asked)
+    local bound = (ITEM_SOULBOUND and HasLine(tip, ITEM_SOULBOUND)) or nil
+    if not E.SafeToDisenchant(link, nil, nil, bound) then return false end
     local text = L["Safe to disenchant: no upgrade for you, your off-specs or your alts."]
     if HasLine(tip, text) then return false end
     if MSC.Rich and MSC.Rich.On(tip) then MSC.Rich.Hint(tip, text) else tip:AddLine(text, 0.6, 0.8, 1, true) end

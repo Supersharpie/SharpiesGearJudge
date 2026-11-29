@@ -34,10 +34,24 @@ We're re-measuring every leveling build and its stat weights on **real leveling 
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.9.4 (Talents 1.4.11, Roster 1.2.3, Laboratory 3.1.5, XP 1.1.9)
+
+- **Raid weights (60):** every raid profile measured again on its new raid build; at 60 the weights slide with your gear from a fresh level 60 to pre-raid best in slot. Healers' mana stats count more.
+- **Talents, raid builds:** all 29 searched again; the Warrior, Rogue, Elemental and Balance raid builds are back.
+- **Fixed:** Defense on gear no longer shows as a percent in the tooltip's losses.
+- **Fixed (Roster):** "This realm and faction only" no longer hides your other characters when the game gave no realm name for one of them.
+- **Fixed:** characters played only while the game gave no realm name keep their settings, chosen build, XP log and Lab sets once the realm name is known.
+- **Talents, Hunter:** the theorycraft Survival: Melee Weave (Raid) build is removed.
+- **Leveling weights 50-59:** with Gear for Raiding on, solo and dungeon weights slide toward your level-60 raid weights from 50; with it off they stay pure leveling weights until 60. PvP leveling weights slide toward the matching level-60 PvP weights.
+- **Fixed (enchanters):** Bind on Equip gear that is already bound to you now gets the disenchant mark.
+- **Fixed:** armor of 1,000 or more (like 1,739 Armor on a shield) counted as 0; thousands separators now read in every language.
+- **Paladin weights:** Holy dungeon leveling weights count heal crit as Spell Crit, so Illumination and Healing Light adjust it.
+- **Paladin weights:** Oath of Light now lasts 60 minutes (November 25 hotfix), so mana stats count slightly less on the Holy dungeon leveling weights.
+
 ### 3.9.3 (Talents 1.4.10)
 
-- **Talents, Mage:** the AoE model is reworked (Permafrost, Frost Nova cycles, Ice Barrier, Cone of Cold, Ice Block). Frost: AoE Leveling and Frost: AoE PvP Leveling take their points in a better order, 6-10% faster; Arcane: AoE Leveling and Arcane: AoE PvP Leveling are retired (about 47% slower).
-- **Mage weights:** AoE leveling weights follow the new model and talent orders.
+- **Talents, Mage:** the AoE model is reworked (Permafrost, Frost Nova cycles, Ice Barrier, Cone of Cold, Ice Block). Frost: AoE Leveling and Frost: AoE PvP Leveling take their points in a better order, 6-10% faster; Arcane: AoE Leveling and Arcane: AoE PvP Leveling are retired (about 47% slower). Frost: AoE Leveling's notes add Arcane Missiles at 10-15 and 19 and optional Flamestrike pulls at 16-18.
+- **Mage weights:** AoE leveling weights follow the new model and talent orders, with Hp5 capped (it had reached 70 at level 34).
 
 ### 3.9.2 (Talents 1.4.9, Roadmap 3.4.2, Roster 1.2.2)
 
@@ -248,7 +262,7 @@ Your active profile, your cap rings (hit, defense and the like, picked for your 
 | `/sgj pvp`              | Toggle **Gear for PvP** (WoW Forever)                               |
 | `/sgj jc`               | Toggle Jewelcrafter gem evaluation (TBC)                            |
 | `/sgj hitcheck`         | Show your hit, where it comes from, and your targets (WoW Forever)  |
-| `/sgj gearpoint`        | Show where your gear sits between pre-raid and Tier 1 (WoW Forever) |
+| `/sgj gearpoint`        | Show where your gear sits between your gear points (WoW Forever: fresh level 60 and pre-raid) |
 | `/sgj talents`          | Show the talents Gear Judge reads and the profile it picks          |
 | `/sgj dualspec`         | Show what Gear Judge reads for each spec                            |
 | `/sgj realm`            | Show what the PvP realm check reads                                 |
@@ -379,7 +393,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.9.3 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.9.4 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

@@ -17,9 +17,20 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.9.3
-    { text = "Talents, Mage: the AoE model is reworked (Permafrost, Frost Nova cycles, Ice Barrier, Cone of Cold, Ice Block). Frost: AoE Leveling and Frost: AoE PvP Leveling take their points in a better order, 6-10% faster; the two Arcane AoE builds are retired.", forever = true },
-    { text = "Mage AoE leveling weights follow the new model and talent orders.", forever = true },
+    -- v3.9.4
+    { text = "Holy Paladin dungeon leveling weights: Oath of Light now lasts 60 minutes (November 25 hotfix), so mana stats count slightly less.", forever = true },
+    { text = "Talents, Hunter: the theorycraft Survival: Melee Weave (Raid) build is removed.", forever = true },
+    { text = "Leveling weights from 50: with Gear for Raiding on they slide toward your level-60 raid weights; turn it off to keep pure leveling weights until 60.", forever = true },
+    { text = "PvP leveling weights from 50 slide toward the matching level-60 PvP weights.", forever = true },
+    { text = "Holy Paladin dungeon leveling weights: heal crit now counts as Spell Crit, so Illumination and Healing Light adjust it.", forever = true },
+    { text = "Enchanters: Bind on Equip gear that is already bound to you now gets the disenchant mark, since it can't be sold or sent.", forever = true },
+    { text = "Fixed: armor of 1,000 or more (like a shield's 1,739 Armor) counted as 0; numbers with a thousands separator now read in every language.", forever = true },
+    { text = "Level-60 raid weights measured again for every spec on its new raid build; at 60 they slide with your gear from a fresh 60 to pre-raid best in slot.", forever = true },
+    { text = "Healer weights at 60: Intellect, Spirit and Mp5 count more, since a level-60 healer runs short of mana.", forever = true },
+    { text = "Talents: all 29 raid builds searched again; the 8 hidden Warrior, Rogue, Elemental and Balance raid builds are back.", forever = true },
+    { text = "Fixed: Defense on gear no longer shows as a percent in the tooltip's losses.", forever = true },
+    { text = "Roster: \"This realm and faction only\" no longer hides your other characters when the game gave no realm name for one of them.", forever = true },
+    { text = "Characters played only while the game gave no realm name keep their settings, chosen build, XP log and Lab sets once the realm name is known.", forever = true },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

@@ -21,18 +21,17 @@ Hunter.Name = "HUNTER"
 -- (Survival/Nightfall/Leveling_Melee) = 1 (melee AP) + premium.
 Hunter.Weights = {
 
-    -- The raid profiles come from the wowsims Forever sim (study/hunter2, 2026-10-03; re-run 2026-10-08 from
-    -- SharpiesGearJudge-SimStudio after upstream reworked Summon Hawk and the Marksmanship rotation), run with each
-    -- build's own talents, so ApplyScalers' talent hooks skip them. Ranged Attack Power sits at 1.5; "+Attack
-    -- Power" on items counts for both melee and ranged, so it carries the same weight.
-    -- Beast Mastery: Raid (BM 35 / MM 16 with Summon Hawk, level-63 boss, raid buffs). Hawks on cooldown cost
-    -- mana and Careful Aim turns all of your Intellect into Attack Power, so Intellect ranks above Agility; the
-    -- reworked hawks leave more mana than before, so Mp5 counts less and Hit more.
-    ["BM_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=4.61, ["ITEM_MOD_INTELLECT_SHORT"]=2.17, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.4, ["ITEM_MOD_HIT_RATING_SHORT"]=63.4, ["ITEM_MOD_CRIT_RATING_SHORT"]=62.8, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=11.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
-    -- Marksmanship: Raid (Lethal Attacks, Mortal Shots, Sniper Shot). About 10% behind Beast Mastery in the sim.
-    ["MM_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=4.46, ["ITEM_MOD_INTELLECT_SHORT"]=1.98, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.9, ["ITEM_MOD_HIT_RATING_SHORT"]=54.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=54.6, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=12.7, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
-    -- Survival: Raid (MM 15 / Survival 36, shooting; Lightning Reflexes makes Agility the best stat). About 20% behind Beast Mastery.
-    ["SV_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=5.15, ["ITEM_MOD_INTELLECT_SHORT"]=2.55, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=2.4, ["ITEM_MOD_HIT_RATING_SHORT"]=58.3, ["ITEM_MOD_CRIT_RATING_SHORT"]=62.1, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=14.2, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Level-60 raid profiles: SimStudio raid pass (2026-11-29, wowsims Forever sim on the 71139 client, level-63 boss, raid
+    -- buffs, each build's own talents, so ApplyScalers' talent hooks skip them). These are the fresh level-60 weights (the
+    -- level-59 best leveling kit); GearPoints.lua slides them to the pre-raid best-in-slot weights as your gear improves.
+    -- Ranged Attack Power sits at 1.5; "+Attack Power" on items counts for both melee and ranged, so it carries the same weight.
+    -- Beast Mastery: Raid (Beast Mastery 31 / Marksmanship 20 with Summon Hawk). Agility leads, then Crit and Hit;
+    -- Intellect (Careful Aim's Attack Power and the hawks' mana) is worth about a third of Agility, and Mp5 next to nothing.
+    ["BM_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=4.54, ["ITEM_MOD_INTELLECT_SHORT"]=1.65, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_HIT_RATING_SHORT"]=50.8, ["ITEM_MOD_CRIT_RATING_SHORT"]=58.9, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=9.3, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Marksmanship: Raid (Marksmanship 28 / Beast Mastery 23). About 6% behind Beast Mastery in the sim.
+    ["MM_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=4.44, ["ITEM_MOD_INTELLECT_SHORT"]=1.66, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_HIT_RATING_SHORT"]=49.2, ["ITEM_MOD_CRIT_RATING_SHORT"]=53.7, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=10.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Survival: Raid (Survival 30 / Marksmanship 21, shooting; Lightning Reflexes makes Agility the best stat). About 25% behind Beast Mastery.
+    ["SV_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=5.27, ["ITEM_MOD_INTELLECT_SHORT"]=1.65, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.1, ["ITEM_MOD_HIT_RATING_SHORT"]=49.3, ["ITEM_MOD_CRIT_RATING_SHORT"]=58.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=11.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
 
     -- PvP, melee support and farming profiles (not modelled).
 }

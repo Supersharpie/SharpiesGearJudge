@@ -9,16 +9,17 @@ Warlock.Name = "WARLOCK"
 -- We use standard keys so the Evaluator can match them.
 
 Warlock.Weights = {
-    -- The raid profiles come from the wowsims Forever sim (study/warlock2, 2026-10-03; NOTES.md there has the numbers),
-    -- run with each build's own talents and demon, so ApplyScalers' talent hooks skip them. Spell Power sits at 2.0;
-    -- Hit and Crit per 1%. Most of the damage is Shadow. Stamina is a small Life Tap / safety term (the sim's three-
-    -- minute fight never runs a warlock dry).
-    -- Demonology: Raid (Demonic Pact 5/31/15: Succubus out with a sacrificed Imp's buff kept). About 19% ahead of Affliction.
-    ["DEMO_PACT_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=1.46, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.54, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=28.9, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=19.7, ["ITEM_MOD_INTELLECT_SHORT"]=0.58, ["ITEM_MOD_SPIRIT_SHORT"]=0.14, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.34, ["ITEM_MOD_STAMINA_SHORT"]=0.3 },
-    -- Affliction: Raid (Affliction 35 / Destruction 16, Succubus).
-    ["AFF_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=1.77, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.23, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=19.7, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=23.1, ["ITEM_MOD_INTELLECT_SHORT"]=0.56, ["ITEM_MOD_SPIRIT_SHORT"]=0.12, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.2, ["ITEM_MOD_STAMINA_SHORT"]=0.3 },
-    -- Destruction: Raid (DS/Ruin with Pandemic: the Imp sacrificed). About 28% behind Demonology.
-    ["DESTRO_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=1.79, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.21, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=19.4, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=19.2, ["ITEM_MOD_INTELLECT_SHORT"]=0.49, ["ITEM_MOD_SPIRIT_SHORT"]=0.07, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.15, ["ITEM_MOD_STAMINA_SHORT"]=0.3 },
+    -- Level-60 raid profiles: SimStudio raid pass (2026-11-29, wowsims Forever sim on the 71139 client, level-63 boss, raid
+    -- buffs, each build's own talents, so ApplyScalers' talent hooks skip them). These are the fresh level-60 weights (the
+    -- level-59 best leveling kit); GearPoints.lua slides them to the pre-raid best-in-slot weights as your gear improves.
+    -- Each build runs its own demon. Spell Power sits at 2.0; Hit and Crit per 1%. Most of the damage is Shadow. Stamina is a
+    -- small Life Tap / safety term (the sim's three-minute fight never runs a warlock dry).
+    -- Demonology: Raid (Demonic Pact, Demonology 31 / Destruction 18 / Affliction 2). About 22% ahead of Affliction.
+    ["DEMO_PACT_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=1.45, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.55, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=23.2, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=18.4, ["ITEM_MOD_INTELLECT_SHORT"]=0.64, ["ITEM_MOD_SPIRIT_SHORT"]=0.29, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.5, ["ITEM_MOD_STAMINA_SHORT"]=0.3 },
+    -- Affliction: Raid (Affliction 30 / Destruction 21, Succubus).
+    ["AFF_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=1.76, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.24, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=18.5, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=22.3, ["ITEM_MOD_INTELLECT_SHORT"]=0.61, ["ITEM_MOD_SPIRIT_SHORT"]=0.28, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.34, ["ITEM_MOD_STAMINA_SHORT"]=0.3 },
+    -- Destruction: Raid (Ruin with Pandemic: the Imp sacrificed). About 23% behind Demonology.
+    ["DESTRO_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=1.78, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.22, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=18.0, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=18.1, ["ITEM_MOD_INTELLECT_SHORT"]=0.59, ["ITEM_MOD_SPIRIT_SHORT"]=0.25, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.45, ["ITEM_MOD_STAMINA_SHORT"]=0.3 },
     -- DEMO_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the WARLOCK_DEMO_FARM build's
     -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
     -- Tempered (user): Intellect / Spirit / Mp5 / Stamina at most 3x Spell Power, Stamina at least 1x, Hit / Crit at most 25.

@@ -1473,9 +1473,10 @@ end
 
 -- 3.9.0: "DE" marks gear that is safe to disenchant (no upgrade for you, your off-specs or your alts;
 -- Enchanting.lua). It takes the place of the red arrow; an upgrade arrow always wins.
-function MSC.GetBagArrowVerdict(link, weights, specName)
+-- bag, slot (optional): where this copy sits, so a Bind on Equip copy that is already bound can be told apart.
+function MSC.GetBagArrowVerdict(link, weights, specName, bag, slot)
     local v = BaseBagVerdict(link, weights, specName)
-    if v ~= "UP" and link and MSC.Enchanting and MSC.Enchanting.SafeToDisenchant(link) then return "DE" end
+    if v ~= "UP" and link and MSC.Enchanting and MSC.Enchanting.SafeToDisenchant(link, bag, slot) then return "DE" end
     return v
 end
 
@@ -1565,7 +1566,7 @@ function MSC.UpdateBagOverlays(frame)
             local bagID = (button.GetBagID and button:GetBagID()) or frameBag
             local slotID = button:GetID()
             if bagID and slotID and slotID > 0 then
-                verdict = MSC.GetBagArrowVerdict(GetContainerItemLink(bagID, slotID), weights, specName)
+                verdict = MSC.GetBagArrowVerdict(GetContainerItemLink(bagID, slotID), weights, specName, bagID, slotID)
             end
         end
         MSC.SetBagArrow(button, verdict)
@@ -1596,7 +1597,7 @@ function MSC.UpdateBankOverlays()
         if button then
             local verdict
             if weights and button:IsShown() then
-                verdict = MSC.GetBagArrowVerdict(GetContainerItemLink(bankID, button:GetID()), weights, specName)
+                verdict = MSC.GetBagArrowVerdict(GetContainerItemLink(bankID, button:GetID()), weights, specName, bankID, button:GetID())
             end
             MSC.SetBagArrow(button, verdict)
         end
@@ -2035,7 +2036,7 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
             local holder = button:GetParent()
             local bag, slot = holder and holder:GetID(), button:GetID()
             if not bag or not slot or slot < 1 then return nil end
-            return GetContainerItemLink(bag, slot)
+            return GetContainerItemLink(bag, slot), bag, slot
         end
 
         -- Fill runs for every slot on each refresh; judge once, on the next frame.
@@ -2046,10 +2047,10 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
                 pending[button] = nil
                 local verdict
                 if button:IsShown() and not (SGJ_Settings and SGJ_Settings.ShowBagArrows == false) then
-                    local link = GetDuiLink(button)
+                    local link, bag, slot = GetDuiLink(button)
                     if link then
                         local weights, specName = MSC.GetCurrentWeights()
-                        verdict = MSC.GetBagArrowVerdict(link, weights, specName)
+                        verdict = MSC.GetBagArrowVerdict(link, weights, specName, bag, slot)
                     end
                 end
                 MSC.SetBagArrow(button, verdict, PLACE)
@@ -3392,7 +3393,7 @@ function MSC.InitSettingsView(parent)
     -- (MSC.ForeverCaps); turn off to keep leveling targets until 60.
     local otherSpecAnchor = cbCamping
     if MSC.IsForever then
-        local cbRaidPrep = CreateCheck(MSC.L["Gear for Raiding"], "GearForRaiding", MSC.L["From level 50, values hit and tank defense toward raid caps (9% hit, 17% spell hit, 440 defense, uncrushable) instead of what leveling needs. Turn off if you won't raid."], cbCamping, 0, -5)
+        local cbRaidPrep = CreateCheck(MSC.L["Gear for Raiding"], "GearForRaiding", MSC.L["From level 50, values hit and tank defense toward raid caps (9% hit, 17% spell hit, 440 defense, uncrushable) instead of what leveling needs, and slides your leveling weights toward your level-60 raid weights. Turn off if you won't raid."], cbCamping, 0, -5)
         cbRaidPrep:HookScript("OnClick", function()
             MSC.CachedWeights = nil
             if MSC.CachedWeightsBySpec then wipe(MSC.CachedWeightsBySpec) end
@@ -3418,7 +3419,7 @@ function MSC.InitSettingsView(parent)
         -- Gear for PvP keeps hit and defense at the player-vs-player targets, so
         -- Gear for Raiding does nothing while it's on: grey it out (its saved
         -- choice is kept for when PvP is turned off).
-        local raidTip = MSC.L["From level 50, values hit and tank defense toward raid caps (9% hit, 17% spell hit, 440 defense, uncrushable) instead of what leveling needs. Turn off if you won't raid."]
+        local raidTip = MSC.L["From level 50, values hit and tank defense toward raid caps (9% hit, 17% spell hit, 440 defense, uncrushable) instead of what leveling needs, and slides your leveling weights toward your level-60 raid weights. Turn off if you won't raid."]
         local function PaintRaidPrep(pvpOn)
             if pvpOn then
                 cbRaidPrep:Disable(); cbRaidPrep.Text:SetTextColor(0.5, 0.5, 0.5)

@@ -6,17 +6,18 @@ Mage.Name = "MAGE"
 -- WOW FOREVER STAT WEIGHTS (Beta Baseline)
 -- =============================================================
 Mage.Weights = {
-    -- The raid profiles come from the wowsims Forever sim (study/mage2, 2026-10-03; re-run 2026-10-08 from
-    -- SharpiesGearJudge-SimStudio), run with each build's own talents, so ApplyScalers' talent hooks skip them.
-    -- Spell Power sits at 2.0; Hit and Crit are per 1%. In a three-minute fight with raid buffs a Frost mage doesn't
-    -- run out of mana, so Intellect counts mostly for its crit; Arcane stacks Arcane Blast and does run short.
-    -- Frost: Raid (Frost with Ice Lance, Fingers of Frost and Winter's Chill; bosses can't be frozen).
-    ["FROST_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FROST_DAMAGE_SHORT"]=1.74, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=30.5, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=17.6, ["ITEM_MOD_INTELLECT_SHORT"]=0.71, ["ITEM_MOD_ARCANE_DAMAGE_SHORT"]=0.26, ["ITEM_MOD_SPIRIT_SHORT"]=0.42, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.85 },
-    -- Fire: Raid (Fire 35 / Frost 16). About 12% behind Frost in the sim; Fireball's mana cost makes Intellect, Spirit and Mp5 count.
-    ["FIRE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=24.6, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=18.9, ["ITEM_MOD_INTELLECT_SHORT"]=0.38, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.12 },
-    -- Arcane: Raid (Arcane Blast and Arcane Missiles). About 3% ahead of Frost since the missiles keep the Arcane
-    -- Blast stacks; mana-bound, so Hit, Intellect, Spirit and Mp5 count for more than on Frost.
-    ["ARCANE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=28.9, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=20.1, ["ITEM_MOD_INTELLECT_SHORT"]=1.74, ["ITEM_MOD_SPIRIT_SHORT"]=0.56, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.75, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.56, ["ITEM_MOD_ARCANE_DAMAGE_SHORT"]=1.44 },
+    -- Level-60 raid profiles: SimStudio raid pass (2026-11-29, wowsims Forever sim on the 71139 client, level-63 boss, raid
+    -- buffs, each build's own talents, so ApplyScalers' talent hooks skip them). These are the fresh level-60 weights (the
+    -- level-59 best leveling kit); GearPoints.lua slides them to the pre-raid best-in-slot weights as your gear improves.
+    -- Spell Power sits at 2.0; Hit and Crit are per 1%. In a three-minute fight with raid buffs Frost and Arcane don't run
+    -- out of mana, so Intellect counts mostly for its crit; Fire does run short.
+    -- Frost: Raid (Frost 32 / Arcane 19, Ice Lance, Fingers of Frost and Winter's Chill; bosses can't be frozen).
+    ["FROST_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FROST_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=27.9, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=16.2, ["ITEM_MOD_INTELLECT_SHORT"]=0.38, ["ITEM_MOD_SPIRIT_SHORT"]=0.06, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.14 },
+    -- Fire: Raid (Fire 35 / Frost 16). About 11% behind Frost in the sim; Fireball's mana cost makes Intellect, Spirit and Mp5 count.
+    ["FIRE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=27.8, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=21.2, ["ITEM_MOD_INTELLECT_SHORT"]=1.97, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=2.17, ["ITEM_MOD_SPIRIT_SHORT"]=0.92 },
+    -- Arcane: Raid (Arcane 32 / Fire 16 / Frost 3, Arcane Blast and Arcane Missiles). About 2% behind Frost; Intellect
+    -- counts more than on Frost (Arcane Mind).
+    ["ARCANE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=27.5, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=20.5, ["ITEM_MOD_INTELLECT_SHORT"]=1.69, ["ITEM_MOD_SPIRIT_SHORT"]=0.39, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.14, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.5, ["ITEM_MOD_ARCANE_DAMAGE_SHORT"]=1.5 },
     -- FROST_AOE: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the MAGE_AOE_FARM build's
     -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.
     -- Tempered (user): Intellect / Spirit / Mp5 / Stamina at most 3x Spell Power, Stamina at least 1x, Hit / Crit at most 25.

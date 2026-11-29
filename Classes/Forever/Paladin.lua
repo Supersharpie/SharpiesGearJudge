@@ -14,29 +14,30 @@ Paladin.Weights = {
     -- Fallback before a spec is known. Stamina, Hit, Crit and Weapon Skill on the same scale as the
     -- other Forever Defaults (Stamina 0.5, Hit 20 / Crit 12 per 1%, Weapon Skill 13).
 
-    -- Retribution: Raid (Ret 33 / Holy 18 with Twist of Light, pre-raid gear) from the wowsims Forever simulator (study/paladin3,
-    -- 2026-10-03), 70% raid boss / 30% dungeon boss, Attack Power 1.5. The rotation seal-twists: Seal of Righteousness up before
-    -- each swing, then Seal of Command, so every swing carries both seals (Twist of Light's Echo). That makes white hits count
-    -- double, so Hit and Crit lead. Built with the build's talents (Divine Strength, Divine Intellect, Champion of the Light):
-    -- ApplyScalers' talent hooks skip this profile.
-    ["RET_STANDARD"] = { ["ITEM_MOD_HIT_RATING_SHORT"]=52.4, ["ITEM_MOD_CRIT_RATING_SHORT"]=43.1, ["ITEM_MOD_STRENGTH_SHORT"]=3.51, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=2.42, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=20.7, ["ITEM_MOD_SPELL_POWER_SHORT"]=2.93, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=2.93, ["ITEM_MOD_INTELLECT_SHORT"]=2.13, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.1, ["ITEM_MOD_SPIRIT_SHORT"]=0.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=4.3, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=2.4, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Level-60 raid profiles: SimStudio raid pass (2026-11-29, wowsims Forever sim on the 71139 client, level-63 boss, raid
+    -- buffs, each build's own talents, so ApplyScalers' talent hooks skip them). These are the fresh level-60 weights (the
+    -- level-59 best leveling kit); GearPoints.lua slides them to the pre-raid best-in-slot weights as your gear improves.
+    -- Retribution: Raid (Retribution 30 / Holy 17 / Protection 4, two-hander), 70% raid boss / 30% dungeon boss, Attack
+    -- Power 1.5. Hit and Crit lead; Expertise is worth about as much as Hit under the cap (each dodge removed is a full
+    -- swing and its seal).
+    ["RET_STANDARD"] = { ["ITEM_MOD_HIT_RATING_SHORT"]=51.7, ["ITEM_MOD_CRIT_RATING_SHORT"]=47.5, ["ITEM_MOD_STRENGTH_SHORT"]=3.58, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=2.65, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=20.7, ["ITEM_MOD_SPELL_POWER_SHORT"]=3.01, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=3.01, ["ITEM_MOD_INTELLECT_SHORT"]=2.16, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.1, ["ITEM_MOD_SPIRIT_SHORT"]=0.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=8.0, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=2.8, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=40.85, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=53.2 },
 
-    -- Holy: Raid (pre-raid healer, raid buffs, long / potion / burst fights). Downranking allowed: Forever
-    -- gives every rank the full coefficient (a mild cut is assumed for ranks 10+ levels below you). A
-    -- Paladin healer runs short of mana before casting time, so Intellect and Mp5 rank above +healing.
+    -- Holy: Raid (raid buffs, long / potion / burst fights) from our healing model, Oath of Light counted. Downranking
+    -- allowed: Forever gives every rank the full coefficient. A Paladin healer runs short of mana before casting time, so
+    -- Intellect and Mp5 rank above +healing; Crit returns mana through Illumination.
     -- Spell Power is the damage value only: an item's Spell Power also heals, and MSC.GetItemScore adds that at the
     -- Healing weight, so a raid healer's Spell Power weight is 0 (it was 2.0, which counted Spell Power twice).
-    ["HOLY_RAID"] = { ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.6, ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=2.7, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=3.7, ["ITEM_MOD_SPIRIT_SHORT"]=1.5, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
+    ["HOLY_RAID"] = { ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=27.3, ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=3.3, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=5.4, ["ITEM_MOD_SPIRIT_SHORT"]=1.1, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
 
-    -- Protection: Raid (Vanguard talents, level-63 boss) from the wowsims Forever simulator's tank mode (study/paladin3,
-    -- 2026-10-04; re-run 2026-10-10 after the Reckoning fix), as the Warrior's and Druid's raid tanks: threat 35% / damage
+    -- Protection: Raid (Protection 35 / Retribution 16) from the simulator's tank mode, as the Warrior's and Druid's raid
+    -- tanks: threat 35% / damage
     -- taken 35% / effective health 30%, Stamina 3.0. Dodge and Parry lead; Block only takes Block Value off each big boss hit,
     -- so it and Block Value count for less, though each block can also give Reckoning's free extra swing (an instant attack
     -- that leaves the swing timer alone and procs seals; since the 15 Oct patch up to 4 are stored and released on the next
     -- melee hit, at most one trigger every 1.5 s).
     -- Threat is half Holy (Spell Power) and half melee (Hit, Crit). A 3-minute boss never runs a tank dry, so Intellect and
     -- Mp5 keep only a small floor for longer fights.
-    ["PROT_DEEP"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=18.1, ["ITEM_MOD_PARRY_RATING_SHORT"]=19.1, ["ITEM_MOD_BLOCK_RATING_SHORT"]=7.4, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=3.03, ["ITEM_MOD_ARMOR_SHORT"]=0.19, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=1.0, ["ITEM_MOD_AGILITY_SHORT"]=1.76, ["ITEM_MOD_STRENGTH_SHORT"]=0.55, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.23, ["ITEM_MOD_SPELL_POWER_SHORT"]=1.19, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=1.19, ["ITEM_MOD_HIT_RATING_SHORT"]=16.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=5.8, ["ITEM_MOD_CRIT_RATING_SHORT"]=9.3, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=3.0, ["ITEM_MOD_INTELLECT_SHORT"]=1.33, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.15, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=1.0 },
+    ["PROT_DEEP"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=22.0, ["ITEM_MOD_PARRY_RATING_SHORT"]=23.1, ["ITEM_MOD_BLOCK_RATING_SHORT"]=13.4, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=3.65, ["ITEM_MOD_ARMOR_SHORT"]=0.19, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=0.85, ["ITEM_MOD_AGILITY_SHORT"]=1.98, ["ITEM_MOD_STRENGTH_SHORT"]=0.58, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.25, ["ITEM_MOD_SPELL_POWER_SHORT"]=1.15, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=1.15, ["ITEM_MOD_HIT_RATING_SHORT"]=15.6, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=6.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=6.9, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=3.5, ["ITEM_MOD_INTELLECT_SHORT"]=1.58, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.41, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=9.01, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=35.4 },
 
     -- PROT_AOE: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the PALADIN_PROT_CONSECRATOR build's
     -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.

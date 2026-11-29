@@ -69,14 +69,12 @@ end
 -- D5): from 50 each weight keeps only the leveling share of what the hooks changed, 1 at 50 down to 0 at 60. The cap
 -- keys (hit, defense, expertise) keep the hooked value: the caps belong to the player's stats, not to the talents.
 -- A class hook that scales hit as a talent multiplier (not a cap) fades it itself with MSC.LevelingHookShare.
--- PvP leveling (2026-11-27): the <role>_PvP twin rows are pure PvP-build weights through 59 (no blend toward the 60
--- profile), so while one is scored (MSC.LevelingHookFull, set around the class hooks in ApplyWeightPipeline) the hooks
--- keep their full share.
+-- 2026-11-28 (Level-60 pre-raid pass): the blend is no longer baked into the curve rows but applied at run time
+-- (MSC.LevelingDrift: PvE rows with Gear for Raiding on, PvP twins with PvP weights on), so the hooks keep 1 - that
+-- drift share (MSC.LevelingHookDrift, set around the class hooks in ApplyWeightPipeline) and their full share when no
+-- drift applies. (level is no longer used: the share follows the profile key's own band.)
 function MSC.LevelingHookShare(level)
-    if MSC.LevelingHookFull then return 1 end
-    level = level or UnitLevel("player") or 1
-    if level <= 50 then return 1 end
-    return math.max(0, (60 - level) / 10)
+    return 1 - (MSC.LevelingHookDrift or 0)
 end
 
 function MSC.FadeLevelingHooks(hooked, raw, specKey)
@@ -106,12 +104,12 @@ function MSC:ApplyWeightPipeline(rawWeights, specKey)
         or (MSC.OffSpecKey ~= nil and MSC.IsPvPProfile(MSC.OffSpecKey)))
     if pvp then MSC.PvPPipelineSpec = specKey or true end
     if MSC.CurrentClass and MSC.CurrentClass.ApplyScalers then
-        MSC.LevelingHookFull = MSC.UsesPvPTwin and MSC.UsesPvPTwin(specKey) or false
+        MSC.LevelingHookDrift = MSC.LevelingDriftShare and MSC.LevelingDriftShare(specKey) or 0
         local ok, w, t = pcall(MSC.CurrentClass.ApplyScalers, MSC.CurrentClass, finalWeights, specKey)
-        if not ok then MSC.PvPPipelineSpec = nil; MSC.LevelingHookFull = false; error(w, 0) end
+        if not ok then MSC.PvPPipelineSpec = nil; MSC.LevelingHookDrift = nil; error(w, 0) end
         finalWeights, capText = w, t
         MSC.FadeLevelingHooks(finalWeights, rawWeights, specKey)
-        MSC.LevelingHookFull = false
+        MSC.LevelingHookDrift = nil
     end
     -- Expertise (WoW Forever, 2026-11-17): own value from the profile's below-cap melee hit, with its dodge / parry caps
     if MSC.IsForever and MSC.ApplyForeverExpertise then MSC.ApplyForeverExpertise(finalWeights, rawWeights, specKey) end
@@ -733,6 +731,75 @@ function MSC.LevelingCurveRole(module, role)
     return cr
 end
 
+-- Level 50-59 drift toward the level-60 profile (2026-11-28; the curve files are pure leveling weights through 59, the map
+-- is module.LevelingDrift60 from Curves_Attach.lua). Returns the profile table, its norm key and the share (0 at 50, 0.9
+-- at 59), or nil. PvE track: the solo / dungeon row, by MSC.GetRaidBlend (Gear for Raiding on, PvP weights off). PvP
+-- track: the <role>_PvP twin (read only while PvP weights are on), 0 at 50 rising to 1 at 60.
+function MSC.LevelingDrift(module, curveRole, level)
+    local map = MSC.IsForever and module and module.LevelingDrift60
+    if not (map and curveRole) then return nil end
+    level = level or UnitLevel("player") or 1
+    if level <= 50 then return nil end
+    local pvp = curveRole:find("_PvP$") ~= nil
+    local e = (pvp and map.pvp or map.pve or {})[curveRole]
+    if not e then return nil end
+    local f = pvp and math.min(1, (level - 50) / 10) or MSC.GetRaidBlend(level)
+    local name = e[1]
+    if e.byTalent and module == MSC.CurrentClass then
+        for _, t in ipairs(e.byTalent) do if MSC:GetTalentRank(t[1]) > 0 then name = t[2]; break end end
+    end
+    local prof = module.Weights and module.Weights[name]
+    if not prof or f <= 0 then return nil end
+    return prof, "ITEM_MOD_" .. e[2] .. "_SHORT", f
+end
+
+-- The blend itself (the rule the exporter used to bake, sgjstudio/export/curves.py blend60): the profile is scaled so its
+-- norm key matches the row's, then each weight moves (1 - f) row + f profile. Melee rows carry weapon DPS as
+-- MSC_WEAPON_DPS_MELEE, the 60 profiles as ITEM_MOD_DAMAGE_PER_SECOND_SHORT: the profile's DPS goes to the melee key (a
+-- Hunter's melee slot is 0.15 of its ranged DPS) and the row's DPS key, then only the ranged slot, takes the profile's
+-- MSC_RANGED_WEAPON_DPS or 0.5. A profile without Expertise lends it its hit at the row's expertise-to-hit ratio.
+local function Drift60(module, w, prof, nk, f)
+    local p = prof
+    local function own() if p == prof then p = {}; for k, v in pairs(prof) do p[k] = v end end end
+    local DPS = "ITEM_MOD_DAMAGE_PER_SECOND_SHORT"
+    if w.MSC_WEAPON_DPS_MELEE ~= nil and prof.MSC_WEAPON_DPS_MELEE == nil and prof[DPS] then
+        own()
+        local hunter = module.ForeverClassToken == "HUNTER"
+        p.MSC_WEAPON_DPS_MELEE = prof[DPS] * (hunter and 0.15 or 1)
+        if not hunter then p[DPS] = prof.MSC_RANGED_WEAPON_DPS or 0.5 end
+    end
+    local wn, pn = w[nk], p[nk]
+    if type(wn) ~= "number" or wn == 0 or not pn or pn == 0 then return w end
+    local EK, HK = "ITEM_MOD_EXPERTISE_RATING_SHORT", "ITEM_MOD_HIT_RATING_SHORT"
+    if w[EK] and not p[EK] and w[HK] and w[HK] ~= 0 and p[HK] then
+        own(); p[EK] = p[HK] * w[EK] / w[HK]
+    end
+    local s, out = wn / pn, {}
+    for k, v in pairs(w) do out[k] = v end
+    local function put(k)
+        local a = w[k] or 0
+        if type(a) == "number" and type(k) == "string" and k:sub(1, 1) ~= "_" then
+            local b = p[k]
+            out[k] = (1 - f) * a + f * (type(b) == "number" and b or 0) * s
+        end
+    end
+    for k in pairs(w) do put(k) end
+    for k in pairs(p) do if w[k] == nil then put(k) end end
+    return out
+end
+
+-- The drift share of a leveling profile key (the band's level held as MSC:GetLevelingRow holds it), for the hook fade.
+function MSC.LevelingDriftShare(specKey)
+    if not (MSC.IsForever and type(specKey) == "string" and MSC.CurrentClass) then return 0 end
+    local role, lo, hi = ParseLevelingBand(specKey)
+    role = role or (specKey:find("^Leveling") and specKey) or nil
+    if not role then return 0 end
+    local level = UnitLevel("player") or 1
+    if lo and level < lo then level = lo elseif hi and level > hi then level = hi end
+    local _, _, f = MSC.LevelingDrift(MSC.CurrentClass, MSC.LevelingCurveRole(MSC.CurrentClass, role), level)
+    return f or 0
+end
+
 function MSC:GetLevelingRow(module, key)
     local rows = module and module.LevelingWeights
     local row = rows and rows[key]
@@ -751,7 +818,11 @@ function MSC:GetLevelingRow(module, key)
         if level < lo then level = lo elseif level > hi then level = hi end
         -- then slid toward the role's quest-gear row by the worn gear (MSC.LevelingGearBlend)
         local gear = module.LevelingGear and module.LevelingGear[curveRole]
-        return (MSC.LevelingGearBlend(gear, level, MSC.EvaluateLevelingCurve(curve, level)))
+        local out = (MSC.LevelingGearBlend(gear, level, MSC.EvaluateLevelingCurve(curve, level)))
+        -- and from 50 toward the spec's level-60 profile (MSC.LevelingDrift)
+        local prof, norm, f = MSC.LevelingDrift(module, curveRole, level)
+        if prof then out = Drift60(module, out, prof, norm, f) end
+        return out
     end
 
     local nextKey = module.LevelingNext and module.LevelingNext[key]
@@ -1017,7 +1088,19 @@ local function SavedRealmFor(name, guid)
     if guid and byGuid and type(byGuid[guid]) == "string" and byGuid[guid] ~= "" then return byGuid[guid] end
     local roster = type(SGJ_RosterDB) == "table" and type(SGJ_RosterDB.chars) == "table" and SGJ_RosterDB.chars
     local alt = guid and roster and roster[guid]
-    if type(alt) == "table" and type(alt.realm) == "string" and alt.realm ~= "" then return alt.realm end
+    if type(alt) == "table" and type(alt.realm) == "string" and alt.realm ~= "" and alt.realm ~= "Local" then return alt.realm end
+    -- (2026-11-29) a character whose every login so far had no realm name: the name another character on the same
+    -- realm ID (the number in "Player-6929-...") was seen with
+    local id = type(guid) == "string" and guid:match("^Player%-(%d+)%-")
+    if id then
+        for g, r in pairs(byGuid or {}) do
+            if type(g) == "string" and g:match("^Player%-(%d+)%-") == id and type(r) == "string" and r ~= "" and r ~= "Local" then return r end
+        end
+        for g, a in pairs(roster or {}) do
+            if type(g) == "string" and g:match("^Player%-(%d+)%-") == id and type(a) == "table" and type(a.realm) == "string"
+                and a.realm ~= "" and a.realm ~= "Local" then return a.realm end
+        end
+    end
     if not name or name == "" then return nil end
     local found, n = {}, 0
     local prefix = name .. "-"
@@ -1080,11 +1163,28 @@ function MSC.MigrateCharacterKey(tbl)
     end
 end
 
+-- (2026-11-29) Data saved while the realm name was unknown sits under "<name><sep>Local"; once the realm is known it
+-- moves to the real key (once, only when that key has nothing yet). sep: "-" for the core and most plugins, " - " for
+-- the Laboratory. Plugins call it on their own per-character tables.
+function MSC.MigrateLocalRealmKey(tbl, sep)
+    if type(tbl) ~= "table" then return end
+    local realm = MSC.GetRealm()
+    if not realm or realm == "Local" then return end
+    sep = sep or "-"
+    local name = MSC.GetCharacterName and MSC.GetCharacterName() or UnitName("player")
+    if not name then return end
+    local old, new = name .. sep .. "Local", name .. sep .. realm
+    if tbl[old] ~= nil and tbl[new] == nil then tbl[new], tbl[old] = tbl[old], nil end
+end
+
 do
     local f = CreateFrame("Frame")
     f:RegisterEvent("PLAYER_LOGIN")
     f:SetScript("OnEvent", function()
         if SGJ_Settings then
+            for _, t in ipairs({ "GearProfiles", "TalentProfiles", "CharTrackedSpecs", "SpecGear", "BankGear" }) do
+                MSC.MigrateLocalRealmKey(SGJ_Settings[t])
+            end
             MSC.MigrateCharacterKey(SGJ_Settings.GearProfiles)
             MSC.MigrateCharacterKey(SGJ_Settings.TalentProfiles)
         end

@@ -17,24 +17,26 @@ Warrior.Name = "WARRIOR"
 Warrior.Weights = {
     -- Fallback before a spec is known.
 
-    -- Arms: Raid (Arms 34 / Fury 17, two-hander, level-63 boss, raid buffs, pre-raid gear). AP sits at 1.5.
-    -- Hit is worth more than Crit: a miss costs rage as well as the swing, and Overpower procs need hits.
-    -- Weapon DPS is above 14x AP because Mortal Strike and Overpower add weapon damage on top of the swing.
-    ["ARMS_RAID"] = { ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=23.3, ["ITEM_MOD_AGILITY_SHORT"]=2.82, ["ITEM_MOD_HIT_RATING_SHORT"]=64.7, ["ITEM_MOD_CRIT_RATING_SHORT"]=50.4, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Level-60 raid profiles: SimStudio raid pass (2026-11-29, wowsims Forever sim on the 71139 client, level-63 boss, raid
+    -- buffs, each build's own talents, so ApplyScalers' talent hooks skip them). These are the fresh level-60 weights (the
+    -- level-59 best leveling kit); GearPoints.lua slides them to the pre-raid best-in-slot weights as your gear improves.
+    -- AP sits at 1.5; Hit, Crit and Expertise per 1%.
+    -- Arms: Raid (Arms 32 / Fury 18 / Protection 1, two-hander). Hit is worth more than Crit: a miss costs rage as well as
+    -- the swing. Weapon DPS is above 14x AP because Mortal Strike and Overpower add weapon damage on top of the swing.
+    -- Expertise counts well below Hit for every DPS Warrior: each dodge it removes is also an Overpower lost (the sim's
+    -- Overpower share falls from 15% to 9% at +6% Expertise on Arms), so only the dodge's own swing is gained.
+    ["ARMS_RAID"] = { ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=21.9, ["ITEM_MOD_AGILITY_SHORT"]=2.67, ["ITEM_MOD_HIT_RATING_SHORT"]=64.7, ["ITEM_MOD_CRIT_RATING_SHORT"]=47.7, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=28.76, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=14.6 },
 
-    -- Fury profiles (no Talents plugin build: Arms out-damages them in Forever, 493 / 438 DPS against 553).
-    -- Dual wield: the off-hand's weapon DPS is worth about a third of the main hand's (MSC_WEAPON_DPS_OH).
-    -- Hit is worth much more than before 70291: Dual Wield Specialization lost its off-hand hit, so more
-    -- white swings miss (Furious Precision gives some back, off-hand only).
-    ["FURY_DW"] = { ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=16.7, ["MSC_WEAPON_DPS_OH"]=4.8, ["ITEM_MOD_AGILITY_SHORT"]=3.06, ["ITEM_MOD_HIT_RATING_SHORT"]=30.6, ["ITEM_MOD_CRIT_RATING_SHORT"]=54.2, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
-    -- Two-hander: the sim's own Hit below the cap (it used to copy Arms, when the sim's gear was
-    -- capped with Precision).
-    ["FURY_2H"] = { ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=18.5, ["ITEM_MOD_AGILITY_SHORT"]=2.88, ["ITEM_MOD_HIT_RATING_SHORT"]=55.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=50.5, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Fury: Raid (Dual Wield) (Fury 33 / Arms 17 / Protection 1): the strongest Warrior in the sim, about 13% ahead of
+    -- Arms. The off-hand's weapon DPS is worth about half the main hand's (MSC_WEAPON_DPS_OH). Crit leads Hit here.
+    ["FURY_DW"] = { ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=11.9, ["MSC_WEAPON_DPS_OH"]=5.5, ["ITEM_MOD_AGILITY_SHORT"]=3.52, ["ITEM_MOD_HIT_RATING_SHORT"]=50.5, ["ITEM_MOD_CRIT_RATING_SHORT"]=63.1, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=39.8, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=28.2 },
+    -- Fury: Raid (Two-Hander) (Fury 31 / Arms 20): about 7% ahead of Arms.
+    ["FURY_2H"] = { ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=18.4, ["ITEM_MOD_AGILITY_SHORT"]=3.25, ["ITEM_MOD_HIT_RATING_SHORT"]=62.7, ["ITEM_MOD_CRIT_RATING_SHORT"]=58.7, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=32.1, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=15.6 },
 
-    -- Protection: Raid (Shield Slam build with Improved Thunder Clap, level-63 boss; threat 35%, damage
-    -- taken 35%, effective health 30%). Boss hits are large, so dodge, parry, Defense and armor lead; Hit
-    -- and Crit carry the threat. Stamina 3.0 here; the leveling tank rows use 2.5.
-    ["PROT_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=23.4, ["ITEM_MOD_PARRY_RATING_SHORT"]=23.4, ["ITEM_MOD_BLOCK_RATING_SHORT"]=0.2, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.74, ["ITEM_MOD_ARMOR_SHORT"]=0.18, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=1.56, ["ITEM_MOD_HIT_RATING_SHORT"]=18.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=11.8, ["ITEM_MOD_AGILITY_SHORT"]=2.15, ["ITEM_MOD_STRENGTH_SHORT"]=1.23, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.52, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=2.7, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=1.0 },
+    -- Protection: Raid (Protection 38 / Arms 8 / Fury 5; threat 35%, damage taken 35%, effective health 30%). Boss hits are
+    -- large, so dodge, parry and Defense lead; Hit, Crit and Expertise (no Overpower here: it removes parries too, from the
+    -- front) carry the threat. Stamina 3.0 here; the leveling tank rows use 2.5.
+    ["PROT_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=19.7, ["ITEM_MOD_PARRY_RATING_SHORT"]=19.7, ["ITEM_MOD_BLOCK_RATING_SHORT"]=0.2, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.36, ["ITEM_MOD_ARMOR_SHORT"]=0.18, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=1.62, ["ITEM_MOD_HIT_RATING_SHORT"]=20.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=10.8, ["ITEM_MOD_AGILITY_SHORT"]=1.88, ["ITEM_MOD_STRENGTH_SHORT"]=1.11, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.47, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=2.2, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=6.43, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=47.9 },
 
     -- PROT_AOE: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the WARRIOR_PROT_FARM build's
     -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01.

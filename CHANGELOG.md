@@ -1,5 +1,33 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.9.4
+
+### 🔧 Level-60 Raid Weights (WoW Forever)
+- Every raid profile (all 29: each DPS spec, tank and healer) is measured again on its new raid build, with the current simulator and a pre-raid gear pool that includes the 4 new level-60 dungeons. Expertise and weapon skill now come from the simulator.
+- At 60 the weights slide with your gear: from a fresh level 60 (the level-59 best leveling kit) to pre-raid best in slot. They were the pre-raid weights sliding toward Tier 1; Tier 1 comes back once it is measured. `/sgj gearpoint` shows where your gear sits.
+- Healer weights follow Forever's Spirit regen: a level-60 healer runs short of mana, so Intellect, Spirit and Mp5 count about twice as much. Restoration Druid heal crit counts (HoTs can crit).
+- Warrior DPS: Expertise counts well below Hit, since each dodge it removes is also an Overpower lost.
+
+### 🔧 Leveling Weights 50-59 (WoW Forever)
+- Leveling weights now move toward your level-60 weights while you play instead of being built into the leveling weights. With Gear for Raiding on (and PvP off), solo and dungeon weights slide toward the matching level-60 raid weights from 50 (90% at 59), as before; with it off they stay pure leveling weights through 59. Hunter melee, Mage AoE and Shaman tank weights no longer slide toward a farming or other-role profile.
+- PvP leveling weights now slide toward the matching level-60 PvP weights from 50 while PvP weights are on: Feral, Balance and Restoration Druid, Hunter, Frost Mage, Retribution and Holy Paladin, Shadow Priest, Rogue (by Hemorrhage or Cold Blood, else Combat), Elemental Shaman, Demonology and Destruction Warlock, Arms Warrior (the other PvP builds have no level-60 PvP weights for their role and stay pure). Dungeon Bear weights now slide toward the Bear raid weights too.
+- Talent adjustments fade by the same share, and keep full strength when nothing slides.
+- The Gear for Raiding tooltip says so.
+
+### 🔧 Paladin Weights (WoW Forever)
+- Holy dungeon leveling weights count heal crit as Spell Crit, so Illumination and Healing Light now adjust it (they only change Spell Crit, which these weights lacked).
+
+### 🔧 Paladin Weights (WoW Forever, November 25 hotfix)
+- Holy dungeon leveling weights: Oath of Light lasts 60 minutes (was 5), so its recast no longer costs mana every 5 minutes. Mana stats count 1-2% less (Holy: Dungeon Leveling levels about 0.8% faster in the model; its talent order stays the best).
+
+### 🐛 Fixed (Enchanters)
+- Bind on Equip gear that is already bound to you (worn once, or crafted bound) now gets the disenchant mark in your bags and the "Safe to disenchant" tooltip line; it used to keep the red arrow while "Include Bind on Equip Gear" was off. Unbound Bind on Equip gear still needs that option.
+
+### 🐛 Fixed
+- A character whose logins all came while the game gave no realm name was saved under realm "Local", and its settings (tracked specs, spec gear, bank gear, talents) would look lost once the realm name came back. It now takes the realm name from another of your characters on the same realm, and data saved under "Local" moves to the real realm.
+- Defense on gear showed as a percent in the tooltip's Losses list ("Defense (5.00%)" on a +5 Defense shield); it is skill points.
+- Stats of 1,000 or more scored 0 (a player's Putridus Wall, 1,739 Armor): the tooltip groups thousands with the language's separator ("1,739", "1.739", "1 739"), and the parser read only the first digit. The separator is now dropped between a digit and the last three digits of a number, so decimals like "Speed 2,60" stay as they are.
+
 ## 🚀 v3.9.3
 
 ### 🔧 Mage Weights (WoW Forever)

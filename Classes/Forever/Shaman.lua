@@ -6,32 +6,30 @@ Shaman.Name = "SHAMAN"
 -- WOW FOREVER STAT WEIGHTS (Beta Baseline)
 -- =============================================================
 -- Strength/Attack Power/Weapon DPS/Agility calibrated to real conversion
--- math (see Paladin.lua for the base derivation). Enhancement Shaman uses
--- the same 1x Strength + 1x Agility melee-AP formula as Rogue/Hunter (not
--- Warrior/Paladin's Strength-only 2:1), so both are weighted near AP's own
--- value, with Agility carrying an added Crit/Dodge premium. Weapon DPS =
--- 14x AP's weight.
+-- math (see Paladin.lua for the base derivation). A Shaman gets 2 Attack
+-- Power per Strength and none from Agility, as a Warrior or Paladin, so
+-- Agility counts for its crit and dodge only. Weapon DPS = 14x AP's weight.
 Shaman.Weights = {
-    -- The level-60 profiles (study/shaman2, 2026-10-03; Enhancement and Elemental re-run 2026-10-08 from SharpiesGearJudge-SimStudio),
-    -- each worked out with its build's own talents, so ApplyScalers' talent hooks skip them. Hit and Crit per 1%.
-    -- Enhancement: Raid (Enhancement 33 / Restoration 16 / Elemental 2, two-hander, Windfury; talents re-searched 2026-10-10)
-    -- from the wowsims Forever simulator, at Attack Power 1.5 like the other melee profiles. The rotation casts Fire Nova
-    -- as well as the shocks; Mana Tide Totem and Mindfulness ease the mana, so Mp5 counts less than before, while
-    -- Intellect (Mental Dexterity) still counts a lot. Tidal Focus gives 5% melee hit, so with 5% from gear you sit over
-    -- the 9% raid cap; Hit is the value below the cap (the hit cap logic takes it down past that). Spell Power counts
-    -- through Flame Shock, Earth Shock, Fire Nova and Lightning Shield; Spell Hit / Crit are the spells'.
-    ["ENH_RAID"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_AGILITY_SHORT"]=1.86, ["ITEM_MOD_INTELLECT_SHORT"]=2.58, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.22, ["ITEM_MOD_SPELL_POWER_SHORT"]=1.55, ["ITEM_MOD_HIT_RATING_SHORT"]=42.2, ["ITEM_MOD_CRIT_RATING_SHORT"]=33.9, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=12.1, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=5.7, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=20.1, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
-    -- Elemental: Raid (Elemental 31 / Enhancement 11 / Restoration 9) from the simulator, Spell Power 2.0. Elemental runs out
-    -- of mana in Forever and drops to a lower Lightning Bolt rank, which is why Crit and Hit are worth far less than for the
-    -- other casters. Nature and Fire damage split the Spell Power value by how much of the damage each school does.
-    ["ELE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=1.37, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.61, ["ITEM_MOD_INTELLECT_SHORT"]=1.12, ["ITEM_MOD_SPIRIT_SHORT"]=0.56, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.58, ["ITEM_MOD_STAMINA_SHORT"]=0.1, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=17.2, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=12.4 },
+    -- Level-60 raid profiles: SimStudio raid pass (2026-11-29, wowsims Forever sim on the 71139 client, level-63 boss, raid
+    -- buffs, each build's own talents, so ApplyScalers' talent hooks skip them). These are the fresh level-60 weights (the
+    -- level-59 best leveling kit); GearPoints.lua slides them to the pre-raid best-in-slot weights as your gear improves.
+    -- Hit, Crit and Expertise per 1%.
+    -- Enhancement: Raid (Enhancement 33 / Restoration 16 / Elemental 2, two-hander, Windfury), at Attack Power 1.5 like the
+    -- other melee profiles. Intellect (Mental Dexterity) counts a lot; Mp5 next to nothing. Tidal Focus gives 5% melee hit,
+    -- so a geared Enhancement sits over the 9% raid cap; Hit is the value below the cap (the hit cap logic takes it down
+    -- past that). Expertise is worth a little more than Hit. Spell Power counts through the shocks, Fire Nova and Lightning
+    -- Shield; Spell Hit / Crit are the spells'.
+    ["ENH_RAID"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_AGILITY_SHORT"]=2.39, ["ITEM_MOD_INTELLECT_SHORT"]=2.62, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=1.74, ["ITEM_MOD_HIT_RATING_SHORT"]=38.3, ["ITEM_MOD_CRIT_RATING_SHORT"]=42.6, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=24.8, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=9.7, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=19.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=30.38, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=46.8 },
+    -- Elemental: Raid (Elemental 31 / Enhancement 11 / Restoration 9), Spell Power 2.0. Elemental runs short of mana in
+    -- Forever, so Intellect, Spirit and Mp5 count more than for the other casters. Nature and Fire damage split the Spell
+    -- Power value by how much of the damage each school does.
+    ["ELE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=1.72, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.25, ["ITEM_MOD_INTELLECT_SHORT"]=1.12, ["ITEM_MOD_SPIRIT_SHORT"]=0.47, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.34, ["ITEM_MOD_STAMINA_SHORT"]=0.1, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=22.4, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=15.2 },
     -- Restoration: Raid (Restoration 40 / Enhancement 11) from our healing model (the simulator can't heal), Healing 2.0.
-    -- Water Shield gives 2% of your mana back on heal crits, so Crit is worth more than for other healers. Client 70291
-    -- removed the shield's 15 s cooldown (a globe every 3.5 s, recast after 3): each extra globe now also costs recast
-    -- time, so Crit comes down a little and the mana stats go up (study/shaman2/sheal.js, WS_MODE).
+    -- Water Shield gives 2% of your mana back on heal crits, so Crit is worth more than for other healers. The mana stats
+    -- count about twice what they did before Spirit's regeneration changed (a level-60 healer runs short of mana).
     -- Spell Power is the damage value only: an item's Spell Power also heals, and MSC.GetItemScore adds that at the
     -- Healing weight, so a raid healer's Spell Power weight is 0 (it was 2.0, which counted Spell Power twice).
-    ["RESTO_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=2.4, ["ITEM_MOD_SPIRIT_SHORT"]=1.95, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=2.83, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=13.6, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
+    ["RESTO_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=5.22, ["ITEM_MOD_SPIRIT_SHORT"]=2.44, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=7.11, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=21.8, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
 
     -- TANK_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the SHAMAN_TANK_FARM build's
     -- talents at the main farm spot, mobs 3 levels below you, the farm gear set), 2026-10-25, re-run 2026-11-01. Also the level-60 weights

@@ -635,6 +635,8 @@ end
 local GP_RATING = {
     -- parry 15 per 1% (Forever's rate; 2026-11-17, was 20), as the exported gear points (SimStudio curves.py GP_RATING)
     ITEM_MOD_DODGE_RATING_SHORT = 12, ITEM_MOD_PARRY_RATING_SHORT = 15, ITEM_MOD_BLOCK_RATING_SHORT = 5,
+    -- Expertise 10 per 1% (2026-11-28), priced once a raid profile carries a measured Expertise weight (gearpoints.py RATING)
+    ITEM_MOD_EXPERTISE_RATING_SHORT = 10,
 }
 local GP_HIT = { ITEM_MOD_HIT_RATING_SHORT = true, ITEM_MOD_HIT_SPELL_RATING_SHORT = true,
     ITEM_MOD_HIT_MELEE_RATING_SHORT = true, ITEM_MOD_HIT_RANGED_RATING_SHORT = true }

@@ -16,14 +16,18 @@ Rogue.Name = "ROGUE"
 -- unconfirmed in game), which makes Attack Power itself worth a little more than the other stats.
 Rogue.Weights = {
 
-    -- Combat: Raid (Combat swords with Sinister Strike, level-63 boss, raid buffs). Agility is worth about
-    -- twice Attack Power (its crit), and Hit and Crit are close. Off-hand weapon DPS is worth a quarter of the main hand's.
-    ["COMBAT_RAID"] = { ["ITEM_MOD_AGILITY_SHORT"]=2.83, ["ITEM_MOD_STRENGTH_SHORT"]=1.65, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_HIT_RATING_SHORT"]=30.8, ["ITEM_MOD_CRIT_RATING_SHORT"]=30.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=15.4, ["MSC_WEAPON_DPS_OH"]=4.6, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
-    -- Combat: Raid (Daggers) (Backstab from behind). About 4% behind swords in the sim.
-    ["COMBAT_DAGGERS"] = { ["ITEM_MOD_AGILITY_SHORT"]=2.78, ["ITEM_MOD_STRENGTH_SHORT"]=1.65, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_HIT_RATING_SHORT"]=23.8, ["ITEM_MOD_CRIT_RATING_SHORT"]=29.3, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=14.4, ["MSC_WEAPON_DPS_OH"]=4.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
-    -- Assassination: Raid (Mutilate) (Assassination 31 / Combat 20, daggers). Mutilate hits with both hands, so the
-    -- off-hand counts for more; Hit and Crit higher (Seal Fate combo points). About 10% behind Combat swords.
-    ["ASSN_MUTILATE"] = { ["ITEM_MOD_AGILITY_SHORT"]=3.05, ["ITEM_MOD_STRENGTH_SHORT"]=1.65, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_HIT_RATING_SHORT"]=25.6, ["ITEM_MOD_CRIT_RATING_SHORT"]=36.1, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=12.2, ["MSC_WEAPON_DPS_OH"]=6.5, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Level-60 raid profiles: SimStudio raid pass (2026-11-29, wowsims Forever sim on the 71139 client, level-63 boss, raid
+    -- buffs, each build's own talents, so ApplyScalers' talent hooks skip them). These are the fresh level-60 weights (the
+    -- level-59 best leveling kit); GearPoints.lua slides them to the pre-raid best-in-slot weights as your gear improves.
+    -- AP sits at 1.5; Hit, Crit and Expertise per 1%.
+    -- Combat: Raid (Combat 30 / Assassination 21, swords, Sinister Strike and Shank). Agility is worth about 1.8x Attack
+    -- Power (its crit); Hit, Crit and Expertise are close. Off-hand weapon DPS is worth about a third of the main hand's.
+    ["COMBAT_RAID"] = { ["ITEM_MOD_AGILITY_SHORT"]=2.7, ["ITEM_MOD_STRENGTH_SHORT"]=1.65, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_HIT_RATING_SHORT"]=27.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=26.9, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=12.9, ["MSC_WEAPON_DPS_OH"]=4.7, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=28.45, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=26.3 },
+    -- Combat: Raid (Daggers) (Combat 30 / Assassination 21, Backstab from behind). About 2% behind swords in the sim.
+    ["COMBAT_DAGGERS"] = { ["ITEM_MOD_AGILITY_SHORT"]=2.64, ["ITEM_MOD_STRENGTH_SHORT"]=1.65, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_HIT_RATING_SHORT"]=29.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=25.4, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=11.1, ["MSC_WEAPON_DPS_OH"]=4.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=29.76, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=27.6 },
+    -- Assassination: Raid (Mutilate) (Assassination 31 / Combat 19 / Subtlety 1, daggers). Mutilate hits with both hands,
+    -- and Crit leads (Seal Fate combo points). Even with Combat swords in the sim.
+    ["ASSN_MUTILATE"] = { ["ITEM_MOD_AGILITY_SHORT"]=3.0, ["ITEM_MOD_STRENGTH_SHORT"]=1.65, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_HIT_RATING_SHORT"]=29.8, ["ITEM_MOD_CRIT_RATING_SHORT"]=34.9, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=10.1, ["MSC_WEAPON_DPS_OH"]=4.3, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=28.51, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=30.6 },
 
 }
 -- PvP profiles: copies of the PvE profile each build plays like; the PvP model (Helpers 5.10) adds

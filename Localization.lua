@@ -57,6 +57,7 @@ L["|cff00ff00SGJ gear point:|r %s, gear power %.0f, below the %s set (%.0f): usi
 L["|cff00ff00SGJ gear point:|r %s, gear power %.0f, above the %s set (%.0f): using that set's weights"] = "|cff00ff00SGJ gear point:|r %s, gear power %.0f, above the %s set (%.0f): using that set's weights"
 L["pre-raid"] = "pre-raid"
 L["Phase 2"] = "Phase 2"
+L["fresh level 60"] = "fresh level 60"
 L["|cff00ff00SGJ gear point:|r %s, gear power %.0f (quest rewards %.0f, best gear %.0f): %.0f%% toward the best-gear weights"] = "|cff00ff00SGJ gear point:|r %s, gear power %.0f (quest rewards %.0f, best gear %.0f): %.0f%% toward the best-gear weights"
 L["Melee"] = "Melee"
 L["Spell"] = "Spell"
