@@ -17,12 +17,8 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.9.6
-    { text = "Frost: AoE Farming now mixes open-world mobs with tougher elite and dungeon packs, and running out of mana with a pack on you counts as a likely death, so Intellect and Mp5 lead.", forever = true },
-    { text = "AoE farming: no health or mana comes back while you gather a pack, so the Protection and Hurricane farming weights change a little.", forever = true },
-    { text = "Frost Mage AoE leveling weights (solo and PvP) are measured again with the same AoE fixes: Intellect counts more from level 30, Stamina and Hp5 less.", forever = true },
-    { text = "Fixed: damage-only spell items (like Seascale Bracers, \"Increases damage done by magical spells and effects\") no longer count as Healing for healers.", forever = true },
-    { text = "Fixed: gear no longer drops to a 0 score when a stat like Armor has a tiny weight (such as at levels 50-59 with Gear for Raiding on)." },
+    -- v3.9.7
+    { text = "Fixed: older items that give healing and spell damage as two numbers counted their spell damage twice since 3.9.6, so some caster upgrades showed as downgrades.", forever = true },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

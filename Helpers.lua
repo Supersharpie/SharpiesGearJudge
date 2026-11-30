@@ -2027,6 +2027,14 @@ function MSC.GetRawItemStats(itemLink)
         if ok and type(api) == "table" then
             for _, key in ipairs(MSC.FOREVER_API_STATS) do
                 local v = api[key]
+                -- Healing (stat 41) and spell damage (stat 42) come from the API as TOTALS, while the scan keeps the
+                -- shared part as Spell Power and only the excess under these keys ("healing up to 94 and damage up
+                -- to 31" = 31 Spell Power + 63 Healing). Compare totals, keep the excess (2026-11-30, 3.9.6 report:
+                -- Hand of Righteousness counted 62 spell damage and 125 healing).
+                if (key == "ITEM_MOD_SPELL_HEALING_DONE_SHORT" or key == "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT")
+                    and type(v) == "number" and not MSC_IsSecret(v) then
+                    v = v - (finalStats["ITEM_MOD_SPELL_POWER_SHORT"] or 0)
+                end
                 if type(v) == "number" and not MSC_IsSecret(v) and v > (finalStats[key] or 0) then
                     -- Damage-only Spell Damage read from the tooltip must not be copied onto Spell Power by the API floor.
                     if not (key == "ITEM_MOD_SPELL_POWER_SHORT" and (finalStats["ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"] or 0) >= v) then

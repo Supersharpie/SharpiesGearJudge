@@ -36,6 +36,10 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.9.7
+
+- **Fixed:** older items that give healing and spell damage as two numbers (such as Hand of Righteousness) counted their spell damage twice since 3.9.6, so some caster upgrades showed as downgrades.
+
 ### 3.9.6
 
 - **Frost: AoE Farming:** weights mix open-world mobs with tougher elite and dungeon packs; running out of mana with a pack on you counts as a likely death, so Intellect and Mp5 lead.

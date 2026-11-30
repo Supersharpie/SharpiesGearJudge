@@ -1,5 +1,10 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.9.7
+
+### 🐛 Fixed
+- Items that list healing and spell damage separately ("Increases healing done by up to 94 and damage done by up to 31 for all magical spells and effects", such as Hand of Righteousness or Whitemane's Chapeau) counted their spell damage twice since 3.9.6 on WoW Forever, and their healing above the shared part too. Casters saw some upgrades as downgrades (and the reverse), and Spell Impact moved the wrong way. The game's own item stats now only add what the tooltip read missed. Thanks Jack for the report.
+
 ## 🚀 v3.9.6
 
 ### 🔧 Farming Profiles (WoW Forever)
