@@ -17,14 +17,12 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.9.5
-    { text = "Fishing: while a fishing pole is equipped, weapons aren't judged, so Equip Best Upgrade, loot alerts and the Lab's Best in Bag no longer swap your pole for a weapon." },
-    { text = "Farming profiles: the Warrior Protection and Arms, Retribution, and Shaman Elemental and Tank AoE farming profiles are removed; a saved choice now uses the matching raid profile.", forever = true },
-    { text = "Talents, Shaman: the Tank: AoE Farming build is removed; Tank: Dungeon Leveling now leads to Enhancement: Raid at 60.", forever = true },
-    { text = "AllClassPlan: its tooltip upgrade check adds lines Gear Judge read as item stats, so some items looked like big upgrades. Gear Judge now offers to turn that check off, like it does for Pawn." },
-    { text = "Farming profiles: the Frost Mage, Protection Paladin, Shadow Priest, Demonology Warlock and Hurricane Druid farming weights are redone with a new farm model that keeps pulls safe.", forever = true },
-    { text = "Protection: AoE Farming now scores thorns, damage on block, Force Reactive Disk and heal-when-struck gear such as Demon Forged Breastplate.", forever = true },
-    { text = "Talents: the five farming builds are searched again on the new farm model, and Balance: Hurricane Farming is back with the talents the November 26 hotfix renamed or removed replaced.", forever = true },
+    -- v3.9.6
+    { text = "Frost: AoE Farming now mixes open-world mobs with tougher elite and dungeon packs, and running out of mana with a pack on you counts as a likely death, so Intellect and Mp5 lead.", forever = true },
+    { text = "AoE farming: no health or mana comes back while you gather a pack, so the Protection and Hurricane farming weights change a little.", forever = true },
+    { text = "Frost Mage AoE leveling weights (solo and PvP) are measured again with the same AoE fixes: Intellect counts more from level 30, Stamina and Hp5 less.", forever = true },
+    { text = "Fixed: damage-only spell items (like Seascale Bracers, \"Increases damage done by magical spells and effects\") no longer count as Healing for healers.", forever = true },
+    { text = "Fixed: gear no longer drops to a 0 score when a stat like Armor has a tiny weight (such as at levels 50-59 with Gear for Raiding on)." },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

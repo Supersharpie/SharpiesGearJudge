@@ -21,9 +21,11 @@ Mage.Weights = {
     -- FROST_AOE: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the MAGE_AOE_FARM build's
     -- talents at the main farm spot, mobs 3 levels below you, its best farm gear set), 2026-11-29 Farm pass.
     -- Gathers up to 15 mobs: Frost Nova, Blizzard with Improved Blizzard and Permafrost, Cone of Cold (Fingers of Frost
-    -- from Blizzard's chill), Ice Barrier on cooldown; drinking binds, so Mp5 and Spirit lead.
+    -- from Blizzard's chill), Ice Barrier on cooldown. 3.9.6: a 50/50 blend of open-world mobs 57 and packs with 1.8x
+    -- their health (elites, dungeon AoE packs: ~5,500 mana a pull). No regen while you gather; running dry with a pack
+    -- on you is a wipe risk (a soft penalty past 1%), so Intellect and Mp5 lead and Spirit stays below Intellect.
     -- Tempered (user): Intellect / Spirit / Mp5 / Stamina at most 3x Spell Power, Stamina at least 1x, Hit / Crit at most 25.
-    ["FROST_AOE"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FROST_DAMAGE_SHORT"]=2.01, ["ITEM_MOD_STAMINA_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=2.21, ["ITEM_MOD_SPIRIT_SHORT"]=2.21, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=6.0, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=1.55, ["ITEM_MOD_ARMOR_SHORT"]=0.09, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.0 },
+    ["FROST_AOE"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FROST_DAMAGE_SHORT"]=2.05, ["ITEM_MOD_STAMINA_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=6.0, ["ITEM_MOD_SPIRIT_SHORT"]=1.99, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=6.0, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=0.65, ["ITEM_MOD_ARMOR_SHORT"]=0.03, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.0 },
 
 }
 -- PvP profiles: copies of the PvE profile each build plays like; the PvP model (Helpers 5.10) adds

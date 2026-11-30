@@ -1714,6 +1714,11 @@ L["AllClassPlan: its tooltip upgrade check adds lines Gear Judge read as item st
 L["Farming profiles: the Frost Mage, Protection Paladin, Shadow Priest, Demonology Warlock and Hurricane Druid farming weights are redone with a new farm model that keeps pulls safe."] = "刷怪設定檔：冰霜法師、防護聖騎士、暗影牧師、惡魔學術士和颶風德魯伊的刷怪權重，已用能確保拉怪安全的新刷怪模型重新計算。"
 L["Protection: AoE Farming now scores thorns, damage on block, Force Reactive Disk and heal-when-struck gear such as Demon Forged Breastplate."] = "防護：範圍刷怪現在會計算荊棘、格擋傷害、反應力場盾，以及魔鑄胸甲這類受擊時治療的裝備。"
 L["Talents: the five farming builds are searched again on the new farm model, and Balance: Hurricane Farming is back with the talents the November 26 hotfix renamed or removed replaced."] = "天賦：五套刷怪配置已用新刷怪模型重新搜尋，平衡：颶風刷怪也回來了，11月26日熱修正改名或移除的天賦已替換。"
+L["Frost: AoE Farming now mixes open-world mobs with tougher elite and dungeon packs, and running out of mana with a pack on you counts as a likely death, so Intellect and Mp5 lead."] = "冰霜：範圍刷怪現在混合野外怪物與更耐打的精英和地城怪群，拉著一群怪時法力耗盡視為很可能死亡，所以智力和Mp5優先。"
+L["AoE farming: no health or mana comes back while you gather a pack, so the Protection and Hurricane farming weights change a little."] = "範圍刷怪：聚怪時不會回復生命和法力，所以防護和颶風的刷怪權重稍有變化。"
+L["Frost Mage AoE leveling weights (solo and PvP) are measured again with the same AoE fixes: Intellect counts more from level 30, Stamina and Hp5 less."] = "冰霜法師範圍升級權重（單刷與PvP）已用同樣的範圍修正重新測量：30級起智力更重要，耐力和Hp5較不重要。"
+L["Fixed: damage-only spell items (like Seascale Bracers, \"Increases damage done by magical spells and effects\") no longer count as Healing for healers."] = "已修正：只增加法術傷害的裝備（例如海鱗護腕，「提高法術和魔法效果所造成的傷害」）不再被治療者算成治療量。"
+L["Fixed: gear no longer drops to a 0 score when a stat like Armor has a tiny weight (such as at levels 50-59 with Gear for Raiding on)."] = "已修正：當護甲這類屬性的權重極低時（例如 50-59 級開啟「為團隊副本配裝」時），裝備不再掉成 0 分。"
 L["|cff00ff00SGJ gear point:|r %s, gear power %.0f (quest rewards %.0f, best gear %.0f): %.0f%% toward the best-gear weights"] = "|cff00ff00SGJ 裝備點：|r %s，裝備強度 %.0f（任務獎勵 %.0f，最佳裝備 %.0f）：往最佳裝備權重 %.0f%%"
 L["Level-60 weights now also account for your gear tier: from pre-raid best in slot toward Tier 1, each stat shifts toward its Tier 1 value (/sgj gearpoint shows where you are)."] = "60級權重現在也會考慮你的裝備階段：從團隊前最佳裝備往T1前進時，每項屬性都會移向其T1數值（/sgj gearpoint 顯示你的位置）。"
 L["Raid weights for most DPS specs now also account for your gear tier, measured with the wowsims classic simulator (/sgj gearpoint shows where you are)."] = "多數輸出專精的團隊權重現在也會考慮你的裝備階段，數值以 wowsims classic 模擬器測得（/sgj gearpoint 顯示你的位置）。"
@@ -1995,7 +2000,7 @@ L["decreases the magical resistances of your spell targets by (%d+)"] = "decreas
 L["fist weapons"] = "fist weapons"
 L["melee and ranged attack power"] = "melee and ranged attack power"
 L["melee attacks with this weapon deal"] = "melee attacks with this weapon deal"
-L["^your spells pierce (%d+) magical resistances"] = "^your spells pierce (%d+) magical resistances"
+L["^your spells pierce (%d+) magical resistance"] = "^your spells pierce (%d+) magical resistance"
 
 -- Lines English reads as no stat (class-ability bonuses, pets, damage taken, death effects), generated 2026-11-17
 -- by SharpiesGearJudge-Research/locale_not_a_stat.py from this client's own text.

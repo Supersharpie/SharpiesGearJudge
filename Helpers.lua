@@ -1986,6 +1986,9 @@ MSC.FOREVER_API_STATS = {
     "ITEM_MOD_STRENGTH_SHORT", "ITEM_MOD_AGILITY_SHORT", "ITEM_MOD_STAMINA_SHORT", "ITEM_MOD_INTELLECT_SHORT", "ITEM_MOD_SPIRIT_SHORT",
     "ITEM_MOD_SPELL_POWER_SHORT", "ITEM_MOD_SPELL_HEALING_DONE_SHORT", "ITEM_MOD_ATTACK_POWER_SHORT", "ITEM_MOD_RANGED_ATTACK_POWER_SHORT",
     "ITEM_MOD_MANA_REGENERATION_SHORT",
+    -- damage-only spell damage (stat 42; 2026-11-29, Seascale Bracers): the scan keeps it apart from Spell Power, so the
+    -- floor does too (a max, never a sum)
+    "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT",
 }
 MSC.FOREVER_API_SCHOOL_DAMAGE = {}
 for _, school in ipairs({ "SHADOW", "FIRE", "FROST", "ARCANE", "NATURE", "HOLY" }) do
@@ -2024,7 +2027,12 @@ function MSC.GetRawItemStats(itemLink)
         if ok and type(api) == "table" then
             for _, key in ipairs(MSC.FOREVER_API_STATS) do
                 local v = api[key]
-                if type(v) == "number" and not MSC_IsSecret(v) and v > (finalStats[key] or 0) then finalStats[key] = v end
+                if type(v) == "number" and not MSC_IsSecret(v) and v > (finalStats[key] or 0) then
+                    -- Damage-only Spell Damage read from the tooltip must not be copied onto Spell Power by the API floor.
+                    if not (key == "ITEM_MOD_SPELL_POWER_SHORT" and (finalStats["ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"] or 0) >= v) then
+                        finalStats[key] = v
+                    end
+                end
             end
             -- School spell damage (2026-11-16, GitHub issue 23): GetItemStats names it ITEM_MOD_<SCHOOL>_DAMAGE_DONE_SHORT,
             -- the scan ITEM_MOD_<SCHOOL>_DAMAGE_SHORT. Same max rule.
@@ -2909,8 +2917,6 @@ function MSC.GetItemScore(stats, weights, specName, slotId)
         return math_max(0, MSC.Round(stats._MANUAL_SCORE, 1))
     end
     local score = 0
-    local usefulRaw = 0
-    local uselessRaw = 0
     -- Forever items carry raw Combat Ratings (e.g. "+10 Hit Rating"), confirmed
     -- against real datamined items (foreverchanges.pro) and this file's own
     -- CombatRatingScalars table -- 10 rating = 1% Hit at level 60, etc. Every
@@ -2977,7 +2983,6 @@ function MSC.GetItemScore(stats, weights, specName, slotId)
             if w < 0 and (weightKey == "MSC_WEAPON_SPEED" or weightKey == "MSC_OH_WEAPON_SPEED") then
                 local fast = -w * math_max(0, FAST_SPEED_REF - val)
                 score = score + fast
-                if fast > 0 then usefulRaw = usefulRaw + val end
             end
             if w > 0 then
                 local finalVal = val
@@ -2987,7 +2992,6 @@ function MSC.GetItemScore(stats, weights, specName, slotId)
                 end
                 if slotId == 17 and isWeaponDps and weightKey ~= "MSC_WEAPON_DPS_OH" then finalVal = val * 0.5 end
                 score = score + (finalVal * w)
-                if w >= 0.02 then usefulRaw = usefulRaw + val else uselessRaw = uselessRaw + val end
             end
             -- Spell Power also heals, so its healing half scores at the
             -- Healing weight. This used to happen only on the full-character
@@ -2997,7 +3001,6 @@ function MSC.GetItemScore(stats, weights, specName, slotId)
                 local hw = weights["ITEM_MOD_SPELL_HEALING_DONE_SHORT"] or 0
                 if hw > 0 then
                     score = score + (val * hw)
-                    if w < 0.02 then usefulRaw = usefulRaw + val end
                 end
             end
             -- (No implicit "+Healing grants 1/3 as Spell Power" bonus on Forever:
@@ -3031,7 +3034,6 @@ function MSC.GetItemScore(stats, weights, specName, slotId)
         if resVal > 0 and resWeight <= 0.05 then score = score - (resVal * 1.5) end
     end
 
-    if uselessRaw > (usefulRaw * 2) then return 0 end
     return math_max(0, MSC.Round(score, 1))
 end
 

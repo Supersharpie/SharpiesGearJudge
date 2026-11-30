@@ -36,6 +36,14 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.9.6
+
+- **Frost: AoE Farming:** weights mix open-world mobs with tougher elite and dungeon packs; running out of mana with a pack on you counts as a likely death, so Intellect and Mp5 lead.
+- **AoE farming:** no health or mana comes back while you gather a pack; Protection and Hurricane farming weights change a little.
+- **Frost Mage AoE leveling:** solo and PvP weights measured again with the same AoE fixes; Intellect counts more from 30, Stamina and Hp5 less.
+- **Fixed (Forever):** damage-only spell items (like Seascale Bracers, "Increases damage done by magical spells and effects") no longer count as Healing for healers.
+- **Fixed:** gear no longer drops to a 0 score when a stat like Armor has a tiny weight (such as at levels 50-59 with Gear for Raiding on).
+
 ### 3.9.5 (Talents 1.4.12, Laboratory 3.1.6)
 
 - **Farming profiles:** the Warrior Protection and Arms, Retribution, and Shaman Elemental and Tank AoE farming profiles are removed; a saved choice uses the matching raid profile.

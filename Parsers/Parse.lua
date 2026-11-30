@@ -289,6 +289,10 @@ MSC.Scanner.TermMap = {
 if MSC.IsForever then
     MSC.Scanner.BaseStatMap[MSC.L["spell damage"]] = "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"
     MSC.Scanner.TermMap[MSC.L["spell damage"]] = "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"
+    -- The long damage-only wordings too (2026-11-29, Seascale Bracers: "Increases damage done by magical spells and
+    -- effects by up to 10" scored as Healing for healers). "damage and healing ..." keys stay Spell Power.
+    MSC.Scanner.TermMap[MSC.L["damage done by magical spells and effects"]] = "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"
+    MSC.Scanner.TermMap[MSC.L["spell damage rating"]] = "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"
 end
 
 -- Bonus armor on the French client (2026-11-25, GitHub issue 24): "+100 d'armure" names the stat with the elided "d'",
@@ -437,8 +441,8 @@ MSC.Scanner.EquipPatterns = {
     { p = MSC.L["^%+(%d+) attack power%. "], valIdx = 1, fixedStat = "ITEM_MOD_ATTACK_POWER_SHORT" },
     { p = MSC.L["^increased (.-) %+(%d+)"], func = AddIncreasedSkill },
     { p = MSC.L["decreases the magical resistances of your spell targets by (%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_PENETRATION_SHORT" },
-    -- Rune of Perfection: "Your spells pierce 3 Magical Resistances. Gain an additional 7 ... in Forest and Grassland areas." (base only)
-    { p = MSC.L["^your spells pierce (%d+) magical resistances"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_PENETRATION_SHORT" },
+    -- Rune of Perfection / Spell Penetration items: "Your spells pierce 3 Magical Resistance(s)." (base only)
+    { p = MSC.L["^your spells pierce (%d+) magical resistance"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_PENETRATION_SHORT" },
     { p = MSC.L["^%+(%d+) spell damage vs (.+)$"], func = function(v, c, _, o) return AddVsCreature(MSC.IsForever and "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT" or "ITEM_MOD_SPELL_POWER_SHORT")(v, c, nil, o) end },
     { p = MSC.L["damage done to (.-) by magical spells and effects by up to (%d+)"], func = AddSpellVsCreature },
 
@@ -491,9 +495,12 @@ MSC.Scanner.EquipPatterns = {
 
     -- [[ CASTING STATS ]]
     { p = MSC.L["damage and healing.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_POWER_SHORT", upTo = true },
-    { p = MSC.L["damage done by magical.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_POWER_SHORT", upTo = true },
-    { p = MSC.L["damage done by spells.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_POWER_SHORT", upTo = true },
-    { p = MSC.L["spell damage.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_POWER_SHORT", upTo = true },
+    -- dmgOnly (2026-11-29, Discord report: Seascale Bracers "Increases damage done by magical spells and effects by up
+    -- to 10" counted as Healing): on Forever these damage-only wordings are Spell Damage (TryEquipPattern), not Spell
+    -- Power, which on Forever heals too. A line that also names healing stays Spell Power.
+    { p = MSC.L["damage done by magical.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_POWER_SHORT", upTo = true, dmgOnly = true },
+    { p = MSC.L["damage done by spells.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_POWER_SHORT", upTo = true, dmgOnly = true },
+    { p = MSC.L["spell damage.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_POWER_SHORT", upTo = true, dmgOnly = true },
     { p = MSC.L["spell power.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_POWER_SHORT", upTo = true },
     { p = MSC.L["healing done.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_HEALING_DONE_SHORT", upTo = true },
     { p = MSC.L["healing.-(%d+)"], valIdx = 1, fixedStat = "ITEM_MOD_SPELL_HEALING_DONE_SHORT", upTo = true },
@@ -933,7 +940,11 @@ local function TryEquipPattern(pat, cleanText, text, outputStats, outputProcs)
                 if idx and s and s[idx] then val = val * s[idx] end
             end
             if val and pat.scale then val = val * pat.scale end -- language patterns: weapon skill points -> rating (x2.5)
-            outputStats[pat.fixedStat] = (outputStats[pat.fixedStat] or 0) + (val or 1)
+            local stat = pat.fixedStat
+            if pat.dmgOnly and MSC.IsForever and not string_find(cleanText, string_lower(MSC.L["healing"]), 1, true) then
+                stat = "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"   -- damage only (EquipPatterns above)
+            end
+            outputStats[stat] = (outputStats[stat] or 0) + (val or 1)
             return true
         elseif val and name then
             local key = MSC.Scanner.LookupTerm(name, true)

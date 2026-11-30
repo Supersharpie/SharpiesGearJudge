@@ -1724,6 +1724,11 @@ L["AllClassPlan: its tooltip upgrade check adds lines Gear Judge read as item st
 L["Farming profiles: the Frost Mage, Protection Paladin, Shadow Priest, Demonology Warlock and Hurricane Druid farming weights are redone with a new farm model that keeps pulls safe."] = "파밍 프로필: 냉기 마법사, 보호 성기사, 암흑 사제, 악마 흑마법사, 허리케인 드루이드의 파밍 가중치를 풀링을 안전하게 유지하는 새 파밍 모델로 다시 계산했습니다."
 L["Protection: AoE Farming now scores thorns, damage on block, Force Reactive Disk and heal-when-struck gear such as Demon Forged Breastplate."] = "보호: 광역 파밍이 이제 가시 피해, 방패 막기 피해, 반응형 역장 방패, 그리고 악마의 룬 흉갑처럼 피격 시 치유하는 장비를 점수에 반영합니다."
 L["Talents: the five farming builds are searched again on the new farm model, and Balance: Hurricane Farming is back with the talents the November 26 hotfix renamed or removed replaced."] = "특성: 다섯 가지 파밍 빌드를 새 파밍 모델로 다시 찾았고, 균형: 허리케인 파밍이 11월 26일 핫픽스로 이름이 바뀌거나 삭제된 특성을 교체해 돌아왔습니다."
+L["Frost: AoE Farming now mixes open-world mobs with tougher elite and dungeon packs, and running out of mana with a pack on you counts as a likely death, so Intellect and Mp5 lead."] = "냉기: 광역 파밍이 이제 야외 몹과 더 단단한 정예·던전 무리를 함께 반영하고, 무리를 끌고 있는데 마나가 떨어지면 거의 죽는 것으로 계산해 지능과 Mp5가 가장 중요합니다."
+L["AoE farming: no health or mana comes back while you gather a pack, so the Protection and Hurricane farming weights change a little."] = "광역 파밍: 무리를 모으는 동안에는 생명력과 마나가 회복되지 않으므로 보호와 태풍 파밍 가중치가 조금 바뀝니다."
+L["Frost Mage AoE leveling weights (solo and PvP) are measured again with the same AoE fixes: Intellect counts more from level 30, Stamina and Hp5 less."] = "냉기 마법사 광역 레벨업 가중치(솔로와 PvP)를 같은 광역 수정으로 다시 측정했습니다. 30레벨부터 지능이 더 중요하고 체력과 Hp5는 덜 중요합니다."
+L["Fixed: damage-only spell items (like Seascale Bracers, \"Increases damage done by magical spells and effects\") no longer count as Healing for healers."] = "수정: 공격력만 올려 주는 주문 장비(예: Seascale Bracers, \"주문 및 효과에 의한 피해가 증가\")가 치유사에게 더 이상 치유량으로 계산되지 않습니다."
+L["Fixed: gear no longer drops to a 0 score when a stat like Armor has a tiny weight (such as at levels 50-59 with Gear for Raiding on)."] = "수정: 방어도처럼 비중이 아주 작은 능력치 때문에 장비 점수가 0으로 떨어지던 문제(예: 50~59레벨에서 공격대용 장비를 켰을 때)를 고쳤습니다."
 L["|cff00ff00SGJ gear point:|r %s, gear power %.0f (quest rewards %.0f, best gear %.0f): %.0f%% toward the best-gear weights"] = "|cff00ff00SGJ 장비 지점:|r %s, 장비 위력 %.0f (퀘스트 보상 %.0f, 최고 장비 %.0f): 최고 장비 가중치 쪽으로 %.0f%%"
 L["Level-60 weights now also account for your gear tier: from pre-raid best in slot toward Tier 1, each stat shifts toward its Tier 1 value (/sgj gearpoint shows where you are)."] = "60레벨 가중치가 이제 장비 단계도 반영합니다: 공격대 전 최고 장비에서 티어 1로 갈수록 각 능력치가 티어 1 값 쪽으로 이동합니다 (/sgj gearpoint로 현재 위치 확인)."
 L["Raid weights for most DPS specs now also account for your gear tier, measured with the wowsims classic simulator (/sgj gearpoint shows where you are)."] = "대부분의 공격 전문화 공격대 가중치가 이제 장비 단계도 반영합니다. wowsims classic 시뮬레이터로 측정했습니다 (/sgj gearpoint로 현재 위치 확인)."
@@ -2005,7 +2010,7 @@ L["decreases the magical resistances of your spell targets by (%d+)"] = "decreas
 L["fist weapons"] = "fist weapons"
 L["melee and ranged attack power"] = "melee and ranged attack power"
 L["melee attacks with this weapon deal"] = "melee attacks with this weapon deal"
-L["^your spells pierce (%d+) magical resistances"] = "^your spells pierce (%d+) magical resistances"
+L["^your spells pierce (%d+) magical resistance"] = "^your spells pierce (%d+) magical resistance"
 
 -- Lines English reads as no stat (class-ability bonuses, pets, damage taken, death effects), generated 2026-11-17
 -- by SharpiesGearJudge-Research/locale_not_a_stat.py from this client's own text.
