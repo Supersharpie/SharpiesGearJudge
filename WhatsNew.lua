@@ -17,8 +17,8 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.9.7
-    { text = "Fixed: older items that give healing and spell damage as two numbers counted their spell damage twice since 3.9.6, so some caster upgrades showed as downgrades.", forever = true },
+    -- v3.9.8
+    { text = "Fixed: \"of Healing\" items (such as +35 Healing, +12 Spell Power) counted the Spell Power as extra healing, so healers overrated them.", forever = true },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

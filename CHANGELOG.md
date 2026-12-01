@@ -1,5 +1,10 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.9.8
+
+### 🐛 Fixed
+- "of Healing" items on WoW Forever (such as Opulent Gloves of Healing, "+35 Healing, +12 Spell Power") give 35 healing and 12 spell damage: the game shows its spell damage stat as Spell Power on these. Gear Judge counted the 12 as healing too (47), so healers overrated every "of Healing" item. Damage values were already right.
+
 ## 🚀 v3.9.7
 
 ### 🐛 Fixed

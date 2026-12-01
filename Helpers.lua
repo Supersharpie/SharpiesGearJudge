@@ -2025,6 +2025,18 @@ function MSC.GetRawItemStats(itemLink)
         local getStats = (C_Item and C_Item.GetItemStats) or GetItemStats
         local ok, api = pcall(getStats, itemLink)
         if ok and type(api) == "table" then
+            -- An item with healing (stat 41) and spell damage (stat 42) but no Spell Power (stat 45): what the scan read
+            -- as Spell Power is the stat-42 damage ("of Healing" suffix: "+35 Healing, +12 Spell Power" is 35 healing and
+            -- 12 damage, not 47 healing). Move it to Spell Damage; the healing total then comes from stat 41 below
+            -- (2026-11-30, 3.9.8).
+            local aSP, aDmg = api["ITEM_MOD_SPELL_POWER_SHORT"], api["ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"]
+            local sSP = finalStats["ITEM_MOD_SPELL_POWER_SHORT"] or 0
+            if type(aDmg) == "number" and not MSC_IsSecret(aDmg) and aDmg > 0
+                and not (type(aSP) == "number" and not MSC_IsSecret(aSP) and aSP > 0)
+                and sSP > 0 and sSP <= aDmg then
+                finalStats["ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"] = (finalStats["ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"] or 0) + sSP
+                finalStats["ITEM_MOD_SPELL_POWER_SHORT"] = nil
+            end
             for _, key in ipairs(MSC.FOREVER_API_STATS) do
                 local v = api[key]
                 -- Healing (stat 41) and spell damage (stat 42) come from the API as TOTALS, while the scan keeps the
