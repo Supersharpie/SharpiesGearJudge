@@ -36,6 +36,12 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.9.9 (Talents 1.4.13, XP 1.2.0)
+
+- **December 1 hotfix:** Stamina counts as 15 health a point, and every class's solo leveling weights are measured again with the stronger food, drinks and outdoor mobs (for Priests, the dungeon and PvP weights too).
+- **Talents:** 20 leveling builds get faster talent orders after the hotfix.
+- **XP Bar:** works with Sharpie's Leveling Guide: the guide's next turn-ins show on the bar, with a marker for its level goals and the chapter's time left.
+
 ### 3.9.8
 
 - **Fixed:** "of Healing" items (such as +35 Healing, +12 Spell Power) counted the Spell Power as extra healing, so healers overrated them.

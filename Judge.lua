@@ -421,7 +421,8 @@ function MSC.ExpandDerivedStats(baseStats, itemLink, outTable)
     -- === A. STAMINA -> HEALTH ===
 	local stam = dest["ITEM_MOD_STAMINA_SHORT"] or 0
     if stam > 0 then
-        local hpPerStam = 10; if race == "Tauren" then hpPerStam = 10.5 end 
+        -- WoW Forever: 15 health a Stamina point since the Dec 1 2026 hotfix (Classic Era / TBC: 10); Tauren +5%
+        local hpPerStam = MSC.IsForever and 15 or 10; if race == "Tauren" then hpPerStam = hpPerStam * 1.05 end 
         if class == "DRUID" then local r = Rank("HEART_WILD"); if r > 0 then hpPerStam = hpPerStam * (1 + (0.04 * r)) end end
         dest["ITEM_MOD_HEALTH_SHORT"] = (dest["ITEM_MOD_HEALTH_SHORT"] or 0) + (stam * hpPerStam)
     end

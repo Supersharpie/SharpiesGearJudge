@@ -1,5 +1,15 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.9.9
+
+### 🔧 Leveling Weights (WoW Forever)
+- The December 1 hotfix is in the models: Stamina gives 15 health a point above 20 (was 10), food, bandages and healing potions heal 25% more, drinks give 25% more mana, and outdoor mobs hit 20% harder. Every class's solo leveling weights are measured again. Most casters and healers value Stamina more, and Spirit and Mp5 a little less.
+- Priest: the dungeon, dungeon healer and PvP leveling weights are measured again too. The other classes' dungeon and PvP weights follow in the next update.
+- Warlock: Demonology and Destruction leveling weights now price Stamina and Spirit with the hotfix's food and drink.
+
+### 🔧 Changed (WoW Forever)
+- Health on items counts as Stamina at 15 health a point (it was 10), in every weight and in the PvP survival score.
+
 ## 🚀 v3.9.8
 
 ### 🐛 Fixed

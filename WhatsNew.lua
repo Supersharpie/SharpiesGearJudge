@@ -17,8 +17,10 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.9.8
-    { text = "Fixed: \"of Healing\" items (such as +35 Healing, +12 Spell Power) counted the Spell Power as extra healing, so healers overrated them.", forever = true },
+    -- v3.9.9
+    { text = "December 1 hotfix: Stamina counts as 15 health a point, and every class's solo leveling weights are measured again with the stronger food, drinks and outdoor mobs (for Priests, dungeon and PvP too).", forever = true },
+    { text = "Talents plugin: 20 leveling builds get faster talent orders after the hotfix.", forever = true },
+    { text = "XP Bar 1.2.0: works with Sharpie's Leveling Guide. The guide's next turn-ins show on the bar, with a marker for its level goals and the chapter's time left.", forever = true },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

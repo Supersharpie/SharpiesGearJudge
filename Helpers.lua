@@ -1621,7 +1621,10 @@ MSC.ForeverManaKeys = {
 -- GetRaidBlend returns 0 while PvP weights are active.
 -- Level tables (keyframes, blended by level):
 --   HP: the client's ExpectedStat PlayerHealth (naked) x 1.35 for gear
---       (x1.25 at 10, x1.4 at 60).
+--       (x1.25 at 10, x1.4 at 60), then x the Dec 1 2026 hotfix's gain
+--       (15 health a Stamina point, was 10): +21% at 10, +27-29% at 20-50,
+--       +35% at 60 (Blizzard: dungeon / Honor gear).
+--       Was 238, 679, 1185, 1827, 2603, 3644.
 --   AP_EQ: attack power + 14 x weapon DPS of an average leveler.
 --   SP_EQ: the main nuke's base damage over its coefficient + spell power
 --       from gear; HEAL_EQ the same for heals (base about 2.5x).
@@ -1633,7 +1636,7 @@ MSC.ForeverPvP = {
     CRIT_MULT = 1.1,
     REGEN_MULT = 0.6,
     LEVELS  = { 10,  20,  30,   40,   50,   60 },
-    HP      = { 238, 679, 1185, 1827, 2603, 3644 },
+    HP      = { 288, 869, 1529, 2320, 3280, 4919 },
     AP_EQ   = { 138, 330, 572,  834,  1140, 1500 },
     SP_EQ   = { 31,  94,  224,  421,  650,  911 },
     HEAL_EQ = { 78,  235, 615,  1160, 1690, 2050 },
@@ -1755,16 +1758,16 @@ function MSC.ApplyForeverPvP(weights, level, class)
     if perPct <= 0 then return end
 
     local hp = PvPLevelValue(P.HP, level)
-    local staminaPerPct = hp / 1000 -- 10 health per Stamina
+    local staminaPerPct = hp / 1500 -- 15 health per Stamina (Dec 1 2026 hotfix; was 10)
     local stam = P.SURVIVAL * perPct / staminaPerPct
     local function raise(key, v)
         if v > (weights[key] or 0) then weights[key] = v end
     end
     raise("ITEM_MOD_STAMINA_SHORT", stam)
-    raise("ITEM_MOD_HEALTH_SHORT", stam / 10)
+    raise("ITEM_MOD_HEALTH_SHORT", stam / 15)
 
     -- One point of each, as a fraction of health, converted to Stamina.
-    local stamFrac = 10 / hp
+    local stamFrac = 15 / hp
     local apl = P.ARMOR_PER_LEVEL[class] or { 26, 26 }
     local armor = (level >= 40 and apl[2] or apl[1]) * level
     local armorFrac = P.PHYSICAL_SHARE / (400 + 85 * level + armor)
