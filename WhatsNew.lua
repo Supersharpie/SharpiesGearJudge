@@ -17,10 +17,13 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.9.9
-    { text = "December 1 hotfix: Stamina counts as 15 health a point, and every class's solo leveling weights are measured again with the stronger food, drinks and outdoor mobs (for Priests, dungeon and PvP too).", forever = true },
-    { text = "Talents plugin: 20 leveling builds get faster talent orders after the hotfix.", forever = true },
-    { text = "XP Bar 1.2.0: works with Sharpie's Leveling Guide. The guide's next turn-ins show on the bar, with a marker for its level goals and the chapter's time left.", forever = true },
+    -- v3.10.0
+    { text = "December 1 hotfix, dungeons and PvP: every class's dungeon leveling weights (damage dealers, healers and tanks) and PvP leveling weights are measured again.", forever = true },
+    { text = "Talents plugin: 23 dungeon builds and 9 PvP leveling builds get faster talent orders after the hotfix.", forever = true },
+    { text = "Hunter: Spell Power no longer counts in Hunter leveling weights (Serpent Sting doesn't scale with it), so caster weapons no longer show as Hunter upgrades.", forever = true },
+    { text = "Bag upgrade arrows now show in EllesmereUI's bags and bank.", forever = true },
+    { text = "Spell Impact can now show only while you hold Shift, with the upgrade or downgrade verdict always on (option under Show Spell Impact in the settings).", forever = true },
+    { text = "Roster 1.3.0: other addons can now show your alts' upgrades with Roster's own numbers.", forever = true },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

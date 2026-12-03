@@ -1,5 +1,19 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.10.0
+
+### 🔧 Leveling Weights (WoW Forever)
+- Dungeon leveling weights are measured again for every class with the December 1 hotfix (Stamina gives 15 health a point, stronger food and drinks; mobs in dungeons from level 50 hit 10% harder): damage dealers, healers and tanks. Priest's were done in 3.9.9.
+- PvP leveling weights are measured again for every class with the hotfix, with the new PvP talent orders of Talents 1.4.14. Priest's were done in 3.9.9.
+- Tanks: health on items counts as Stamina at 15 health a point in the Paladin and Shaman dungeon tank weights too (it was 10).
+
+### 🐛 Fixed (WoW Forever)
+- Hunter: Spell Power and Nature damage no longer count in any Hunter leveling weight. Hunters' Serpent Sting doesn't scale with Spell Power, so caster items (such as Swinetusk Shank, +39 Spell Power) showed as Hunter upgrades while Spell Impact showed every shot getting weaker. The Hunter leveling gear Gear Judge measures on is picked again without those caster items, and the solo and dungeon Hunter weights are measured again on it.
+
+### ✨ New
+- Bag upgrade arrows now show in **EllesmereUI** bags and bank (top-right corner of each item).
+- **Spell Impact Only With Shift** (settings, under Show Spell Impact): the upgrade or downgrade verdict always shows, and the Spell Impact block only while you hold Shift.
+
 ## 🚀 v3.9.9
 
 ### 🔧 Leveling Weights (WoW Forever)

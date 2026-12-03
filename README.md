@@ -14,17 +14,19 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 
 | Class | Solo leveling | Dungeon leveling | PvP leveling | Raid (60) | Farming (60) |
 |---|---|---|---|---|---|
-| Warrior | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | — |
-| Rogue | ✅ Done (3.4.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | — |
-| Hunter | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | — |
-| Paladin | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
-| Mage | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
-| Warlock | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
-| Priest | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
-| Shaman | ✅ Done (3.4.3) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | — |
-| Druid | ✅ Done (3.8.1) | ✅ Done (3.4.4) | ✅ Done (3.9.1) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Warrior | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
+| Rogue | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
+| Hunter | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
+| Paladin | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Mage | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Warlock | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Priest | ✅ Done (3.9.9) | ✅ Done (3.9.9) | ✅ Done (3.9.9) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Shaman | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
+| Druid | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
 
 ✅ done on real gear (raid: up to pre-raid gear, **Experimental** until tried at 60) · 🔄 in progress · ⏳ planned. Raid gear past pre-raid comes once the raids open.
+
+**December 1 hotfix pass (done, 3.9.9 and 3.10.0):** every leveling build searched again and every leveling weight measured again with the hotfix (Stamina at 15 health a point, stronger food and drinks, harder mobs): solo in 3.9.9, dungeon and PvP in 3.10.0.
 
 **Level-60 pre-raid pass (done, 3.9.4):** all 29 raid builds searched again on the current talents and the new pre-raid gear (the 8 that were hidden are back), and every raid spec's weights measured on its build; at 60 they slide with your gear from a fresh 60 to pre-raid best in slot.
 
@@ -35,6 +37,15 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 > Covers Gear Judge and its plugins (Talents, Roster, Roadmap, Laboratory, XP). Plugin changes start with the plugin's name, and each heading lists the plugin versions released with it.
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
+
+### 3.10.0 (Talents 1.4.14, Roster 1.3.0)
+
+- **December 1 hotfix, dungeons and PvP:** every class's dungeon leveling weights (damage, healers and tanks) and PvP leveling weights are measured again.
+- **Talents:** 23 dungeon builds and 9 PvP leveling builds get faster talent orders after the hotfix.
+- **Roster:** other addons can now show your alts' upgrades with Roster's own numbers.
+- **Hunter:** Spell Power no longer counts in Hunter leveling weights, so caster weapons no longer show as Hunter upgrades.
+- **EllesmereUI:** bag upgrade arrows now show in EllesmereUI's bags and bank.
+- **Spell Impact Only With Shift:** keep the upgrade verdict on every tooltip and see Spell Impact only while you hold Shift.
 
 ### 3.9.9 (Talents 1.4.13, XP 1.2.0)
 
@@ -209,7 +220,7 @@ Hover any item: world drops, vendor goods, quest rewards, dungeon loot or AH lis
 
 Turn the bag and loot arrows and the loot alerts on or off in **Settings → Interface Options**.
 
-- **Bag upgrade arrows** (**on** by default): green and red arrows on bag items. Works with Blizzard bags, **Bagnon**, **ElvUI**, **GudaBags**, **DaylightUI** (bags and bank, WoW Forever) and **XLoot**. Baganator: the arrow is a **Sharpie's Gear Judge** widget in Baganator's *Icons* tab, and SGJ can also be picked under *Upgrade detection* for the `upgrade` search.
+- **Bag upgrade arrows** (**on** by default): green and red arrows on bag items. Works with Blizzard bags, **Bagnon**, **ElvUI**, **GudaBags**, **DaylightUI** (bags and bank, WoW Forever), **EllesmereUI** (bags and bank) and **XLoot**. Baganator: the arrow is a **Sharpie's Gear Judge** widget in Baganator's *Icons* tab, and SGJ can also be picked under *Upgrade detection* for the `upgrade` search.
 - **Fast bag arrows** (on when bag arrows are enabled): quick single-slot scoring, with a full check for set pieces and weapons.
 - **Loot roll arrows** (**off** by default): highlights the best upgrade on group loot popups.
 - **Loot upgrade alerts** (**on** by default): when an item you loot or receive is an upgrade, a small alert shows it with the gain. Click it to equip (out of combat), right-click to close.
@@ -325,6 +336,7 @@ Open **Settings** from the Gear Judge window or with `/sgj config`.
 ### Tooltip Visuals
 
 - **Compact Equip Text** · **Shorten Stat Names** · **Colorize Stats**
+- **Show Spell Impact** (WoW Forever) — how an item changes your main spells. **Spell Impact Only With Shift** shows that block only while you hold Shift; the verdict always shows.
 
 ### Comparison Logic
 
@@ -395,7 +407,7 @@ Install with the CurseForge app, or extract the `SharpiesGearJudge` folder into 
 
 ### Supported bag addons
 
-Blizzard default bags, **Bagnon**, **ElvUI Bags**, **Baganator**, **GudaBags**, **DaylightUI Bags**, **XLoot** (loot rolls).
+Blizzard default bags, **Bagnon**, **ElvUI Bags**, **Baganator**, **GudaBags**, **DaylightUI Bags**, **EllesmereUI Bags**, **XLoot** (loot rolls).
 
 ### Localization
 
@@ -426,7 +438,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.9.5 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.10.0 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

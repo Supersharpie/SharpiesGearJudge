@@ -2091,6 +2091,106 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
         end)
     end
 
+    -- [[ 6b. ELLESMEREUI BAGS SUPPORT ]]
+    -- EllesmereUI Bags (grid, list, reagent bag and bank) has a public painter API:
+    -- EUI_Bags.RegisterItemOverlayIcon(name, fn(btn, data)) runs for every painted
+    -- slot, data = { bag, slot, info, itemLink } (valid during the call only;
+    -- placeholder slots pass bag 0 / slot 0). Its buttons are secure
+    -- ContainerFrameItemButtonTemplate buttons, and its rule is to keep no state on
+    -- them: the arrow lives on our own frame, parented to btn._textOverlay (the layer
+    -- above the icon), tracked in a weak table here. Its corners: item level
+    -- top-left, bind type bottom-left, count and Pawn's arrow bottom-right, so ours
+    -- stays top-right. (Bug ticket 2026-12-03: no arrows with EllesmereUI.)
+    local EUI = _G.EUI_Bags
+    if type(EUI) == "table" and type(EUI.RegisterItemOverlayIcon) == "function" then
+        local holders = setmetatable({}, { __mode = "k" }) -- btn -> our frame
+        local where = setmetatable({}, { __mode = "k" })   -- btn -> { bag, slot } last painted
+
+        local function Holder(btn)
+            local h = holders[btn]
+            if h then return h end
+            local parent = btn._textOverlay or btn
+            h = CreateFrame("Frame", nil, parent)
+            h:SetAllPoints(parent)
+            holders[btn] = h
+            return h
+        end
+
+        local function Clear(btn)
+            where[btn] = nil
+            local h = holders[btn]
+            if h then MSC.SetBagArrow(h, nil) end
+        end
+
+        -- The painter runs for every slot on each repaint; judge once, on the next frame.
+        local pending, flushQueued = {}, false
+        local function Flush()
+            flushQueued = false
+            for btn in pairs(pending) do
+                pending[btn] = nil
+                local at = where[btn]
+                local verdict
+                if at and btn:IsShown() and not (SGJ_Settings and SGJ_Settings.ShowBagArrows == false) then
+                    local link = GetContainerItemLink(at.bag, at.slot)
+                    if link then
+                        local weights, specName = MSC.GetCurrentWeights()
+                        verdict = MSC.GetBagArrowVerdict(link, weights, specName, at.bag, at.slot)
+                    end
+                end
+                if verdict then
+                    -- List rows have a small icon: a smaller arrow there
+                    MSC.SetBagArrow(Holder(btn), verdict, { point = "TOPRIGHT", x = -1, y = -1, size = btn._lvIcon and 12 or 16 })
+                elseif holders[btn] then
+                    MSC.SetBagArrow(holders[btn], nil)
+                end
+            end
+        end
+        local function Queue(btn)
+            pending[btn] = true
+            if not flushQueued then
+                flushQueued = true
+                C_Timer.After(0, Flush)
+            end
+        end
+
+        EUI.RegisterItemOverlayIcon("SharpiesGearJudge", function(btn, data)
+            if not btn then return end
+            if not data or not data.itemLink or not data.bag or not data.slot or data.slot < 1 then
+                pending[btn] = nil
+                Clear(btn)
+                return
+            end
+            -- data is reused by the caller: copy what we need
+            local at = where[btn]
+            if not at then at = {}; where[btn] = at end
+            at.bag, at.slot = data.bag, data.slot
+            Queue(btn)
+        end)
+
+        -- Re-judge every painted EllesmereUI slot (gear, level, talents or the
+        -- SGJ arrow settings changed; EllesmereUI won't repaint for those).
+        function MSC.RefreshEllesmereUIOverlays()
+            for btn in pairs(where) do
+                if btn:IsShown() then Queue(btn) end
+            end
+        end
+
+        local euiEvents = CreateFrame("Frame")
+        euiEvents:RegisterEvent("PLAYER_LEVEL_UP")
+        euiEvents:RegisterEvent("PLAYER_TALENT_UPDATE")
+        euiEvents:RegisterEvent("CHARACTER_POINTS_CHANGED")
+        euiEvents:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED")
+        euiEvents:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
+        euiEvents:SetScript("OnEvent", function()
+            C_Timer.After(0.5, MSC.RefreshEllesmereUIOverlays)
+        end)
+
+        -- Bags already open when we registered: repaint them once so the arrows show
+        if EUI.IsVisible and EUI:IsVisible() and type(EUI.RefreshInventory) == "function" and not InCombatLockdown() then
+            C_Timer.After(0, function() pcall(EUI.RefreshInventory, EUI) end)
+        end
+    end
+
     -- [[ 7. DAYLIGHTUI NPC WINDOW (quest rewards) ]]
     -- DaylightUI's own NPC window (core addon, module "NPC", on by default)
     -- replaces the quest frame, so the game's reward buttons that
@@ -3287,9 +3387,17 @@ function MSC.InitSettingsView(parent)
     -- SpellImpact.lua (Forever only: the spell data is Forever's)
     if MSC.IsForever then
         local cbSpell = CreateCheck(MSC.L["Show Spell Impact"], "ShowSpellImpact", MSC.L["Shows how an item changes your main spells at the highest rank you know: damage or healing per second and per mana (melee: auto-attack damage per second and damage per use). Now in yellow, with the item in green (better) or red (worse). Against a mob of your level, before talents."], cbColor, 0, -5)
+        -- 3.10.0: Spell Impact only while Shift is held (the verdict still shows); greyed out while Spell Impact is off
+        local cbSpellShift = CreateCheck(MSC.L["Spell Impact Only With Shift"], "SpellImpactShiftOnly", MSC.L["Shows the Spell Impact block only while you hold SHIFT. The upgrade or downgrade verdict always shows."], cbSpell, 20, -5)
+        local function SyncSpellShift()
+            if SGJ_Settings.ShowSpellImpact then cbSpellShift:SetAlpha(1); cbSpellShift:Enable() else cbSpellShift:SetAlpha(0.5); cbSpellShift:Disable() end
+        end
+        cbSpell:HookScript("OnClick", SyncSpellShift)
+        cbSpellShift:HookScript("OnShow", SyncSpellShift)
+        SyncSpellShift()
         -- the Spell Impact tab (SpellImpactView.lua) holds its options
         local bSpell = CreateFrame("Button", nil, cVisuals, "UIPanelButtonTemplate")
-        bSpell:SetSize(190, 22); bSpell:SetPoint("TOPLEFT", cbSpell, "BOTTOMLEFT", 26, -4)
+        bSpell:SetSize(190, 22); bSpell:SetPoint("TOPLEFT", cbSpellShift, "BOTTOMLEFT", 6, -4)
         bSpell:SetText(MSC.L["Spell Impact Options"])
         bSpell:SetScript("OnClick", function() if MSC.OpenSpellImpact then MSC.OpenSpellImpact() end end)
         cVisuals.Last = bSpell
@@ -4015,6 +4123,7 @@ function MSC.RefreshAllBagOverlays()
     if MSC.RefreshBagnonOverlays then MSC.RefreshBagnonOverlays() end
     if MSC.RefreshGudaBagsOverlays then MSC.RefreshGudaBagsOverlays() end
     if MSC.RefreshDaylightUIOverlays then MSC.RefreshDaylightUIOverlays() end
+    if MSC.RefreshEllesmereUIOverlays then MSC.RefreshEllesmereUIOverlays() end
     if MSC.RefreshElvUIBagOverlays then MSC.RefreshElvUIBagOverlays() end
 end
 
@@ -4207,6 +4316,7 @@ function MSC.ApplySettingsDefaults()
         GearForPvP = false,    -- Forever: PvP model over every profile (MSC.ApplyForeverPvP); per spec in SpecSettings
         ShowOtherSpec = true,  -- Dual Specialization: tooltip line for the inactive spec
         ShowSpellImpact = true, -- SpellImpact.lua (Forever): spells now > with the item (on by default from 3.5.0, user)
+        SpellImpactShiftOnly = false, -- 3.10.0: Spell Impact only while Shift is held
         ShieldTankNo2H = true, -- shield tanks never see a two-hander as an upgrade
         RaidBuffPreset = "off",
         WorldBuffPreset = "off",

@@ -623,6 +623,8 @@ function MSC.AddSpellImpact(tooltip, link, slotId, itemNewStats, itemOldStats, w
         if MSC.OnSpellImpactHover then MSC.OnSpellImpactHover(link) end
     end
     if not (SGJ_Settings and SGJ_Settings.ShowSpellImpact) then return end
+    -- 3.10.0 (Discord request, 2026-12-03): the verdict always, Spell Impact only while Shift is held
+    if SGJ_Settings.SpellImpactShiftOnly and not IsShiftKeyDown() then return end
     local lines = MSC.SpellImpactLines(link, slotId, itemNewStats, itemOldStats, weights, specName)
     if #lines == 0 then return end
     -- auto-attack lines, the efficient-rank lines and spells you added yourself don't count against the row limit
