@@ -17,13 +17,12 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.10.0
-    { text = "December 1 hotfix, dungeons and PvP: every class's dungeon leveling weights (damage dealers, healers and tanks) and PvP leveling weights are measured again.", forever = true },
-    { text = "Talents plugin: 23 dungeon builds and 9 PvP leveling builds get faster talent orders after the hotfix.", forever = true },
-    { text = "Hunter: Spell Power no longer counts in Hunter leveling weights (Serpent Sting doesn't scale with it), so caster weapons no longer show as Hunter upgrades.", forever = true },
-    { text = "Bag upgrade arrows now show in EllesmereUI's bags and bank.", forever = true },
-    { text = "Spell Impact can now show only while you hold Shift, with the upgrade or downgrade verdict always on (option under Show Spell Impact in the settings).", forever = true },
-    { text = "Roster 1.3.0: other addons can now show your alts' upgrades with Roster's own numbers.", forever = true },
+    -- v3.10.1
+    { text = "Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley).", forever = true },
+    { text = "Tier 1 set bonuses updated for the latest hotfix (Warrior, Mage, Hunter, Shaman and Druid sets).", forever = true },
+    { text = "Rings and trinkets that can't be worn together are now judged as a swap for each other, not as a second item.", forever = true },
+    { text = "Raid tanks: Stamina is worth more next to the other tank stats (15 health a point since the December 1 hotfix).", forever = true },
+    { text = "Farming weights measured again for the December 1 hotfix (stronger food and drinks, harder outdoor mobs).", forever = true },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

@@ -27,11 +27,11 @@ Hunter.Weights = {
     -- Ranged Attack Power sits at 1.5; "+Attack Power" on items counts for both melee and ranged, so it carries the same weight.
     -- Beast Mastery: Raid (Beast Mastery 31 / Marksmanship 20 with Summon Hawk). Agility leads, then Crit and Hit;
     -- Intellect (Careful Aim's Attack Power and the hawks' mana) is worth about a third of Agility, and Mp5 next to nothing.
-    ["BM_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=4.54, ["ITEM_MOD_INTELLECT_SHORT"]=1.65, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_HIT_RATING_SHORT"]=50.8, ["ITEM_MOD_CRIT_RATING_SHORT"]=58.9, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=9.3, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
-    -- Marksmanship: Raid (Marksmanship 28 / Beast Mastery 23). About 6% behind Beast Mastery in the sim.
-    ["MM_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=4.44, ["ITEM_MOD_INTELLECT_SHORT"]=1.66, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_HIT_RATING_SHORT"]=49.2, ["ITEM_MOD_CRIT_RATING_SHORT"]=53.7, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=10.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
-    -- Survival: Raid (Survival 30 / Marksmanship 21, shooting; Lightning Reflexes makes Agility the best stat). About 25% behind Beast Mastery.
-    ["SV_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=5.27, ["ITEM_MOD_INTELLECT_SHORT"]=1.65, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.1, ["ITEM_MOD_HIT_RATING_SHORT"]=49.3, ["ITEM_MOD_CRIT_RATING_SHORT"]=58.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=11.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    ["BM_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=4.54, ["ITEM_MOD_INTELLECT_SHORT"]=1.65, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_HIT_RATING_SHORT"]=50.6, ["ITEM_MOD_CRIT_RATING_SHORT"]=59.0, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=10.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Marksmanship: Raid (Marksmanship 28 / Beast Mastery 23). About 5% behind Beast Mastery in the sim (Dec 4 hotfix).
+    ["MM_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=4.43, ["ITEM_MOD_INTELLECT_SHORT"]=1.66, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_HIT_RATING_SHORT"]=48.3, ["ITEM_MOD_CRIT_RATING_SHORT"]=53.2, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=10.6, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
+    -- Survival: Raid (Survival 30 / Marksmanship 20 / Beast Mastery 1, shooting; Lightning Reflexes makes Agility the best stat). About 23% behind Beast Mastery.
+    ["SV_RAID"] = { ["ITEM_MOD_RANGED_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=5.11, ["ITEM_MOD_INTELLECT_SHORT"]=1.68, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.1, ["ITEM_MOD_HIT_RATING_SHORT"]=47.7, ["ITEM_MOD_CRIT_RATING_SHORT"]=51.8, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=11.7, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=2.0 },
 
     -- PvP, melee support and farming profiles (not modelled).
 }
@@ -117,7 +117,7 @@ Hunter.Talents = {
     ["RAPID_RECUPERATION"] = MSC.L["Rapid Recuperation"], -- MM t5, 2 ranks
     ["EFFICIENCY"]      = MSC.L["Efficiency"], -- MM t2, 5 ranks, -3%/rank mana cost
     ["RESOURCEFULNESS"] = MSC.L["Resourcefulness"], -- Survival t5, 2 ranks, -30%/rank trap/melee ability mana cost
-    ["LONE_WOLF"]       = MSC.L["Lone Wolf"], -- MM t3, 1 rank, +20% damage without a pet
+    ["LONE_WOLF"]       = MSC.L["Lone Wolf"], -- MM t3, 1 rank, +15% damage without a pet (20% before the Dec 4 2026 hotfix)
     ["FEROCITY"]        = MSC.L["Ferocity"], -- BM t4, 5 ranks, +2% pet/hawk crit chance per rank
     ["SUMMON_HAWK"]     = MSC.L["Summon Hawk"], -- BM talent (level 25), hawks that hit for flat damage
     ["FRENZY"]          = MSC.L["Frenzy"], -- BM t6, 5 ranks, pet: 20% chance of +30% attack speed for 8 s after a crit
@@ -243,15 +243,15 @@ function Hunter:ApplyScalers(weights, currentSpec)
     end
 
     -- Summon Hawk (BM, level 25) on the ranged solo and PvP rows (built untalented): the hawks' damage doesn't scale
-    -- with ranged Crit and Hit, so both are worth less with the talent. SimStudio hmodel (2026-11-27, with the 11-25
-    -- hotfix's +5% hawk crit) has the Hawk and Arcane Shot near a tie for their shared cooldown, flipping level by
-    -- level, so this is the average over the shipped Beast Mastery solo and PvP builds by 5-level band, Hawk on vs
-    -- off (ratios capped at 1): Crit x0.84-0.93, Hit x0.70-0.88. The dungeon rows are built from the talented Beast
-    -- Mastery dungeon build, Hawk included: no hook there. (Was no hook since 2026-11-08, when the model kept Arcane
-    -- Shot in that slot; x0.82 at 30-40 and x0.77 from 45 before that, 2026-10-14.)
+    -- with ranged Crit and Hit, so both are worth less with the talent. SimStudio hmodel (2026-12-05, with the Dec 4
+    -- hotfix: Hawk -25% and 4% of ranged attack power, Arcane Shot -30%) is the average over the shipped Beast Mastery
+    -- solo and PvP builds by 5-level band, Hawk on vs off (ratios capped at 1): Crit x0.90-0.96, Hit x0.79-0.91, and
+    -- none at 35-40, where the model casts Arcane Shot over the Hawk. The dungeon rows are built from the talented
+    -- Beast Mastery dungeon build, Hawk included: no hook there. (2026-11-27: Crit x0.84-0.93, Hit x0.70-0.88; no hook
+    -- 2026-11-08 to 11-27; x0.82 at 30-40 and x0.77 from 45 before that, 2026-10-14.)
     if hooks and not isMeleeRow and Rank("SUMMON_HAWK") > 0 and level >= 25 and specU:find("^LEVELING") and not specU:find("DUNGEON") then
-        local hawkCrit = MSC.ForeverLevelLerp({ { 25, 0.88 }, { 30, 0.84 }, { 35, 0.85 }, { 40, 0.87 }, { 45, 0.93 }, { 50, 0.87 }, { 56, 0.92 }, { 60, 0.92 } }, level)
-        local hawkHit = MSC.ForeverLevelLerp({ { 25, 0.72 }, { 30, 0.70 }, { 35, 0.75 }, { 40, 0.78 }, { 45, 0.88 }, { 50, 0.76 }, { 56, 0.85 }, { 60, 0.85 } }, level)
+        local hawkCrit = MSC.ForeverLevelLerp({ { 25, 0.90 }, { 30, 0.93 }, { 35, 1.00 }, { 40, 1.00 }, { 45, 0.96 }, { 50, 0.95 }, { 56, 0.96 }, { 60, 0.96 } }, level)
+        local hawkHit = MSC.ForeverLevelLerp({ { 25, 0.79 }, { 30, 0.87 }, { 35, 1.00 }, { 40, 1.00 }, { 45, 0.91 }, { 50, 0.87 }, { 56, 0.90 }, { 60, 0.89 } }, level)
         MSC.ScaleForeverMeleeCrit(weights, hawkCrit, level)
         if weights["ITEM_MOD_HIT_RATING_SHORT"] then
             weights["ITEM_MOD_HIT_RATING_SHORT"] = weights["ITEM_MOD_HIT_RATING_SHORT"] * hawkHit

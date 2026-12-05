@@ -29,7 +29,7 @@ Priest.Weights = {
     -- Chains of 3 mobs (no gather): Shadow Word: Pain and Devouring Plague on each, Mind Flay, Vampiric Embrace heals
     -- through the pull. Survival never binds in the model, so Stamina has the 10% floor (the temper floor below is higher).
     -- Tempered (user): Intellect / Spirit / Mp5 / Stamina at most 3x Spell Power, Stamina at least 1x, Hit / Crit at most 25.
-    ["SHADOW_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=0.56, ["ITEM_MOD_SPIRIT_SHORT"]=2.6, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=3.44, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=2.8, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=16.8, ["ITEM_MOD_STAMINA_SHORT"]=2.0 },
+    ["SHADOW_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=0.81, ["ITEM_MOD_SPIRIT_SHORT"]=2.2, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=2.66, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=3.1, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=18.3, ["ITEM_MOD_STAMINA_SHORT"]=2.0 },
 
     -- Hybrid profiles (not modelled).
 }

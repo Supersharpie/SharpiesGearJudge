@@ -31,7 +31,7 @@ Druid.Weights = {
     -- is item armor (Dire Bear Form multiplies it by 4.6); armor keeps paying up to the 75% cap, far past what pre-raid
     -- gear reaches.
     -- Weapon DPS is 14x Attack Power: Dire Bear swings the equipped weapon's DPS every 2.5 s.
-    ["BEAR_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_ARMOR_SHORT"]=0.4, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=1.99, ["ITEM_MOD_DODGE_RATING_SHORT"]=11.8, ["ITEM_MOD_AGILITY_SHORT"]=1.33, ["ITEM_MOD_STRENGTH_SHORT"]=1.33, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.6, ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"]=0.6, ["ITEM_MOD_HIT_RATING_SHORT"]=11.2, ["ITEM_MOD_CRIT_RATING_SHORT"]=9.8, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=8.5, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=28.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=3.78 },
+    ["BEAR_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_ARMOR_SHORT"]=0.35, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=1.78, ["ITEM_MOD_DODGE_RATING_SHORT"]=10.5, ["ITEM_MOD_AGILITY_SHORT"]=1.19, ["ITEM_MOD_STRENGTH_SHORT"]=1.19, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.54, ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"]=0.54, ["ITEM_MOD_HIT_RATING_SHORT"]=10.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=8.8, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=7.6, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=25.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=3.38 },
 
     -- Hybrid (not modelled): its healing stats moved to the Healing 20 scale (Healing 0.8 -> 20, x25), so the feral and
     -- defensive weights get the same x25 to keep the old balance: Strength 2.0 -> 50, Stamina 1.0 -> 25,
@@ -42,7 +42,7 @@ Druid.Weights = {
     -- talents at the main farm spot, mobs 3 levels below you, its best farm gear set), 2026-11-29 Farm pass.
     -- Gathers 6 mobs: Moonfire each, Barkskin, Hurricane back to back (no cooldown in Forever); Healing Touch and a drink
     -- between pulls. Pushback and health bind: Stamina leads. No regen while you gather (3.9.6 fix).
-    ["BALANCE_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=1.95, ["ITEM_MOD_STAMINA_SHORT"]=4.41, ["ITEM_MOD_INTELLECT_SHORT"]=1.15, ["ITEM_MOD_SPIRIT_SHORT"]=1.3, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.67, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=1.09, ["ITEM_MOD_ARMOR_SHORT"]=0.65, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=27.4 },
+    ["BALANCE_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=1.92, ["ITEM_MOD_STAMINA_SHORT"]=4.7, ["ITEM_MOD_INTELLECT_SHORT"]=1.5, ["ITEM_MOD_SPIRIT_SHORT"]=1.03, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.52, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=0.83, ["ITEM_MOD_ARMOR_SHORT"]=0.61, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=27.2 },
 }
 -- Old names, kept so a saved profile choice still works.
 Druid.Weights["BALANCE_BOOMKIN"] = Druid.Weights["BALANCE_RAID"]

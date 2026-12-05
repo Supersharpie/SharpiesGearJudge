@@ -25,7 +25,7 @@ Warlock.Weights = {
     -- Chains of 2-3 mobs: the Voidwalker holds one with Torment, Hellfire or DoTs on the others, Drain Life and Shadow Bolt
     -- to finish, 3 when Suffering is ready. Mana binds; Hit is worth something only up to 1% (10 rating) against mobs 3 below.
     -- Tempered (user): Intellect / Spirit / Mp5 / Stamina at most 3x Spell Power, Stamina at least 1x, Hit / Crit at most 25.
-    ["DEMO_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.93, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=0.64, ["ITEM_MOD_STAMINA_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=1.62, ["ITEM_MOD_SPIRIT_SHORT"]=0.27, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.65, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=0.08, ["ITEM_MOD_ARMOR_SHORT"]=0.01, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=16.0, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.0 },
+    ["DEMO_FARM"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=1.24, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=0.85, ["ITEM_MOD_STAMINA_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=0.36, ["ITEM_MOD_SPIRIT_SHORT"]=0.28, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.77, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=0.13, ["ITEM_MOD_ARMOR_SHORT"]=0.01, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=21.2, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.0 },
 
 }
 -- PvP profiles: copies of the PvE profile each build plays like; the PvP model (Helpers 5.10) adds

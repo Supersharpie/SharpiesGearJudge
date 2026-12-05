@@ -1,5 +1,25 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.10.1
+
+### 🔧 Leveling Weights (WoW Forever)
+- Hunter: the December 4 hotfix is in the models: Arcane Shot about 30% weaker, Hunter's Mark 90 and Trueshot Aura 90 at top rank, Lone Wolf 15%, Volley on a 30 s cooldown, and Summon Hawk about 25% weaker with 4% of ranged attack power. Every Hunter solo, dungeon and PvP leveling weight is measured again, with the new talent orders of Talents 1.4.15. PvP leveling weights also use the Hunter leveling gear without caster items (picked again in 3.10.0).
+- Hunter: Summon Hawk lowers Crit and Hit less than before on the solo and PvP leveling weights, and not at all at 35-40, where Arcane Shot now beats the Hawk.
+
+### 🔧 Spell Impact and Buffs (WoW Forever)
+- Hunter: Arcane Shot and Summon Hawk damage, and Trueshot Aura, use the December 4 hotfix values.
+
+### 🔧 Raid and Farming Weights (WoW Forever)
+- Hunter: raid weights are measured again with the December 4 hotfix, on the new Survival: Raid talents of Talents 1.4.15. Survival values Crit about 11% less; Beast Mastery and Marksmanship value weapon damage a little more. Their gear points moved with them.
+- Raid tanks (Protection Warrior, Protection Paladin, Bear): Stamina counts at 15 health a point (December 1 hotfix), so the other tank stats are worth about 11% less next to it. Their gear points moved with them.
+- Farming weights are measured again with the December 1 hotfix (Stamina 15 health a point, stronger food and drinks, outdoor mobs 20% harder) for the Frost AoE Mage, Protection Paladin, Shadow Priest, Demonology Warlock and Balance Druid: mana and health regen count less. The Mage, Priest and Druid farming gear sets are picked again.
+
+### 📦 Item Data (WoW Forever)
+- Tier 1 set bonuses updated for the December 4 hotfix: Battleplate and Battlegear of Glory, Manaflare Regalia, Wildstalker Armor, The Spiritcaller's Storm, Grovekeeper Rage and Grovekeeper Raiment. The Manaflare Regalia 5-piece bonus counts at full value.
+
+### 🐛 Fixes
+- Rings and trinkets that can't be worn together (Don Julio's Band and Don Rodrigo's Band now share one unique-equip slot in WoW Forever) are compared against each other, so the upgrade arrow and Equip Best Upgrade no longer suggest wearing both.
+
 ## 🚀 v3.10.0
 
 ### 🔧 Leveling Weights (WoW Forever)

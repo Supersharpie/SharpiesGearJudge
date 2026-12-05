@@ -1723,6 +1723,11 @@ L["Fixed: older items that give healing and spell damage as two numbers counted 
 L["December 1 hotfix, dungeons and PvP: every class's dungeon leveling weights (damage dealers, healers and tanks) and PvP leveling weights are measured again."] = "12月1日熱修正，地城與PvP：重新測量了所有職業的地城升級權重（輸出、治療和坦克）和PvP升級權重。"
 L["Talents plugin: 23 dungeon builds and 9 PvP leveling builds get faster talent orders after the hotfix."] = "Talents外掛：熱修正後有23個地城配置和9個PvP升級配置換上更快的天賦順序。"
 L["Hunter: Spell Power no longer counts in Hunter leveling weights (Serpent Sting doesn't scale with it), so caster weapons no longer show as Hunter upgrades."] = "獵人：法術能量不再計入獵人的升級權重（毒蛇釘刺不隨法術能量提升），因此施法者武器不再顯示為獵人的升級。"
+L["Hunter: PvP leveling weights are measured again on Hunter leveling gear without caster items."] = "獵人：以不含施法者物品的升級裝備重新測量了獵人的PvP升級權重。"
+L["Tier 1 set bonuses updated for the latest hotfix (Warrior, Mage, Hunter, Shaman and Druid sets)."] = "依最新熱修正更新了T1套裝效果（戰士、法師、獵人、薩滿和德魯伊套裝）。"
+L["Rings and trinkets that can't be worn together are now judged as a swap for each other, not as a second item."] = "無法同時裝備的戒指和飾品，現在會被評估為互相替換，而不是第二件裝備。"
+L["Raid tanks: Stamina is worth more next to the other tank stats (15 health a point since the December 1 hotfix)."] = "團隊坦克：自12月1日熱修正起每點耐力提供15點生命，耐力相對其他坦克屬性更有價值。"
+L["Farming weights measured again for the December 1 hotfix (stronger food and drinks, harder outdoor mobs)."] = "依12月1日熱修正重新測量了刷怪權重（食物和飲料更強，野外怪物更強）。"
 L["Bag upgrade arrows now show in EllesmereUI's bags and bank."] = "背包升級箭頭現在也會顯示在 EllesmereUI 的背包與銀行中。"
 L["Spell Impact can now show only while you hold Shift, with the upgrade or downgrade verdict always on (option under Show Spell Impact in the settings)."] = "法術影響現在可設為只在按住Shift時顯示，升級或降級的判定則一直顯示（設定中「顯示法術影響」下方的選項）。"
 L["Roster 1.3.0: other addons can now show your alts' upgrades with Roster's own numbers."] = "Roster 1.3.0：其他插件現在可以用 Roster 自己的數值顯示你分身角色的升級。"
@@ -2066,3 +2071,5 @@ L["when struck in combat,? inflicts (%d+) %a+ damage to the attacker"] = "被擊
 L["deals (%d+) %a+ damage to anyone who strikes you with a melee attack"] = "對[^%d]-使用近戰武器攻擊你的[^%d]-造成(%d+)點[^%d]-傷害"
 L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ damage to the attacker"] = "被[^%d%%]-擊中[^%d%%]-有(%d+)%%的機[^%d]-對攻擊者造成(%d+)到(%d+)點"
 L["deals (%d+) to (%d+) %a+ damage every time you block"] = "每次成功格擋都會[^%d]-造成(%d+)到(%d+)點[^%d]-傷害"
+-- 3.10.1: Hunter December 4 hotfix
+L["Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley)."] = "獵人：配合12月4日的熱修正（秘法射擊、召喚獵鷹、孤狼、亂射），更新了權重和天賦配置。"

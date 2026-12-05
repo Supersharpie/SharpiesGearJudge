@@ -2935,7 +2935,7 @@ MSC.SetBonusScores = {
         -- (2) Improves your chance to hit by 1%.
         -- (3) Reduces the cooldown of your Counterspell by 5 sec.
         -- (4) Increases damage done by your spells and effects by up to 21 when fighting Elementals.
-        -- (5) Your Frostfire Bolt spell has a 10% increased chance to trigger Missile Barrage, gains 10% increased critical strike chance while your Combustion spell is active, and has a 10% increased chance to trigger Fingers of Frost.
+        -- (5) Reduces the cooldown of your Arcane Power by 60 sec, causes Combustion to last until you have dealt 4 critical strikes, and increases your chance to trigger Fingers of Frost by 5%.
     [2098] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=28, ITEM_MOD_SPELL_POWER_SHORT=14}} },
     -- Grimstitch Armor
         -- (2) Improves your chance to hit by 1%.
@@ -2951,7 +2951,7 @@ MSC.SetBonusScores = {
     [2100] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=28, ITEM_MOD_SPELL_POWER_SHORT=14}} },
     -- Wildstalker Armor
         -- (2) Increases your attack speed and casting speed by 1%.
-        -- (3) Reduces the cooldown of your Frost Trap and Freezing Trap abilities by 3 sec.
+        -- (3) Reduces the cooldown of all your traps by 3 sec.
         -- (4) +36 Attack Power against Beasts.
         -- (5) Reduces the cooldown of your Aimed Shot and Multi-Shot abilities by 1 sec.
     [2101] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
@@ -2959,13 +2959,13 @@ MSC.SetBonusScores = {
         -- (2) Increases your attack speed and casting speed by 1%.
         -- (3) Reduces the cooldown of your Intimidating Shout ability by 30 sec.
         -- (4) +36 Attack Power against Humanoids.
-        -- (5) Reduces the cooldown of your Recklessness ability by 30 sec.
+        -- (5) Reduces the cooldown of your Bloodrage ability by 30 sec.
     [2102] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Battleplate of Glory
         -- (2) Increased Defense +7
-        -- (3) Reduces the cooldown of your Intervene ability by 10 sec.
+        -- (3) Reduces the cooldown of your Challenging Shout ability by 5 min.
         -- (4) Reduces the chance for your melee attacks to be Dodged or Parried by X.1%.
-        -- (5) Reduces the cooldown of your Shield Wall ability by 30 sec.
+        -- (5) Reduces the cooldown of your Last Stand ability by 60 sec.
     [2103] = { [2]={stats={ITEM_MOD_DEFENSE_SKILL_RATING_SHORT=7}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_EXPERTISE_RATING_SHORT=12}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Vestments of Conviction
         -- (2) Increased Spirit +10
@@ -3013,20 +3013,20 @@ MSC.SetBonusScores = {
         -- (2) Improves your chance to hit by 1%.
         -- (3) Reduces the cooldown of your Earthbind Totem spell by 2 sec.
         -- (4) Increases damage done by your spells and effects by up to 21 when fighting Elementals.
-        -- (5) Reduces the cooldown of your Lava Burst spell by 1 sec.
+        -- (5) Reduces the cooldown of your Lightning Mastery spell by 30 sec.
     [2111] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Grovekeeper Raiment
         -- (2) Increased Spirit +10
-        -- (3) Reduces the cooldown of your Barkskin spell by 10 sec.
+        -- (3) Increases the range of your Rebirth spell by 15 yds and reduces its mana cost by 50%.
         -- (4) Increases healing done by up to 26 and damage done by up to 9 for all magical spells and effects.
         -- (5) Reduces the cooldown of your Swiftmend spell by 3.1 sec.
     [2112] = { [2]={stats={ITEM_MOD_SPIRIT_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_SPELL_DAMAGE_DONE_SHORT=9, ITEM_MOD_SPELL_HEALING_DONE_SHORT=26}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Grovekeeper Rage
         -- (2) Increased Defense +7
-        -- (3) Your Rebirth spell is now castable in Bear Form and Dire Bear Form and its cast time is reduced by 2.1 sec while you are in Bear Form or Dire Bear Form.
+        -- (3) Reduces the cooldown of your Challenging Roar ability by 5 min.
         -- (4) Reduces the chance for your melee attacks to be Dodged or Parried by X.1%.
-        -- (5) Reduces the cooldown of your Berserk ability by 15.1 sec.
-    [2113] = { [2]={stats={ITEM_MOD_DEFENSE_SKILL_RATING_SHORT=7}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=18, ITEM_MOD_SPELL_POWER_SHORT=9}}, [4]={stats={ITEM_MOD_EXPERTISE_RATING_SHORT=12}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+        -- (5) Reduces the cooldown of your Barkskin spell by 20 sec.
+    [2113] = { [2]={stats={ITEM_MOD_DEFENSE_SKILL_RATING_SHORT=7}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=8, ITEM_MOD_SPELL_POWER_SHORT=4}}, [4]={stats={ITEM_MOD_EXPERTISE_RATING_SHORT=12}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Grovekeeper Eclipse
         -- (2) Improves your chance to hit by 1%.
         -- (3) Reduces the cooldown of your Nature's Grasp spell by 15 sec.

@@ -38,6 +38,17 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.10.1 (Talents 1.4.15)
+
+- **Hunter, December 4 hotfix:** every Hunter leveling and raid weight is measured again (Arcane Shot, Summon Hawk, Lone Wolf, Volley, Hunter's Mark and Trueshot Aura changes); PvP leveling weights use leveling gear without caster items.
+- **Talents, Hunter:** new talent orders for Survival solo and raid, Marksmanship melee and three dungeon builds; Marksmanship and Survival dungeon builds keep the pet out (no Lone Wolf).
+- **Talents, Hunter:** melee dungeon summaries give the measured gap to shooting again; Beast Mastery is now the fastest melee Hunter in groups.
+- **Raid tanks:** Stamina counts at 15 health a point, so it's worth more next to the other tank stats.
+- **Farming at 60:** weights measured again for the December 1 hotfix; new Mage, Priest and Druid farming gear sets.
+- **Talents, Paladin and Mage:** new AoE farming builds (Paladin takes Precision and a fifth Divine Intellect point; Mage takes Arctic Reach and Arcane Resilience).
+- **Tier 1 sets (WoW Forever):** set bonuses updated for the December 4 hotfix.
+- **Rings and trinkets:** two that can't be worn together (Don Julio's Band and Don Rodrigo's Band) are judged as a swap for each other.
+
 ### 3.10.0 (Talents 1.4.14, Roster 1.3.0)
 
 - **December 1 hotfix, dungeons and PvP:** every class's dungeon leveling weights (damage, healers and tanks) and PvP leveling weights are measured again.
@@ -438,7 +449,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.10.0 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.10.1 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

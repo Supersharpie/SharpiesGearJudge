@@ -1733,6 +1733,11 @@ L["Fixed: older items that give healing and spell damage as two numbers counted 
 L["December 1 hotfix, dungeons and PvP: every class's dungeon leveling weights (damage dealers, healers and tanks) and PvP leveling weights are measured again."] = "12월 1일 핫픽스, 던전과 PvP: 모든 직업의 던전 레벨업 가중치(딜러, 힐러, 탱커)와 PvP 레벨업 가중치를 다시 측정했습니다."
 L["Talents plugin: 23 dungeon builds and 9 PvP leveling builds get faster talent orders after the hotfix."] = "Talents 플러그인: 핫픽스 이후 던전 빌드 23개와 PvP 레벨업 빌드 9개의 특성 순서가 더 빨라졌습니다."
 L["Hunter: Spell Power no longer counts in Hunter leveling weights (Serpent Sting doesn't scale with it), so caster weapons no longer show as Hunter upgrades."] = "사냥꾼: 주문력이 더 이상 사냥꾼 레벨업 가중치에 포함되지 않습니다(독사 쐐기는 주문력에 비례하지 않음). 이제 시전자용 무기가 사냥꾼 업그레이드로 표시되지 않습니다."
+L["Hunter: PvP leveling weights are measured again on Hunter leveling gear without caster items."] = "사냥꾼: 시전자용 아이템을 뺀 레벨업 장비로 사냥꾼 PvP 레벨업 가중치를 다시 측정했습니다."
+L["Tier 1 set bonuses updated for the latest hotfix (Warrior, Mage, Hunter, Shaman and Druid sets)."] = "최신 핫픽스에 맞춰 티어 1 세트 효과를 갱신했습니다 (전사, 마법사, 사냥꾼, 주술사, 드루이드 세트)."
+L["Rings and trinkets that can't be worn together are now judged as a swap for each other, not as a second item."] = "함께 착용할 수 없는 반지와 장신구는 이제 두 번째 아이템이 아니라 서로 교체하는 것으로 평가합니다."
+L["Raid tanks: Stamina is worth more next to the other tank stats (15 health a point since the December 1 hotfix)."] = "공격대 방어 전담: 12월 1일 핫픽스로 체력 1당 생명력 15가 되어, 체력이 다른 방어 능력치보다 더 가치 있어졌습니다."
+L["Farming weights measured again for the December 1 hotfix (stronger food and drinks, harder outdoor mobs)."] = "12월 1일 핫픽스(더 강해진 음식과 음료, 더 강해진 야외 몬스터)에 맞춰 파밍 가중치를 다시 측정했습니다."
 L["Bag upgrade arrows now show in EllesmereUI's bags and bank."] = "가방 업그레이드 화살표가 이제 EllesmereUI의 가방과 은행에도 표시됩니다."
 L["Spell Impact can now show only while you hold Shift, with the upgrade or downgrade verdict always on (option under Show Spell Impact in the settings)."] = "이제 주문 영향을 Shift 키를 누르고 있을 때만 표시할 수 있으며, 업그레이드/다운그레이드 판정은 항상 표시됩니다(설정의 주문 영향 표시 아래 옵션)."
 L["Roster 1.3.0: other addons can now show your alts' upgrades with Roster's own numbers."] = "Roster 1.3.0: 이제 다른 애드온이 Roster의 수치 그대로 부캐릭터의 업그레이드를 표시할 수 있습니다."
@@ -2071,3 +2076,5 @@ L["when struck in combat,? inflicts (%d+) %a+ damage to the attacker"] = "당했
 L["deals (%d+) %a+ damage to anyone who strikes you with a melee attack"] = "근접 공격자에게 (%d+)의 [^%d]-피해를 입힙니다"
 L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ damage to the attacker"] = "당했을 때 (%d+)%%의 확률로 공격자에게 (%d+)%s*~%s*(%d+)의 [^%d]-피해"
 L["deals (%d+) to (%d+) %a+ damage every time you block"] = "방패 막기[^%d]-때마다 [^%d]-(%d+)%s*~%s*(%d+)의 [^%d]-피해"
+-- 3.10.1: Hunter December 4 hotfix
+L["Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley)."] = "사냥꾼: 12월 4일 핫픽스(신비한 사격, 매 소환, 고독한 늑대, 연발 사격)에 맞춰 가중치와 특성 빌드를 업데이트했습니다."

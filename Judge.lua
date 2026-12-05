@@ -317,6 +317,29 @@ function MSC.CanDualWield()
     return false
 end
 
+-- Rings / trinkets that can't be worn together: a second copy of a Unique item, or two
+-- items of one unique-equip group (Forever Dec 1 2026: Don Julio's Band and Don Rodrigo's
+-- Band share "Band of Don (1)"). Such an item can only replace its partner, so it is
+-- compared against that slot. The table covers clients without the uniqueness API.
+local UNIQUE_GROUP = { [19325] = "BandOfDon", [21563] = "BandOfDon" }
+local function UniqueKey(id)
+    if not id then return nil end
+    local getU = C_Item and C_Item.GetItemUniquenessByID
+    if getU then
+        local ok, isUnique, _, limitCount, limitID = pcall(getU, id)
+        if ok then
+            if limitID and limitID ~= 0 and limitCount == 1 then return "c" .. limitID end
+            if isUnique then return UNIQUE_GROUP[id] or ("i" .. id) end
+        end
+    end
+    return UNIQUE_GROUP[id]
+end
+local function LinkID(link) return link and tonumber(link:match("item:(%d+)")) end
+local function SharesUnique(a, b)
+    local ka = UniqueKey(LinkID(a))
+    return ka ~= nil and ka == UniqueKey(LinkID(b))
+end
+
 function MSC.GetComparisonSlot(itemLink, equipLoc, weights, specName, baselineGear)
     local defaultSlot = MSC.SlotMap and MSC.SlotMap[equipLoc] or nil
     if not defaultSlot then return nil end
@@ -334,7 +357,9 @@ function MSC.GetComparisonSlot(itemLink, equipLoc, weights, specName, baselineGe
         
         if itemLink == l1 then return s2 end
         if itemLink == l2 then return s1 end
-		
+        if SharesUnique(itemLink, l1) then return s1 end
+        if SharesUnique(itemLink, l2) then return s2 end
+
         if MSC.SlotCache[cacheKey] then return MSC.SlotCache[cacheKey] end
 
         if not l1 then return s1 end

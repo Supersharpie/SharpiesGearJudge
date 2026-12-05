@@ -36,7 +36,7 @@ Warrior.Weights = {
     -- Protection: Raid (Protection 38 / Arms 8 / Fury 5; threat 35%, damage taken 35%, effective health 30%). Boss hits are
     -- large, so dodge, parry and Defense lead; Hit, Crit and Expertise (no Overpower here: it removes parries too, from the
     -- front) carry the threat. Stamina 3.0 here; the leveling tank rows use 2.5.
-    ["PROT_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=19.7, ["ITEM_MOD_PARRY_RATING_SHORT"]=19.7, ["ITEM_MOD_BLOCK_RATING_SHORT"]=0.2, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.36, ["ITEM_MOD_ARMOR_SHORT"]=0.18, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=1.62, ["ITEM_MOD_HIT_RATING_SHORT"]=20.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=10.8, ["ITEM_MOD_AGILITY_SHORT"]=1.88, ["ITEM_MOD_STRENGTH_SHORT"]=1.11, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.47, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=2.2, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=6.43, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=47.9 },
+    ["PROT_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=17.3, ["ITEM_MOD_PARRY_RATING_SHORT"]=17.3, ["ITEM_MOD_BLOCK_RATING_SHORT"]=0.2, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.07, ["ITEM_MOD_ARMOR_SHORT"]=0.15, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=1.42, ["ITEM_MOD_HIT_RATING_SHORT"]=17.6, ["ITEM_MOD_CRIT_RATING_SHORT"]=9.5, ["ITEM_MOD_AGILITY_SHORT"]=1.65, ["ITEM_MOD_STRENGTH_SHORT"]=0.97, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.41, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=2.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=5.65, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=42.1 },
 }
 -- PvP profile: a copy of Arms: Raid; the PvP model (Helpers 5.10) adds Stamina, armor and burst on top
 -- and keeps hit at the player-vs-player caps. Picked by the Talents plugin's PvP build or by hand.

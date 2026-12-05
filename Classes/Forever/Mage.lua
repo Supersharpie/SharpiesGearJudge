@@ -25,7 +25,7 @@ Mage.Weights = {
     -- their health (elites, dungeon AoE packs: ~5,500 mana a pull). No regen while you gather; running dry with a pack
     -- on you is a wipe risk (a soft penalty past 1%), so Intellect and Mp5 lead and Spirit stays below Intellect.
     -- Tempered (user): Intellect / Spirit / Mp5 / Stamina at most 3x Spell Power, Stamina at least 1x, Hit / Crit at most 25.
-    ["FROST_AOE"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FROST_DAMAGE_SHORT"]=2.05, ["ITEM_MOD_STAMINA_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=6.0, ["ITEM_MOD_SPIRIT_SHORT"]=1.99, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=6.0, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=0.65, ["ITEM_MOD_ARMOR_SHORT"]=0.03, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.0 },
+    ["FROST_AOE"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FROST_DAMAGE_SHORT"]=2.05, ["ITEM_MOD_STAMINA_SHORT"]=2.0, ["ITEM_MOD_INTELLECT_SHORT"]=6.0, ["ITEM_MOD_SPIRIT_SHORT"]=1.86, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=5.84, ["ITEM_MOD_HEALTH_REGENERATION_SHORT"]=1.0, ["ITEM_MOD_ARMOR_SHORT"]=0.05, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=25.0 },
 
 }
 -- PvP profiles: copies of the PvE profile each build plays like; the PvP model (Helpers 5.10) adds

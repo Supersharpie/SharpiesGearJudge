@@ -2,6 +2,8 @@ local _, MSC = ...
 
 -- Stat buffs for this game version, generated from the client's spell tables
 -- (WoW Forever 1.60.1.70862) by Research/buffs/scripts/gen_lua.py. Don't edit by hand.
+-- Hand edit 2026-12-05: Trueshot Aura x0.9 at every rank for the Dec 4 2026 hotfix (90 at rank 5, was 100; lower
+-- ranks "reduced proportionately"), which the client tables predate. Keep it on a regenerate.
 -- BuffAuras: aura spell id -> what it adds (MSC.GetUnbuffedStats takes it off the
 -- live stats). P = the field whose live value is read from the aura's points
 -- (one aura shared by foods of different strength). BuffList: the class, aura,
@@ -134,7 +136,7 @@ MSC.BuffAuras = {
     [18125] = { STR = 10 }, -- Well Fed: Blessed Sunfruit
     [18141] = { SPI = 10 }, -- Blessed Sunfruit Juice
     [18191] = { STA = 10 }, -- Windblossom Berries
-    [19506] = { RAP = 50 }, -- Trueshot Aura (Rank 3)
+    [19506] = { RAP = 45 }, -- Trueshot Aura (Rank 3)
     [19705] = { STA = 2, SPI = 2 }, -- Well Fed: Cactus Apple Surprise, Candy Bar, Chocolate Square +3 more
     [19708] = { STA = 6, SPI = 6 }, -- Well Fed: Goblin Deviled Clams
     [19710] = { STA = 12, SPI = 12 }, -- Well Fed: Clamlette Surprise
@@ -146,8 +148,8 @@ MSC.BuffAuras = {
     [19838] = { AP = 112 }, -- Blessing of Might (Rank 6)
     [20217] = { ALL_PCT = 10 }, -- Blessing of Kings
     [20875] = { STA = 10 }, -- Rumsey Rum
-    [20905] = { RAP = 75 }, -- Trueshot Aura (Rank 4)
-    [20906] = { RAP = 100 }, -- Trueshot Aura (Rank 5)
+    [20905] = { RAP = 67.5 }, -- Trueshot Aura (Rank 4)
+    [20906] = { RAP = 90 }, -- Trueshot Aura (Rank 5)
     [21562] = { STA = 56 }, -- Prayer of Fortitude (Rank 1)
     [21564] = { STA = 70 }, -- Prayer of Fortitude (Rank 2)
     [21849] = { ALL = 14, ARMOR = 324 }, -- Gift of the Wild (Rank 1)
@@ -232,8 +234,8 @@ MSC.BuffAuras = {
     [1293742] = { STA = 30 }, -- Flask of Natural Precision
     [1293743] = { STA = 30 }, -- Flask of Natural Swiftness
     [1296202] = { INT = 2 }, -- Scroll of Rat Familiar (Rank 1)
-    [1299346] = { RAP = 20 }, -- Trueshot Aura (Rank 1)
-    [1299348] = { RAP = 35 }, -- Trueshot Aura (Rank 2)
+    [1299346] = { RAP = 18 }, -- Trueshot Aura (Rank 1)
+    [1299348] = { RAP = 31.5 }, -- Trueshot Aura (Rank 2)
     [1302285] = { INT = 6 }, -- Scroll of Frog Familiar (Rank 1)
     [1302303] = { INT = 12 }, -- Scroll of Cat Familiar (Rank 1)
     [1304452] = { AP = 140, RAP = 140, SP = 80, HEAL = 80 }, -- Rallying Cry of the Dragonslayer
