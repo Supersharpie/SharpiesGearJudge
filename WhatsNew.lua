@@ -17,12 +17,9 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.10.1
-    { text = "Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley).", forever = true },
-    { text = "Tier 1 set bonuses updated for the latest hotfix (Warrior, Mage, Hunter, Shaman and Druid sets).", forever = true },
-    { text = "Rings and trinkets that can't be worn together are now judged as a swap for each other, not as a second item.", forever = true },
-    { text = "Raid tanks: Stamina is worth more next to the other tank stats (15 health a point since the December 1 hotfix).", forever = true },
-    { text = "Farming weights measured again for the December 1 hotfix (stronger food and drinks, harder outdoor mobs).", forever = true },
+    -- v3.11.0
+    { text = "Bag arrows: a blue arrow marks items that are an upgrade for one of your Off-Specs or your other spec, so you don't need to switch profiles to see them." },
+    { text = "Right after login, items no longer flash a huge upgrade while your gear is still loading." },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

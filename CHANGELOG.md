@@ -1,5 +1,13 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.11.0
+
+### ✨ New
+- Off-spec bag arrows: an item that is an upgrade for one of your ticked Off-Specs, or for your other spec with Dual Specialization, but not for your main profile gets a blue arrow in your bags and bank. It uses the same check as the tooltip's off-spec lines (each spec's own talents, against the best gear you own for it). The green arrow still wins, and the blue arrow takes the place of the red arrow and the disenchant mark. Works in every bag addon the arrows support. New setting: Off-Spec Upgrade Arrows (on).
+
+### 🐛 Fixes
+- Right after login, before your worn gear had loaded, an item could briefly show a huge upgrade (or a wrong arrow) because the worn gear counted as no stats. The tooltip, bag arrows, Equip Best Upgrade and the loot alert now wait for your gear to load, and scores taken too early are dropped.
+
 ## 🚀 v3.10.1
 
 ### 🔧 Leveling Weights (WoW Forever)

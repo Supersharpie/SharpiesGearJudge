@@ -2078,3 +2078,9 @@ L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ d
 L["deals (%d+) to (%d+) %a+ damage every time you block"] = "방패 막기[^%d]-때마다 [^%d]-(%d+)%s*~%s*(%d+)의 [^%d]-피해"
 -- 3.10.1: Hunter December 4 hotfix
 L["Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley)."] = "사냥꾼: 12월 4일 핫픽스(신비한 사격, 매 소환, 고독한 늑대, 연발 사격)에 맞춰 가중치와 특성 빌드를 업데이트했습니다."
+-- 3.11.0: off-spec bag arrows
+L["Off-Spec Upgrade Arrows"] = "보조 전문화 업그레이드 화살표"
+L["Shows a blue arrow on items that are an upgrade for one of your ticked Off-Specs or your other Dual Specialization spec, but not for your main profile."] = "체크한 보조 전문화나 이중 전문화의 다른 전문화에는 업그레이드이지만 주 프로필에는 업그레이드가 아닌 아이템에 파란색 화살표를 표시합니다."
+L["Bag arrows: a blue arrow marks items that are an upgrade for one of your Off-Specs or your other spec, so you don't need to switch profiles to see them."] = "가방 화살표: 보조 전문화나 다른 전문화에 업그레이드인 아이템에 파란색 화살표가 표시되어, 프로필을 바꾸지 않아도 확인할 수 있습니다."
+L["|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"] = "|cff00ff00SGJ:|r 장비를 아직 읽지 못했습니다. 잠시 후 다시 시도하세요"
+L["Right after login, items no longer flash a huge upgrade while your gear is still loading."] = "접속 직후 장비를 불러오는 동안 아이템에 잘못된 큰 업그레이드 수치가 잠깐 표시되던 문제를 수정했습니다."

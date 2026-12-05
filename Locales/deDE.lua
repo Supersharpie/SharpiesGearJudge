@@ -2792,3 +2792,9 @@ L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ d
 L["deals (%d+) to (%d+) %a+ damage every time you block"] = "jedes mal, wenn ihr blockt,? (%d+) bis (%d+) [^%d]-schaden"
 -- 3.10.1: Hunter December 4 hotfix
 L["Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley)."] = "Jäger: Gewichtungen und Talent-Builds an den Hotfix vom 4. Dezember angepasst (Arkaner Schuss, Falke beschwören, Einsamer Wolf, Salve)."
+-- 3.11.0: off-spec bag arrows
+L["Off-Spec Upgrade Arrows"] = "Upgrade-Pfeile für Neben-Spezialisierungen"
+L["Shows a blue arrow on items that are an upgrade for one of your ticked Off-Specs or your other Dual Specialization spec, but not for your main profile."] = "Zeigt einen blauen Pfeil auf Gegenständen, die ein Upgrade für eine eurer angehakten Neben-Spezialisierungen oder eure andere Spezialisierung der Dualen Spezialisierung sind, aber nicht für euer Hauptprofil."
+L["Bag arrows: a blue arrow marks items that are an upgrade for one of your Off-Specs or your other spec, so you don't need to switch profiles to see them."] = "Taschenpfeile: Ein blauer Pfeil markiert Gegenstände, die ein Upgrade für eine eurer Neben-Spezialisierungen oder eure andere Spezialisierung sind, damit ihr dafür nicht mehr das Profil wechseln müsst."
+L["|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"] = "|cff00ff00SGJ:|r deine Ausrüstung ist noch nicht gelesen, versuche es gleich noch einmal"
+L["Right after login, items no longer flash a huge upgrade while your gear is still loading."] = "Direkt nach dem Einloggen zeigen Gegenstände kein riesiges Upgrade mehr, während eure Ausrüstung noch lädt."

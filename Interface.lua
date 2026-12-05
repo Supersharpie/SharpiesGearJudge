@@ -1471,19 +1471,85 @@ local function BaseBagVerdict(link, weights, specName)
     return nil
 end
 
+-- 3.11.0: true when the item is an upgrade for one of this character's ticked off-specs or, with Dual
+-- Specialization, the other spec: the same check as the tooltip's off-spec and other-spec lines (Judge.lua 5a / 5b),
+-- each scored with its own talents against the best gear you own for it, so an arrow shows exactly when the tooltip
+-- shows one of those upgrade lines.
+local function OffSpecUpgrade(link, specName)
+    if SGJ_Settings and SGJ_Settings.OffSpecArrows == false then return false end
+    local _, _, _, _, _, _, _, _, equipLoc = GetItemInfo(link)
+    if not equipLoc or equipLoc == "" or equipLoc == "INVTYPE_NON_EQUIP" or not MSC.IsItemUsable(link) then return false end
+
+    local itemID = GetItemInfoInstant(link)
+    local setPiece = MSC.ItemSetMap and itemID and MSC.ItemSetMap[itemID]
+    local function IsUpgrade(tWeights, tSpec)
+        -- Quick skip: an item that isn't in the best gear you own for the spec has a better (or equal) owned item in
+        -- its slot, so it can't be an upgrade. Set pieces always get the full check (a set bonus can change that).
+        if not setPiece then
+            local inBest = false
+            for _, l in pairs(MSC.GetBestOwnedGear(tWeights, tSpec) or {}) do
+                if l == link then inBest = true; break end
+            end
+            if not inBest then return false end
+        end
+        local baselineGear = MSC.GetBestOwnedGear(tWeights, tSpec, link)
+        local tSlot = MSC.GetComparisonSlot(link, equipLoc, tWeights, tSpec, baselineGear)
+        if not tSlot then return false end
+        local n, o = MSC:EvaluateUpgrade(link, tSlot, tWeights, tSpec, baselineGear)
+        return n and o and n > o + MSC.VERDICT_EPS or false
+    end
+
+    local seen = {}
+    for pick in pairs(MSC.GetTrackedSpecs()) do
+        local tSpec = MSC.ResolveTrackedProfile(pick)
+        if tSpec and tSpec ~= specName and not seen[tSpec] then
+            seen[tSpec] = true
+            local original = MSC.TalentCache
+            local saved = MSC.GetSavedTalents(pick, tSpec)
+            if saved then MSC.TalentCache = saved end
+            local ok, up = pcall(function()
+                local tWeights = MSC.GetWeightsByName(tSpec)
+                return tWeights and IsUpgrade(tWeights, tSpec)
+            end)
+            MSC.TalentCache = original
+            if ok and up then return true end
+        end
+    end
+
+    if MSC.HasDualSpec() and not (SGJ_Settings and SGJ_Settings.ShowOtherSpec == false) then
+        local other = (MSC.GetActiveSpecGroup() == 1) and 2 or 1
+        local up = false
+        pcall(MSC.WithSpecGroup, other, function()
+            local oWeights, oSpec = MSC:GetWeightsForGroup(other)
+            if not oWeights or not oSpec or oSpec == specName or seen[oSpec] then return end
+            MSC.EvalSpecKey = oSpec
+            up = IsUpgrade(oWeights, oSpec)
+        end)
+        MSC.EvalSpecKey = nil
+        if up then return true end
+    end
+    return false
+end
+
 -- 3.9.0: "DE" marks gear that is safe to disenchant (no upgrade for you, your off-specs or your alts;
 -- Enchanting.lua). It takes the place of the red arrow; an upgrade arrow always wins.
+-- 3.11.0: "OFF" (a blue arrow) marks an upgrade for an off-spec or the other spec that isn't one for the main
+-- profile. The green arrow wins over it; it wins over the red arrow and the disenchant mark (the item is worth keeping).
 -- bag, slot (optional): where this copy sits, so a Bind on Equip copy that is already bound can be told apart.
 function MSC.GetBagArrowVerdict(link, weights, specName, bag, slot)
+    -- 3.11.0: no arrow until the worn gear has loaded (the bags redraw when item data arrives)
+    if not MSC.WornGearLoaded() then return nil end
     local v = BaseBagVerdict(link, weights, specName)
+    if v ~= "UP" and link and GetItemInfo(link) and OffSpecUpgrade(link, specName) then return "OFF" end
     if v ~= "UP" and link and MSC.Enchanting and MSC.Enchanting.SafeToDisenchant(link, bag, slot) then return "DE" end
     return v
 end
 
--- The texture for a bag verdict ("UP", "DOWN" or "DE").
+-- The texture for a bag verdict ("UP", "OFF", "DOWN" or "DE").
+local VERDICT_TEXTURES = { UP = "Upgrade.png", OFF = "OffSpecUpgrade.png", DOWN = "Downgrade.png" }
 function MSC.VerdictTexture(verdict)
     if verdict == "DE" then return "Interface\\Icons\\INV_Enchant_Disenchant" end
-    return "Interface\\AddOns\\SharpiesGearJudge\\Textures\\" .. (verdict == "UP" and "Upgrade.png" or "Downgrade.png")
+    return "Interface\\AddOns\\SharpiesGearJudge\\Textures\\" .. (VERDICT_TEXTURES[verdict] or "Downgrade.png")
 end
 
 -- Draws (or hides, when overlayType is nil) the arrow on a bag button. The
@@ -1864,7 +1930,7 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
             if not itemLink then return false end
             local cached = verdictCache[itemLink]
             if cached ~= nil then return cached end
-            if not GetItemInfo(itemLink) then return nil end
+            if not GetItemInfo(itemLink) or not MSC.WornGearLoaded() then return nil end
             local weights, specName = MSC.GetCurrentWeights()
             if not weights then return nil end
             local verdict = MSC.GetBagArrowVerdict(itemLink, weights, specName) or false
@@ -3334,8 +3400,8 @@ function MSC.InitSettingsView(parent)
         cb:HookScript("OnClick", function(self)
             if not getter then SGJ_Settings[key] = self:GetChecked() end
             if key == "HideMinimap" then MSC.UpdateMinimapPosition() end
-            if (key == "ShowBagArrows" or key == "FastBagArrows") and MSC.QueueBagOverlayRefresh then MSC.QueueBagOverlayRefresh() end
-            if key == "FastBagArrows" and MSC.RequestBaganatorRefresh then MSC.RequestBaganatorRefresh() end
+            if (key == "ShowBagArrows" or key == "FastBagArrows" or key == "OffSpecArrows") and MSC.QueueBagOverlayRefresh then MSC.QueueBagOverlayRefresh() end
+            if (key == "FastBagArrows" or key == "OffSpecArrows") and MSC.RequestBaganatorRefresh then MSC.RequestBaganatorRefresh() end
         end)
 
         if tooltip then
@@ -3371,7 +3437,8 @@ function MSC.InitSettingsView(parent)
     local cbBagArrows = CreateCheck(MSC.L["Show Bag Upgrade Arrows"], "ShowBagArrows", MSC.L["Shows green upgrade arrows on items in your bags."], cb4, 0, -5)
     cbBagArrows:HookScript("OnClick", function() MSC.BagCacheDirty = true; if RequestUpdate then RequestUpdate() end end)
     local cbFastBag = CreateCheck(MSC.L["Fast Bag Arrows"], "FastBagArrows", MSC.L["Single-slot scoring for bag arrows (full eval for sets/weapons)."], cbBagArrows, 20, -5)
-    local cbLootArrows = CreateCheck(MSC.L["Show Loot Roll Arrows"], "ShowLootArrows", MSC.L["Shows green upgrade arrows on group loot popups."], cbFastBag, -20, -5)
+    local cbOffSpecArrows = CreateCheck(MSC.L["Off-Spec Upgrade Arrows"], "OffSpecArrows", MSC.L["Shows a blue arrow on items that are an upgrade for one of your ticked Off-Specs or your other Dual Specialization spec, but not for your main profile."], cbFastBag, 0, -5)
+    local cbLootArrows = CreateCheck(MSC.L["Show Loot Roll Arrows"], "ShowLootArrows", MSC.L["Shows green upgrade arrows on group loot popups."], cbOffSpecArrows, -20, -5)
     local cbLootToast = CreateCheck(MSC.L["Show Loot Upgrade Alerts"], "ShowLootToast", MSC.L["Shows a small alert when an item you loot or receive is an upgrade. Click it to equip the item."], cbLootArrows, 0, -5)
     -- SGJ_API.lua: answer loot council / loot distribution addons' score requests (addon prefix "SGJ")
     CreateCheck(MSC.L["Share Scores With Group Addons"], "ShareScores", MSC.L["Lets loot council and loot distribution addons in your group ask Sharpie's Gear Judge how much an item would upgrade you. Only your upgrade % and scores are sent."], cbLootToast, 0, -5)
@@ -4133,6 +4200,14 @@ function MSC.QueueBagOverlayRefresh()
     C_Timer.After(0, MSC.RefreshAllBagOverlays)
 end
 
+-- 3.11.0: ticking or unticking an off-spec changes the blue bag arrows.
+if MSC.OffSpecListeners then
+    table.insert(MSC.OffSpecListeners, function()
+        MSC.QueueBagOverlayRefresh()
+        if MSC.RequestBaganatorRefresh then MSC.RequestBaganatorRefresh() end
+    end)
+end
+
 local hookedBagFrames = {}
 local function HookBlizzardBagFrames()
     MSC.ForEachBlizzardBagFrame(function(frame)
@@ -4306,6 +4381,7 @@ function MSC.ApplySettingsDefaults()
         GearProfiles = {},
         ShowBagArrows = true,  -- on by default since 3.2.10 (see the one-time switch below)
         FastBagArrows = true,
+        OffSpecArrows = true,  -- 3.11.0: blue bag arrows for off-spec / other-spec upgrades
         ShowLootArrows = false,
         ShowLootToast = true,  -- LootToast.lua: an alert when an item you loot or receive is an upgrade (3.2.10)
         ShareScores = true,    -- SGJ_API.lua: answer group addons' score requests

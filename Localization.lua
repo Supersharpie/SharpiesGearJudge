@@ -1850,3 +1850,4 @@ L["when struck in combat,? inflicts (%d+) %a+ damage to the attacker"] = "when s
 L["deals (%d+) %a+ damage to anyone who strikes you with a melee attack"] = "deals (%d+) %a+ damage to anyone who strikes you with a melee attack"
 L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ damage to the attacker"] = "when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ damage to the attacker"
 L["deals (%d+) to (%d+) %a+ damage every time you block"] = "deals (%d+) to (%d+) %a+ damage every time you block"
+L["|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"] = "|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"

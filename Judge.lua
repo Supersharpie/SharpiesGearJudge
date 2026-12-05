@@ -1047,6 +1047,21 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
         return
     end
 
+    -- 3.11.0: wait (up to 5 s) until the worn gear has loaded (MSC.WornGearLoaded): scored before, the score
+    -- compares against gear with no stats. A worn item's data arriving doesn't redraw the tooltip, so this retries.
+    if not MSC.WornGearLoaded() then
+        local tries = (tooltip.SGJ_WornWait or 0) + 1
+        if tries <= 25 then
+            tooltip.SGJ_WornWait = tries
+            C_Timer.After(0.2, function()
+                if tooltip:IsVisible() then MSC.EvaluateAndDrawTooltip(tooltip) end
+            end)
+            return
+        end
+    else
+        tooltip.SGJ_WornWait = nil
+    end
+
     -- [[ 6. SCORING DUPLICATE GUARD ]]
     -- (visibility is guaranteed by the gatekeeper above)
     if tooltipName then

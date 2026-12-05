@@ -38,6 +38,11 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.11.0
+
+- **Off-spec bag arrows:** items that are an upgrade for one of your ticked Off-Specs, or for your other spec with Dual Specialization, get a blue arrow in your bags and bank, so you no longer need to switch profiles to see them. Turn it off with **Off-Spec Upgrade Arrows** in Settings.
+- **Login fix:** right after login an item no longer flashes a huge upgrade while your worn gear is still loading; scores and arrows wait for it.
+
 ### 3.10.1 (Talents 1.4.15)
 
 - **Hunter, December 4 hotfix:** every Hunter leveling and raid weight is measured again (Arcane Shot, Summon Hawk, Lone Wolf, Volley, Hunter's Mark and Trueshot Aura changes); PvP leveling weights use leveling gear without caster items.
@@ -231,7 +236,7 @@ Hover any item: world drops, vendor goods, quest rewards, dungeon loot or AH lis
 
 Turn the bag and loot arrows and the loot alerts on or off in **Settings → Interface Options**.
 
-- **Bag upgrade arrows** (**on** by default): green and red arrows on bag items. Works with Blizzard bags, **Bagnon**, **ElvUI**, **GudaBags**, **DaylightUI** (bags and bank, WoW Forever), **EllesmereUI** (bags and bank) and **XLoot**. Baganator: the arrow is a **Sharpie's Gear Judge** widget in Baganator's *Icons* tab, and SGJ can also be picked under *Upgrade detection* for the `upgrade` search.
+- **Bag upgrade arrows** (**on** by default): green and red arrows on bag items, and a blue arrow for an upgrade for one of your Off-Specs or your other spec. Works with Blizzard bags, **Bagnon**, **ElvUI**, **GudaBags**, **DaylightUI** (bags and bank, WoW Forever), **EllesmereUI** (bags and bank) and **XLoot**. Baganator: the arrow is a **Sharpie's Gear Judge** widget in Baganator's *Icons* tab, and SGJ can also be picked under *Upgrade detection* for the `upgrade` search.
 - **Fast bag arrows** (on when bag arrows are enabled): quick single-slot scoring, with a full check for set pieces and weapons.
 - **Loot roll arrows** (**off** by default): highlights the best upgrade on group loot popups.
 - **Loot upgrade alerts** (**on** by default): when an item you loot or receive is an upgrade, a small alert shows it with the gain. Click it to equip (out of combat), right-click to close.
@@ -341,6 +346,7 @@ Open **Settings** from the Gear Judge window or with `/sgj config`.
 - **Disable Conflict Check** — Stop the chat warning about Pawn/Zygor.
 - **Show Bag Upgrade Arrows** — **On by default.** Green/red arrows on bag items.
 - **Fast Bag Arrows** — On by default; only applies when bag arrows are enabled.
+- **Off-Spec Upgrade Arrows** — On by default. A blue bag arrow for items that are an upgrade for a ticked Off-Spec or your other Dual Specialization spec, but not for your main profile.
 - **Show Loot Roll Arrows** — **Off by default.** Arrows on group loot frames.
 - **Show Loot Upgrade Alerts** — **On by default.** An alert when an item you loot or receive is an upgrade.
 
@@ -449,7 +455,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.10.1 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.11.0 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

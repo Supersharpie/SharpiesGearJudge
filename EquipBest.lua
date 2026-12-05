@@ -62,6 +62,11 @@ function MSC.EquipBestUpgrade()
     -- the last press is still going on (the item moving, or the bind confirmation is open)
     if GetTime() < busyUntil then return end
     if StaticPopup_Visible and StaticPopup_Visible("EQUIP_BIND") then return end
+    -- 3.11.0: scored before the worn gear has loaded, almost anything would look like an upgrade
+    if not MSC.WornGearLoaded() then
+        print(L["|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"])
+        return
+    end
     local best = MSC.FindBestBagUpgrade()
     if not best then
         print(L["|cff00ff00SGJ:|r no upgrades in your bags"])

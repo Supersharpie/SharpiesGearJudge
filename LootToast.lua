@@ -46,6 +46,7 @@ end
 
 -- The upgrade, or nil: { link, slot, gain (score), pct (nil = an empty slot) }
 local function Judge(link)
+    if not MSC.WornGearLoaded() then return nil end -- 3.11.0: worn gear not loaded yet (login)
     local weights, specName = MSC.GetCurrentWeights()
     if not weights then return nil end
     local itemName, _, _, _, minLevel, _, _, _, equipLoc = GetItemInfo(link)

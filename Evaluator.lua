@@ -171,6 +171,26 @@ function MSC.HandSlotIgnored(slot)
     return (slot == 16 or slot == 17) and MSC.FishingPoleEquipped()
 end
 
+-- 3.11.0: true once every worn item's data has loaded. At login the game can list a worn item before its data arrives;
+-- scored then, it counts as no stats and nearly anything looks like a big upgrade (2026-12-05, a player report: a
+-- downgrade showed as +500% for a moment). The tooltip, bag arrows, Equip Best Upgrade and the loot alert wait for it.
+-- GetItemInfo also asks the server for an item it doesn't have yet. A worn item still missing after 10 s doesn't hold
+-- scoring off any longer (an item whose data never arrives must not switch the arrows off for the session).
+local WORN_SLOTS = { 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 }
+local WORN_WAIT_MAX = 10
+local wornMissingSince
+function MSC.WornGearLoaded()
+    for _, s in ipairs(WORN_SLOTS) do
+        local link = GetInventoryItemLink("player", s)
+        if link and not GetItemInfo(link) then
+            wornMissingSince = wornMissingSince or GetTime()
+            return GetTime() - wornMissingSince > WORN_WAIT_MAX
+        end
+    end
+    wornMissingSince = nil
+    return true
+end
+
 function MSC:EvaluateUpgradeFast(newItemLink, targetSlotID, weights, specName)
     if not newItemLink then return 0, 0 end
     if not weights then weights, specName = MSC.GetCurrentWeights() end
@@ -531,6 +551,9 @@ local function WipeEvaluationCache()
     if not wipePending then return end
     wipePending = false
     if MSC.EvaluationCache then wipe(MSC.EvaluationCache) end
+    -- 3.11.0: the worn gear's scores too, in case one was taken before a worn item loaded
+    if MSC.EquippedSlotScoreCache then wipe(MSC.EquippedSlotScoreCache) end
+    MSC.EquippedScoreCache = nil
 end
 -- Lets UI refreshes that run before the timer drop entries scored before the item loaded.
 MSC.FlushEvaluationCacheWipe = WipeEvaluationCache

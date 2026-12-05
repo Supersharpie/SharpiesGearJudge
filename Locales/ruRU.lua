@@ -2829,3 +2829,9 @@ L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ d
 L["deals (%d+) to (%d+) %a+ damage every time you block"] = "(%d+) %- (%d+) ед%. [^%d]-блок"
 -- 3.10.1: Hunter December 4 hotfix
 L["Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley)."] = "Охотник: веса и билды талантов обновлены под хотфикс от 4 декабря (Чародейский выстрел, Призыв ястреба, Одинокий волк, Град стрел)."
+-- 3.11.0: off-spec bag arrows
+L["Off-Spec Upgrade Arrows"] = "Стрелки улучшения для доп. специализаций"
+L["Shows a blue arrow on items that are an upgrade for one of your ticked Off-Specs or your other Dual Specialization spec, but not for your main profile."] = "Показывает синюю стрелку на предметах, которые являются улучшением для одной из отмеченных дополнительных специализаций или для другой специализации при двойной специализации, но не для основного профиля."
+L["Bag arrows: a blue arrow marks items that are an upgrade for one of your Off-Specs or your other spec, so you don't need to switch profiles to see them."] = "Стрелки в сумках: синяя стрелка отмечает предметы, которые являются улучшением для одной из ваших дополнительных специализаций или другой специализации, так что больше не нужно переключать профиль, чтобы их увидеть."
+L["|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"] = "|cff00ff00SGJ:|r снаряжение ещё не прочитано, попробуйте чуть позже"
+L["Right after login, items no longer flash a huge upgrade while your gear is still loading."] = "Сразу после входа в игру предметы больше не показывают на мгновение огромное улучшение, пока снаряжение ещё загружается."

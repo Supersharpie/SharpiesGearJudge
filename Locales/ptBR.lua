@@ -2797,3 +2797,9 @@ L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ d
 L["deals (%d+) to (%d+) %a+ damage every time you block"] = "causa (%d+) %a+ (%d+) de dano [^%d]-que você bloqueia"
 -- 3.10.1: Hunter December 4 hotfix
 L["Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley)."] = "Caçador: pesos e builds de talentos atualizados para a correção de 4 de dezembro (Tiro Arcano, Evocar Falcão, Lobo Solitário, Salva)."
+-- 3.11.0: off-spec bag arrows
+L["Off-Spec Upgrade Arrows"] = "Setas de Melhoria para Especializações Secundárias"
+L["Shows a blue arrow on items that are an upgrade for one of your ticked Off-Specs or your other Dual Specialization spec, but not for your main profile."] = "Mostra uma seta azul nos itens que são uma melhoria para uma das suas Especializações Secundárias marcadas ou para a sua outra especialização da Especialização Dupla, mas não para o seu perfil principal."
+L["Bag arrows: a blue arrow marks items that are an upgrade for one of your Off-Specs or your other spec, so you don't need to switch profiles to see them."] = "Setas das bolsas: uma seta azul marca os itens que são uma melhoria para uma das suas Especializações Secundárias ou a sua outra especialização, então você não precisa mais trocar de perfil para vê-los."
+L["|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"] = "|cff00ff00SGJ:|r seu equipamento ainda não foi lido, tente de novo em instantes"
+L["Right after login, items no longer flash a huge upgrade while your gear is still loading."] = "Logo após entrar no jogo, os itens não mostram mais por um instante uma melhoria enorme enquanto seu equipamento ainda carrega."

@@ -2073,3 +2073,9 @@ L["when struck in combat has a (%d+)%% chance of inflicting (%d+) to (%d+) %a+ d
 L["deals (%d+) to (%d+) %a+ damage every time you block"] = "每次成功格擋都會[^%d]-造成(%d+)到(%d+)點[^%d]-傷害"
 -- 3.10.1: Hunter December 4 hotfix
 L["Hunter: weights and talent builds updated for the December 4 hotfix (Arcane Shot, Summon Hawk, Lone Wolf, Volley)."] = "獵人：配合12月4日的熱修正（秘法射擊、召喚獵鷹、孤狼、亂射），更新了權重和天賦配置。"
+-- 3.11.0: off-spec bag arrows
+L["Off-Spec Upgrade Arrows"] = "副專精升級箭頭"
+L["Shows a blue arrow on items that are an upgrade for one of your ticked Off-Specs or your other Dual Specialization spec, but not for your main profile."] = "在物品上顯示藍色箭頭：該物品對你勾選的某個副專精或雙天賦專精的另一個專精是升級，但對主要設定檔不是。"
+L["Bag arrows: a blue arrow marks items that are an upgrade for one of your Off-Specs or your other spec, so you don't need to switch profiles to see them."] = "背包箭頭：藍色箭頭會標示對你的某個副專精或另一個專精是升級的物品，不必再切換設定檔就能看到。"
+L["|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"] = "|cff00ff00SGJ:|r 尚未讀取你的裝備，請稍後再試"
+L["Right after login, items no longer flash a huge upgrade while your gear is still loading."] = "登入後裝備仍在讀取時，物品不會再短暫顯示巨大的升級數值。"
