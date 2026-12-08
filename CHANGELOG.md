@@ -1,5 +1,23 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.11.1
+
+### 🔧 Leveling Weights (WoW Forever)
+- Druid, Paladin, Priest, Rogue and Shaman: the December 7 class tuning is in the models (Righteous Fury, Seal of Fury, Holy Shock, Mutilate, Hemorrhage, Rogue poisons and finishers, Dual Wield Specialization, Shadow Weaving, Improved Mind Flay, Call of Thunder, Maelstrom Weapon, Lightning Mastery, Natural Reaction, Thick Hide, Lacerate). Every solo, dungeon and PvP leveling weight for these classes is measured again, with the talent orders of Talents 1.4.16.
+- Druid and Shaman healer leveling weights now value Spell Power the same way the healer dungeon weights value Healing.
+- Rogue PvP leveling weights are measured on swords.
+
+### 🔧 Raid and Farming Weights (WoW Forever)
+- Druid, Paladin, Priest, Rogue and Shaman raid weights are measured again with the December 7 tuning. Elemental Shaman values Intellect much less and Spirit and Mp5 not at all: with Call of Thunder's cheaper Lightning Bolt, it no longer runs out of mana in a raid fight. Of the healers, only Holy Paladin moved. Their gear points moved with them.
+
+### 🔧 Changed (WoW Forever)
+- The Gear for Raiding setting's tooltip now explains it better: it only changes scores at levels 50-59, what it does when on, and what turning it off does.
+
+### 🐛 Fixes
+- WoW Forever Hunters: a ranged Beast Mastery Hunter whose talents matched the melee Beast Mastery dungeon build on shared filler (Ferocity, Intimidation, Bestial Swiftness) was scored with melee weights and labelled "Survival: Solo Leveling". A melee build now needs a talent the closest ranged build doesn't take. The melee leveling profiles are renamed Melee: Solo Leveling and Melee: Dungeon Leveling, since every Hunter tree has a melee build.
+- WoW Forever: trinkets with "Reduces chance to be Dodged or Parried by X%" (the Undermine trinkets, such as the Adaptive Combat Assistant) now count it as Expertise (1.1% = 11 Expertise Rating). This wording was not read before, so the trinket scored as if the bonus were missing.
+- Priests with Spiritual Guidance and Shamans with Nature's Blessing: the tooltip's Gains and Losses lines counted the talent's bonus twice in Healing. Only the shown stat lines were affected, not scores or arrows.
+
 ## 🚀 v3.11.0
 
 ### ✨ New

@@ -535,6 +535,8 @@ MSC.Scanner.EquipPatterns = {
     { p = MSC.L["increases your (.*) by ([%d%.]+)%%%.?"], valIdx = 2, nameIdx = 1, isPercent = true }, 
     { p = MSC.L["increases (.*) by ([%d%.]+)%%%.?"], valIdx = 2, nameIdx = 1, isPercent = true },
     { p = MSC.L["reduces chance for attacks to be (.*) by ([%d%.]+)%%%.?"], valIdx = 2, nameIdx = 1, isPercent = true },
+    -- Forever trinkets (2026-12-05, Adaptive Combat Assistant): "Reduces chance to be Dodged or Parried by 1.1%." (no "for attacks")
+    { p = MSC.L["reduces chance to be (.*) by ([%d%.]+)%%%.?"], valIdx = 2, nameIdx = 1, isPercent = true },
 
     -- [[ WEAPON SKILLS (Forever) ]]
     { p = MSC.L["%+([%d%.]+)%s+to%s+(.*)"], valIdx = 1, fixedStat = "ITEM_MOD_WEAPON_SKILL_RATING_SHORT" },

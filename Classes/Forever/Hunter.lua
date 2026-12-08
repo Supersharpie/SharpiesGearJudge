@@ -58,8 +58,8 @@ Hunter.PvPCounterpart = { MM_RAID = "PVP_MM_UTIL", RAID_MM_STANDARD = "PVP_MM_UT
 -- role and level band, blended by level in MSC:GetLevelingRow. Roles:
 --   Leveling          Beast Mastery: Solo Leveling (ranged with the pet tanking, the default)
 --   Leveling_Dungeon  Beast Mastery: Dungeon Leveling
---   Leveling_Melee    Survival: Solo Leveling (melee)
---   Leveling_MeleeDungeon  Survival: Dungeon Leveling
+--   Leveling_Melee    Melee: Solo Leveling (any tree in melee; was "Survival: ..." until 3.11.1)
+--   Leveling_MeleeDungeon  Melee: Dungeon Leveling
 Hunter.LevelingWeights = {}
 
 -- =============================================================
@@ -82,8 +82,8 @@ Hunter.PrettyNames = {
 local ROLE_NAMES = {
     { "Leveling",         "Beast Mastery: Solo Leveling" },
     { "Leveling_Dungeon", "Beast Mastery: Dungeon Leveling" },
-    { "Leveling_Melee",   "Survival: Solo Leveling" },
-    { "Leveling_MeleeDungeon", "Survival: Dungeon Leveling" },
+    { "Leveling_Melee",   "Melee: Solo Leveling" },
+    { "Leveling_MeleeDungeon", "Melee: Dungeon Leveling" },
 }
 for _, r in ipairs(ROLE_NAMES) do
     for _, b in ipairs({ { 11, 20 }, { 21, 40 }, { 41, 51 }, { 52, 59 } }) do
@@ -166,6 +166,10 @@ Hunter.LowLevelRoles = {
     Leveling_Dungeon = {},
     Leveling_MeleeDungeon = {},
 }
+
+-- (3.11.1) the melee builds share their early talents with the ranged ones: a melee variant's role needs a talent the
+-- closest ranged build doesn't take (MSC.MatchTalentBuild). Rogue weapon variants differ by weapon talents and keep the plain rule.
+Hunter.VariantNeedsEvidence = true
 
 function Hunter:GetSpec()
     local function Rank(k) return MSC:GetTalentRank(k) end

@@ -31,7 +31,7 @@ Druid.Weights = {
     -- is item armor (Dire Bear Form multiplies it by 4.6); armor keeps paying up to the 75% cap, far past what pre-raid
     -- gear reaches.
     -- Weapon DPS is 14x Attack Power: Dire Bear swings the equipped weapon's DPS every 2.5 s.
-    ["BEAR_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_ARMOR_SHORT"]=0.35, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=1.78, ["ITEM_MOD_DODGE_RATING_SHORT"]=10.5, ["ITEM_MOD_AGILITY_SHORT"]=1.19, ["ITEM_MOD_STRENGTH_SHORT"]=1.19, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.54, ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"]=0.54, ["ITEM_MOD_HIT_RATING_SHORT"]=10.0, ["ITEM_MOD_CRIT_RATING_SHORT"]=8.8, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=7.6, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=25.0, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=3.38 },
+    ["BEAR_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_ARMOR_SHORT"]=0.35, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.11, ["ITEM_MOD_DODGE_RATING_SHORT"]=11.0, ["ITEM_MOD_AGILITY_SHORT"]=1.2, ["ITEM_MOD_STRENGTH_SHORT"]=1.23, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.56, ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"]=0.56, ["ITEM_MOD_HIT_RATING_SHORT"]=10.4, ["ITEM_MOD_CRIT_RATING_SHORT"]=8.7, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=7.9, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=26.2, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=3.4 },
 
     -- Hybrid (not modelled): its healing stats moved to the Healing 20 scale (Healing 0.8 -> 20, x25), so the feral and
     -- defensive weights get the same x25 to keep the old balance: Strength 2.0 -> 50, Stamina 1.0 -> 25,

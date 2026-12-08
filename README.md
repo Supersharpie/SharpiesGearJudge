@@ -15,16 +15,20 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 | Class | Solo leveling | Dungeon leveling | PvP leveling | Raid (60) | Farming (60) |
 |---|---|---|---|---|---|
 | Warrior | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
-| Rogue | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
-| Hunter | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
-| Paladin | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
-| Mage | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
-| Warlock | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
-| Priest | ✅ Done (3.9.9) | ✅ Done (3.9.9) | ✅ Done (3.9.9) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
-| Shaman | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
-| Druid | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.9.5) |
+| Rogue | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | — |
+| Hunter | ✅ Done (3.10.1) | ✅ Done (3.10.1) | ✅ Done (3.10.1) | ✅ Pre-raid (3.10.1) | — |
+| Paladin | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | ✅ Done (3.10.1) |
+| Mage | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.10.1) |
+| Warlock | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.10.1) |
+| Priest | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | ✅ Done (3.10.1) |
+| Shaman | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | — |
+| Druid | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | ✅ Done (3.10.1) |
 
 ✅ done on real gear (raid: up to pre-raid gear, **Experimental** until tried at 60) · 🔄 in progress · ⏳ planned. Raid gear past pre-raid comes once the raids open.
+
+**December 7 class tuning pass (done, 3.11.1):** Druid, Paladin, Priest, Rogue and Shaman builds searched again and their solo, dungeon, PvP and raid weights measured again with the tuning; 19 builds got faster talent orders.
+
+**December 4 Hunter hotfix pass (done, 3.10.1):** every Hunter build searched again and every Hunter weight measured again with the hotfix.
 
 **December 1 hotfix pass (done, 3.9.9 and 3.10.0):** every leveling build searched again and every leveling weight measured again with the hotfix (Stamina at 15 health a point, stronger food and drinks, harder mobs): solo in 3.9.9, dungeon and PvP in 3.10.0.
 
@@ -37,6 +41,15 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 > Covers Gear Judge and its plugins (Talents, Roster, Roadmap, Laboratory, XP). Plugin changes start with the plugin's name, and each heading lists the plugin versions released with it.
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
+
+### 3.11.1 (Talents 1.4.16, Roadmap 3.5.0)
+
+- **December 7 class changes (WoW Forever):** Druid, Paladin, Priest, Rogue and Shaman weights (leveling, dungeon, PvP and raid) and talent builds updated.
+- **Hunter melee detection (WoW Forever):** a ranged Beast Mastery Hunter is no longer read as a melee build; the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling.
+- **Roadmap, Guide me (WoW Forever):** click a quest in the Quests tab and Sharpie's Leveling Guide walks you to the first quest of its chain, through each quest to the reward, and back to your chapter.
+- **Gear for Raiding (WoW Forever):** the setting's tooltip now explains when it matters (levels 50-59) and what on and off do.
+- **Dodge and parry trinkets (WoW Forever):** trinkets that lower your chance to be dodged or parried, like the Adaptive Combat Assistant, now count that bonus as Expertise.
+- **Healing line in the tooltip:** Priests with Spiritual Guidance and Shamans with Nature's Blessing no longer see the talent's bonus counted twice in the Healing gain or loss.
 
 ### 3.11.0
 
@@ -369,7 +382,7 @@ Gear is always judged without the buffs you happen to have on. These add the one
 - **Assume Raid Buffed** with a **Raid Buff Preset** — Off / Full Raid / 5-Player Group (Era, Forever) or Off / 25-Man Full / 10-Man Minimal (TBC).
 - **Assume World Buffed** with a **World Buff Preset** — Off / Full World Buffed / DM Tribute Only.
 - **Assume Consumables** — Assume temporary weapon buffs like Sharpening Stones or Weightstones.
-- **Gear for Raiding** (WoW Forever, on by default) — From level 50, value hit and tank defense toward raid caps. Turn off if you won't raid. Greyed out while Gear for PvP is on.
+- **Gear for Raiding** (WoW Forever, on by default) — Only changes scores at levels 50-59 (at 60 the raid caps always apply). On: hit and tank defense count up to the raid caps, and your leveling weights slide toward your level-60 weights. Off: gear is judged for leveling until 60; turn it off if you won't raid. Greyed out while Gear for PvP is on.
 - **Gear for PvP** (WoW Forever, off by default) — Score gear for fighting other players. Saved for each spec.
 - **Show Other Spec on Tooltips** — With Dual Specialization, also show upgrades for your other spec.
 
@@ -455,7 +468,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.11.0 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.11.1 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

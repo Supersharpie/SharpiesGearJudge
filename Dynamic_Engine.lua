@@ -595,7 +595,7 @@ function MSC.MatchTalentBuild(level)
     local memoKey = (endgame and "E" or "L") .. table.concat(sig, ",")
     if memoKey == matchMemoKey then return matchMemo end
 
-    local bestSim, best = 0, {}
+    local bestSim, best, scored = 0, {}, {}
     for _, b in ipairs(list) do
         if endgame or b[1] == 1 then
             -- the build's first `spent` points (all of them at 60)
@@ -612,6 +612,7 @@ function MSC.MatchTalentBuild(level)
                 overlap = overlap + math.min(r, have[id] or 0)
             end
             local sim = overlap / math.max(spent, total)
+            scored[b] = { sim = sim, ranks = ranks }
             if sim > bestSim + 1e-6 then bestSim, best = sim, { b }
             elseif sim > bestSim - 1e-6 then best[#best + 1] = b end
         end
@@ -624,7 +625,35 @@ function MSC.MatchTalentBuild(level)
         for _, b in ipairs(best) do
             if b[4] < 100 then main[#main + 1] = b end
         end
-        if #main > 0 then best = main end
+        if #main > 0 then
+            best = main
+        elseif module.VariantNeedsEvidence then
+            -- (3.11.1) only variants are closest: a variant's role needs a talent the player has that the variant takes and
+            -- the closest main build doesn't take at all. Without one the player matches on shared filler (a ranged Beast
+            -- Mastery Hunter read as the melee Beast Mastery dungeon variant), so the closest main build's role wins.
+            local topSim, top = 0, {}
+            for _, b in ipairs(list) do
+                local s = scored[b]
+                if s and b[4] < 100 then
+                    if s.sim > topSim + 1e-6 then topSim, top = s.sim, { b }
+                    elseif s.sim > topSim - 1e-6 then top[#top + 1] = b end
+                end
+            end
+            local keep = {}
+            for _, b in ipairs(best) do
+                for id in pairs(scored[b].ranks) do
+                    if (have[id] or 0) > 0 then
+                        local inMain = false
+                        for _, m in ipairs(top) do
+                            if scored[m].ranks[id] then inMain = true; break end
+                        end
+                        if not inMain then keep[#keep + 1] = b; break end
+                    end
+                end
+            end
+            if #keep > 0 then best = keep
+            elseif topSim >= MATCH_MIN then best = top end
+        end
         local value
         for _, b in ipairs(best) do
             local v = endgame and b[3] or SoloRole(module, b[2])

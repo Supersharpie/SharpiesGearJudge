@@ -14,7 +14,7 @@ Priest.Weights = {
     -- Spell Power / Healing sit at 2.0; Hit and Crit per 1%.
     -- Shadow: Raid (Shadow 32 / Discipline 19). Spirit and Mp5 come out at almost nothing (the fight never runs a Shadow
     -- priest dry); Intellect is its crit and a little mana.
-    ["SHADOW_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=21.8, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=24.4, ["ITEM_MOD_INTELLECT_SHORT"]=0.49, ["ITEM_MOD_STAMINA_SHORT"]=0.1 },
+    ["SHADOW_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=21.6, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=24.3, ["ITEM_MOD_INTELLECT_SHORT"]=0.49, ["ITEM_MOD_STAMINA_SHORT"]=0.1 },
     -- The healer profiles come from our healing model (the sim can't heal): a raid fight's healing done with the mana you
     -- have, casting lower ranks where they save mana. Holy: Raid (Spiritual Guidance and Prayer of Mending) leans on Mp5 and
     -- Intellect: Spirit regenerates less past the first 50 points, so a level-60 healer runs short. Crit is the model's own value.

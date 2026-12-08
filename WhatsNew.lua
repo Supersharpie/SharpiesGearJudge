@@ -17,9 +17,13 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
-    -- v3.11.0
-    { text = "Bag arrows: a blue arrow marks items that are an upgrade for one of your Off-Specs or your other spec, so you don't need to switch profiles to see them." },
-    { text = "Right after login, items no longer flash a huge upgrade while your gear is still loading." },
+    -- v3.11.1
+    { text = "Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes.", forever = true },
+    { text = "Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling.", forever = true },
+    { text = "The Gear for Raiding setting now explains what it does: it only changes scores at levels 50-59.", forever = true },
+    { text = "Trinkets that lower your chance to be dodged or parried, like the Adaptive Combat Assistant, now count that bonus.", forever = true },
+    { text = "Roadmap: click a quest in the Quests tab and Sharpie's Leveling Guide walks you through it and the quests before it.", forever = true },
+    { text = "Priests with Spiritual Guidance and Shamans with Nature's Blessing: the tooltip's Healing gain or loss no longer counts the talent's bonus twice." },
 }
 
 -- "3.1.0-Forever" -> "3.1.0", so every edition shares one "last seen" value.

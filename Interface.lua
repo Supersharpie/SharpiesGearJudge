@@ -3568,7 +3568,7 @@ function MSC.InitSettingsView(parent)
     -- (MSC.ForeverCaps); turn off to keep leveling targets until 60.
     local otherSpecAnchor = cbCamping
     if MSC.IsForever then
-        local cbRaidPrep = CreateCheck(MSC.L["Gear for Raiding"], "GearForRaiding", MSC.L["From level 50, values hit and tank defense toward raid caps (9% hit, 17% spell hit, 440 defense, uncrushable) instead of what leveling needs, and slides your leveling weights toward your level-60 raid weights. Turn off if you won't raid."], cbCamping, 0, -5)
+        local cbRaidPrep = CreateCheck(MSC.L["Gear for Raiding"], "GearForRaiding", MSC.L["Only changes scores at levels 50-59. Below 50 it does nothing, and at 60 the raid caps always apply."], cbCamping, 0, -5)
         cbRaidPrep:HookScript("OnClick", function()
             MSC.CachedWeights = nil
             if MSC.CachedWeightsBySpec then wipe(MSC.CachedWeightsBySpec) end
@@ -3594,7 +3594,8 @@ function MSC.InitSettingsView(parent)
         -- Gear for PvP keeps hit and defense at the player-vs-player targets, so
         -- Gear for Raiding does nothing while it's on: grey it out (its saved
         -- choice is kept for when PvP is turned off).
-        local raidTip = MSC.L["From level 50, values hit and tank defense toward raid caps (9% hit, 17% spell hit, 440 defense, uncrushable) instead of what leveling needs, and slides your leveling weights toward your level-60 raid weights. Turn off if you won't raid."]
+        -- 3 lines (3.11.1, players asked what it does): when it matters, then On, then Off
+        local raidTip = MSC.L["Only changes scores at levels 50-59. Below 50 it does nothing, and at 60 the raid caps always apply."]
         local function PaintRaidPrep(pvpOn)
             if pvpOn then
                 cbRaidPrep:Disable(); cbRaidPrep.Text:SetTextColor(0.5, 0.5, 0.5)
@@ -3605,6 +3606,8 @@ function MSC.InitSettingsView(parent)
         cbRaidPrep:SetScript("OnEnter", function(self)
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:SetText(raidTip, nil, nil, nil, nil, true)
+            GameTooltip:AddLine(MSC.L["On: from level 50 your gear is judged more and more like a raider's at 60. Hit and tank defense count up to the raid caps (9% hit, 17% spell hit, 440 defense, uncrushable), and your leveling weights slide toward your level-60 weights (90% of the way at 59)."], 0.4, 1, 0.4, true)
+            GameTooltip:AddLine(MSC.L["Off: gear is judged only for leveling until you reach 60. Turn it off if you won't raid, or if you want the best leveling gear right up to 60."], 1, 0.82, 0, true)
             if MSC.IsGearingForPvP() then
                 GameTooltip:AddLine(MSC.L["Not used while Gear for PvP is on: hit and defense stay at the player-vs-player targets."], 1, 0.4, 0.4, true)
             end

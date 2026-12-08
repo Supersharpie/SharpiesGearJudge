@@ -1722,7 +1722,9 @@ L["Warrior: builds that don't dual-wield no longer take off-hand talents; Fury t
 L["Paladin: Protection solo leveling takes Divine Strength and Holy talents late in place of Iron Creed and Shieldsworn, for about 1% faster leveling."] = "Паладин: соло-прокачка Защиты берет в конце Божественную силу и таланты Света вместо Железной веры и Клятвы щита, примерно на 1% быстрее."
 L["Warrior: Fury PvP leveling takes Blood Craze, Gore Drinker and Improved Intercept earlier, for about 4% more duel strength from the mid 40s."] = "Воин: PvP-прокачка Неистовства берет Манию крови, Gore Drinker и Улучшенный перехват раньше, примерно на 4% сильнее в дуэлях с середины 40-х."
 L["The minimap button reopens the window on the page you used last, and right-clicking it lists every page (Roster, Talents and the rest) to jump straight to one."] = "Кнопка у миникарты открывает окно на последней открытой странице, а правый клик показывает все страницы (Roster, таланты и остальные), чтобы сразу перейти к нужной."
-L["From level 50, values hit and tank defense toward raid caps (9% hit, 17% spell hit, 440 defense, uncrushable) instead of what leveling needs, and slides your leveling weights toward your level-60 raid weights. Turn off if you won't raid."] = "С 50-го уровня меткость и защита танка оцениваются по рейдовым капам (9% меткости, 17% меткости заклинаний, 440 защиты, иммунитет к сокрушающим ударам), а не по нуждам прокачки, а веса прокачки постепенно смещаются к вашим рейдовым весам 60-го уровня. Отключите, если не собираетесь в рейды."
+L["Only changes scores at levels 50-59. Below 50 it does nothing, and at 60 the raid caps always apply."] = "Меняет оценки только на 50-59 уровнях. До 50-го уровня ничего не делает, а на 60-м рейдовые капы действуют всегда."
+L["On: from level 50 your gear is judged more and more like a raider's at 60. Hit and tank defense count up to the raid caps (9% hit, 17% spell hit, 440 defense, uncrushable), and your leveling weights slide toward your level-60 weights (90% of the way at 59)."] = "Вкл.: с 50-го уровня экипировка оценивается всё больше как у рейдера 60-го уровня. Меткость и защита танка ценятся до рейдовых капов (9% меткости, 17% меткости заклинаний, 440 защиты, иммунитет к сокрушающим ударам), а веса прокачки смещаются к вашим весам 60-го уровня (на 90% к 59-му)."
+L["Off: gear is judged only for leveling until you reach 60. Turn it off if you won't raid, or if you want the best leveling gear right up to 60."] = "Выкл.: до 60-го уровня экипировка оценивается только для прокачки. Отключите, если не собираетесь в рейды или хотите лучшую экипировку для прокачки до самого 60-го."
 L["Frost"] = "Лед"
 L["Full World Buffed"] = "Все мировые баффы"
 L["Gear Judge Settings"] = "Настройки Gear Judge"
@@ -1810,6 +1812,7 @@ L["increases (.*) by ([%d%.]+)%%%.?"] = "увеличивает (.*) на ([%d%.
 L["increases your (.*) by ([%d%.]+)%%%.?"] = "увеличивает (.*) на ([%d%.]+)%%%.?"
 L["mana regeneration"] = "восполнение маны"
 L["reduces chance for attacks to be (.*) by ([%d%.]+)%%%.?"] = "снижает вероятность (.*) на ([%d%.]+)%%%.?"
+L["reduces chance to be (.*) by ([%d%.]+)%%%.?"] = "снижает вероятность (.*) на ([%d%.]+)%%%.?"
 L["weapon damage"] = "урон от оружия"
 L["|cff00ff00%s Upgrade (+%.1f / New)|r"] = "|cff00ff00%s Улучшение (+%.1f / Новое)|r"
 L["|cff00ff00+%d (Upgrade)|r"] = "|cff00ff00+%d (Улучшение)|r"
@@ -2835,3 +2838,14 @@ L["Shows a blue arrow on items that are an upgrade for one of your ticked Off-Sp
 L["Bag arrows: a blue arrow marks items that are an upgrade for one of your Off-Specs or your other spec, so you don't need to switch profiles to see them."] = "Стрелки в сумках: синяя стрелка отмечает предметы, которые являются улучшением для одной из ваших дополнительных специализаций или другой специализации, так что больше не нужно переключать профиль, чтобы их увидеть."
 L["|cff00ff00SGJ:|r your gear isn't read yet, try again in a moment"] = "|cff00ff00SGJ:|r снаряжение ещё не прочитано, попробуйте чуть позже"
 L["Right after login, items no longer flash a huge upgrade while your gear is still loading."] = "Сразу после входа в игру предметы больше не показывают на мгновение огромное улучшение, пока снаряжение ещё загружается."
+-- 3.11.1: dodge/parry trinket line, Gear for Raiding tooltip
+L["The Gear for Raiding setting now explains what it does: it only changes scores at levels 50-59."] = "Настройка «Экипировка для рейдов» теперь объясняет, что она делает: она меняет оценки только на 50-59 уровнях."
+L["Roadmap: click a quest in the Quests tab and Sharpie's Leveling Guide walks you through it and the quests before it."] = "Roadmap: щёлкните задание на вкладке «Задания», и Sharpie's Leveling Guide проведёт вас по нему и предыдущим заданиям."
+L["Trinkets that lower your chance to be dodged or parried, like the Adaptive Combat Assistant, now count that bonus."] = "Аксессуары, снижающие вероятность уклонения от ваших атак или их парирования, например Адаптивный боевой помощник, теперь учитывают этот бонус."
+L["Priests with Spiritual Guidance and Shamans with Nature's Blessing: the tooltip's Healing gain or loss no longer counts the talent's bonus twice."] = "Жрецы с талантом «Духовное направление» и шаманы с «Благословением природы»: прибавка или потеря исцеления в подсказке больше не учитывает бонус таланта дважды."
+-- 3.11.1: Hunter melee leveling profiles (any tree)
+L["Melee: Solo Leveling"] = "Ближний бой: Соло-прокачка"
+L["Melee: Dungeon Leveling"] = "Ближний бой: Прокачка в подземельях"
+-- 3.11.1: December 7 class changes; Hunter melee detection
+L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes."] = "Друид, Паладин, Жрец, Разбойник и Шаман: веса и билды талантов обновлены под изменения классов от 7 декабря."
+L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "Охотники: охотник «Повелитель зверей», стреляющий издалека, больше не принимается за билд ближнего боя, а профили прокачки ближнего боя теперь называются «Ближний бой: Соло-прокачка» и «Ближний бой: Прокачка в подземельях»."

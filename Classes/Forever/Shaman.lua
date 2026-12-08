@@ -19,11 +19,11 @@ Shaman.Weights = {
     -- so a geared Enhancement sits over the 9% raid cap; Hit is the value below the cap (the hit cap logic takes it down
     -- past that). Expertise is worth a little more than Hit. Spell Power counts through the shocks, Fire Nova and Lightning
     -- Shield; Spell Hit / Crit are the spells'.
-    ["ENH_RAID"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_AGILITY_SHORT"]=2.39, ["ITEM_MOD_INTELLECT_SHORT"]=2.62, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=1.74, ["ITEM_MOD_HIT_RATING_SHORT"]=38.3, ["ITEM_MOD_CRIT_RATING_SHORT"]=42.6, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=24.8, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=9.7, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=19.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=30.38, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=46.8 },
+    ["ENH_RAID"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_AGILITY_SHORT"]=2.45, ["ITEM_MOD_INTELLECT_SHORT"]=2.9, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=2.36, ["ITEM_MOD_HIT_RATING_SHORT"]=39.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=44.7, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=18.5, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=12.2, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=19.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=30.5, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=54.6 },
     -- Elemental: Raid (Elemental 31 / Enhancement 11 / Restoration 9), Spell Power 2.0. Elemental runs short of mana in
     -- Forever, so Intellect, Spirit and Mp5 count more than for the other casters. Nature and Fire damage split the Spell
     -- Power value by how much of the damage each school does.
-    ["ELE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=1.72, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.25, ["ITEM_MOD_INTELLECT_SHORT"]=1.12, ["ITEM_MOD_SPIRIT_SHORT"]=0.47, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.34, ["ITEM_MOD_STAMINA_SHORT"]=0.1, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=22.4, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=15.2 },
+    ["ELE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=1.72, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.25, ["ITEM_MOD_INTELLECT_SHORT"]=0.33, ["ITEM_MOD_STAMINA_SHORT"]=0.1, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=23.7, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=15.7 },
     -- Restoration: Raid (Restoration 40 / Enhancement 11) from our healing model (the simulator can't heal), Healing 2.0.
     -- Water Shield gives 2% of your mana back on heal crits, so Crit is worth more than for other healers. The mana stats
     -- count about twice what they did before Spirit's regeneration changed (a level-60 healer runs short of mana).
