@@ -116,9 +116,9 @@ function MSC.SpellImpactCharOptions()
 end
 
 -- Miss chance to cover by target level (0 = your level ... 3 = boss): spells 4 / 5 / 6 / 17%, melee and ranged
--- 5 / 5.5 / 6 / 9% (MSC.ForeverCaps: the same-level and +3 ends)
+-- 5 / 5.5 / 6 / 8% (MSC.ForeverCaps: the same-level and +3 ends)
 local SPELL_MISS = { [0] = 4, 5, 6, 17 }
-local MELEE_MISS = { [0] = 5, 5.5, 6, 9 }
+local MELEE_MISS = { [0] = 5, 5.5, 6, 8 }
 local function MissCap(kind)
     local t = math_max(0, math_min(3, tonumber(MSC.SpellImpactOptions().target) or 0))
     local caps = MSC.ForeverCaps and MSC.ForeverCaps[kind]

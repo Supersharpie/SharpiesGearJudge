@@ -1,5 +1,10 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.11.3
+
+### 🐛 Fixes (WoW Forever)
+- The melee hit target at level 60 (and from 50 with Gear for Raiding) is now 8%, as the game's hit tooltip shows for raid bosses; it was 9%, the Classic number, so hit items kept showing as upgrades past the real cap. The dual-wield white-hit target moves with it (28% to 27%). Spell hit (17%) and the leveling targets were already right.
+
 ## 🚀 v3.11.2
 
 ### 🐛 Fixes

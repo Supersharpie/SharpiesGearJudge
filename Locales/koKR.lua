@@ -409,7 +409,7 @@ L["Warrior: Fury PvP leveling takes Blood Craze, Gore Drinker and Improved Inter
 L["The minimap button reopens the window on the page you used last, and right-clicking it lists every page (Roster, Talents and the rest) to jump straight to one."] = "미니맵 버튼이 마지막으로 쓴 페이지로 창을 열고, 오른쪽 클릭하면 모든 페이지(Roster, 특성 등)가 나와 바로 이동할 수 있습니다."
 L["Force of Nature"] = "자연의 군대"
 L["Only changes scores at levels 50-59. Below 50 it does nothing, and at 60 the raid caps always apply."] = "50-59레벨에서만 점수가 바뀝니다. 50레벨 미만에서는 아무 효과가 없고, 60레벨에서는 항상 공격대 한도를 사용합니다."
-L["On: from level 50 your gear is judged more and more like a raider's at 60. Hit and tank defense count up to the raid caps (9% hit, 17% spell hit, 440 defense, uncrushable), and your leveling weights slide toward your level-60 weights (90% of the way at 59)."] = "켜짐: 50레벨부터 장비를 점점 더 60레벨 공격대원 기준으로 평가합니다. 적중과 탱커 방어 숙련은 공격대 한도(적중 9%, 주문 적중 17%, 방어 숙련 440, 강타 면역)까지 가치가 있고, 레벨업 가중치가 60레벨 가중치 쪽으로 옮겨 갑니다(59레벨에서 90%)."
+L["On: from level 50 your gear is judged more and more like a raider's at 60. Hit and tank defense count up to the raid caps (8% hit, 17% spell hit, 440 defense, uncrushable), and your leveling weights slide toward your level-60 weights (90% of the way at 59)."] = "켜짐: 50레벨부터 장비를 점점 더 60레벨 공격대원 기준으로 평가합니다. 적중과 탱커 방어 숙련은 공격대 한도(적중 8%, 주문 적중 17%, 방어 숙련 440, 강타 면역)까지 가치가 있고, 레벨업 가중치가 60레벨 가중치 쪽으로 옮겨 갑니다(59레벨에서 90%)."
 L["Off: gear is judged only for leveling until you reach 60. Turn it off if you won't raid, or if you want the best leveling gear right up to 60."] = "꺼짐: 60레벨이 될 때까지 장비를 레벨업 기준으로만 평가합니다. 공격대에 가지 않거나 60레벨 직전까지 최고의 레벨업 장비를 원한다면 끄세요."
 L["Frost"] = "냉기"
 L["Frost AoE Grind (21-40)"] = "냉기 광역 사냥 (21-40)"
@@ -2100,3 +2100,5 @@ L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated f
 L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "사냥꾼: 원거리 야수 사냥꾼이 더 이상 근접 빌드로 잘못 인식되지 않으며, 근접 레벨업 프로필의 이름이 「근접: 솔로 레벨업」과 「근접: 던전 레벨업」으로 바뀌었습니다."
 -- 3.11.2: bag-open stutter fix
 L["Opening your bags no longer causes a brief stutter."] = "가방을 열 때 잠깐 끊기던 현상이 더 이상 발생하지 않습니다."
+-- 3.11.3: raid melee hit cap 8%
+L["Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%)."] = "60레벨 근접 및 사냥꾼: 적중이 이제 공격대 우두머리 상대 게임의 한도인 8%까지 계산됩니다(이전 9%)."

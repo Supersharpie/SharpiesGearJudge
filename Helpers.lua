@@ -515,15 +515,15 @@ end
 -- 5.6 FOREVER DUAL-WIELD HIT TAPER
 -- =============================================================
 -- Dual-wield melee (Rogue, Enhancement Shaman, DW Fury Warrior) don't fall off
--- a cliff at the 9% yellow-hit cap the way single-wield/2H specs do. Per the
--- confirmed Forever formula, White Crit Cap = 100% - (28% - Hit) - 5.6% dodge
--- - 40% glancing: at 0 gear Hit that's a 26.4% base crit cap, and every point
--- of Hit raises it 1:1, topping out at 54.4% once Hit reaches 28% (the same
--- ceiling 2H specs sit at, since 28 Hit fully cancels the DW miss penalty).
--- Between the 9% yellow cap and the 28% white cap, Hit no longer helps yellow
+-- a cliff at the 8% yellow-hit cap the way single-wield/2H specs do. Per the
+-- confirmed Forever formula, White Crit Cap = 100% - (27% - Hit) - 5.6% dodge
+-- - 40% glancing: at 0 gear Hit that's a 27.4% base crit cap, and every point
+-- of Hit raises it 1:1, topping out at 54.4% once Hit reaches 27% (the same
+-- ceiling 2H specs sit at, since 27 Hit fully cancels the DW miss penalty).
+-- Between the 8% yellow cap and the 27% white cap, Hit no longer helps yellow
 -- abilities (already at 0% miss there) but keeps cutting white-swing misses
 -- 1:1 the whole way to 28%, so its marginal value doesn't keep decaying in
--- that band -- it's a plateau, not a fade. Past 28% both the white miss and
+-- that band -- it's a plateau, not a fade. Past 27% both the white miss and
 -- the crit ceiling are maxed out, so Hit provides essentially nothing.
 -- =============================================================
 -- 5.7 FOREVER CAPS (hit, spell hit, tank defense)
@@ -535,13 +535,15 @@ end
 -- (Settings, on by default) can turn the slide off for pure levelers.
 MSC.ForeverCaps = {
     RAID_BLEND_START = 50,
-    MELEE = { leveling = 5, raid = 9 },   -- yellow/2H miss vs same level / vs +3 boss
+    -- 3.11.3: 8% vs a +3 boss (was 9%, the Classic number). The game's hit tooltip says 8% melee / 17% spells to never
+    -- miss raid bosses and 5% / 4% vs level 60 targets (2026-12-09, a player report), as the sim's attack table has it.
+    MELEE = { leveling = 5, raid = 8 },   -- yellow/2H miss vs same level / vs +3 boss
     -- Spells: 4% miss vs your level / 17% vs +3. No 1% that can't be removed (2026-10-23, user: the client's hit panel and
     -- players read it that way, and the client sim has no floor; Blizzard hasn't confirmed it -- check at 60)
     SPELL = { leveling = 4, raid = 17 },
     -- Dungeon rows (2026-10-23, Warlock deep dive D6): dungeon mobs are +1/+2 (5-6% miss)
     SPELL_DUNGEON = { leveling = 5.5, raid = 17 },
-    DW_WHITE = { leveling = 24, raid = 28 }, -- dual-wield white swings
+    DW_WHITE = { leveling = 24, raid = 27 }, -- dual-wield white swings (the melee cap + 19%)
     DEFENSE_RAID = 440,                   -- crit immunity vs level-63 bosses
     UNCRUSHABLE = 102.4,                  -- miss + dodge + parry + block vs +3
 }
@@ -1422,11 +1424,11 @@ function MSC.GetForeverRelicBonus(relics, itemID, spec)
 end
 
 function MSC.ApplyForeverDualWieldHitTaper(hitWeight, totalHitPct, softCap, hardCap)
-    softCap = softCap or 9
-    hardCap = hardCap or 28
+    softCap = softCap or MSC.ForeverCaps.MELEE.raid
+    hardCap = hardCap or MSC.ForeverCaps.DW_WHITE.raid
     if not hitWeight or totalHitPct < softCap then return hitWeight, false end
     if totalHitPct >= hardCap then return hitWeight * 0.05, true end
-    return hitWeight * 0.6, true -- retains most of its value across the 9%-28% band
+    return hitWeight * 0.6, true -- retains most of its value across the 8%-27% band
 end
 
 -- =============================================================

@@ -409,7 +409,7 @@ L["Warrior: Fury PvP leveling takes Blood Craze, Gore Drinker and Improved Inter
 L["The minimap button reopens the window on the page you used last, and right-clicking it lists every page (Roster, Talents and the rest) to jump straight to one."] = "小地圖按鈕會在上次使用的頁面開啟視窗，右鍵點擊則列出所有頁面（Roster、天賦等）可直接切換。"
 L["Force of Nature"] = "自然之力"
 L["Only changes scores at levels 50-59. Below 50 it does nothing, and at 60 the raid caps always apply."] = "只會改變50-59級的分數。50級以下沒有作用，60級時一律使用團隊上限。"
-L["On: from level 50 your gear is judged more and more like a raider's at 60. Hit and tank defense count up to the raid caps (9% hit, 17% spell hit, 440 defense, uncrushable), and your leveling weights slide toward your level-60 weights (90% of the way at 59)."] = "開啟：從50級起，你的裝備會越來越以60級團隊玩家的標準評分。命中與坦克防禦的價值會計算到團隊上限（9%命中、17%法術命中、440防禦、免疫碾壓），而你的升級權重會逐步移向60級權重（59級時達90%）。"
+L["On: from level 50 your gear is judged more and more like a raider's at 60. Hit and tank defense count up to the raid caps (8% hit, 17% spell hit, 440 defense, uncrushable), and your leveling weights slide toward your level-60 weights (90% of the way at 59)."] = "開啟：從50級起，你的裝備會越來越以60級團隊玩家的標準評分。命中與坦克防禦的價值會計算到團隊上限（8%命中、17%法術命中、440防禦、免疫碾壓），而你的升級權重會逐步移向60級權重（59級時達90%）。"
 L["Off: gear is judged only for leveling until you reach 60. Turn it off if you won't raid, or if you want the best leveling gear right up to 60."] = "關閉：直到60級前，裝備只以升級為標準評分。若你不打團隊副本，或想在60級前都用最好的升級裝備，請關閉。"
 L["Frost"] = "冰霜"
 L["Frost AoE Grind (21-40)"] = "冰霜範圍練功（21-40）"
@@ -2095,3 +2095,5 @@ L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated f
 L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "獵人：遠程的野獸控制獵人不會再被誤認為近戰配置，近戰練功設定檔也改名為「近戰：單人練功」和「近戰：地城練功」。"
 -- 3.11.2: bag-open stutter fix
 L["Opening your bags no longer causes a brief stutter."] = "打開背包時不再出現短暫卡頓。"
+-- 3.11.3: raid melee hit cap 8%
+L["Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%)."] = "60級近戰與獵人：命中現在計算到8%，即遊戲對團隊首領的上限（原為9%）。"

@@ -17,6 +17,8 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    -- v3.11.3
+    { text = "Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%).", forever = true },
     -- v3.11.2
     { text = "Opening your bags no longer causes a brief stutter." },
     -- v3.11.1

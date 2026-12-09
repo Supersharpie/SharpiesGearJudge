@@ -16,7 +16,7 @@ Shaman.Weights = {
     -- Hit, Crit and Expertise per 1%.
     -- Enhancement: Raid (Enhancement 33 / Restoration 16 / Elemental 2, two-hander, Windfury), at Attack Power 1.5 like the
     -- other melee profiles. Intellect (Mental Dexterity) counts a lot; Mp5 next to nothing. Tidal Focus gives 5% melee hit,
-    -- so a geared Enhancement sits over the 9% raid cap; Hit is the value below the cap (the hit cap logic takes it down
+    -- so a geared Enhancement sits over the 8% raid cap; Hit is the value below the cap (the hit cap logic takes it down
     -- past that). Expertise is worth a little more than Hit. Spell Power counts through the shocks, Fire Nova and Lightning
     -- Shield; Spell Hit / Crit are the spells'.
     ["ENH_RAID"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_STRENGTH_SHORT"]=3.3, ["ITEM_MOD_AGILITY_SHORT"]=2.45, ["ITEM_MOD_INTELLECT_SHORT"]=2.9, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=2.36, ["ITEM_MOD_HIT_RATING_SHORT"]=39.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=44.7, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=18.5, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=12.2, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=19.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=30.5, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=54.6 },
