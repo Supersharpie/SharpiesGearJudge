@@ -2093,3 +2093,5 @@ L["Melee: Dungeon Leveling"] = "近戰：地城練功"
 -- 3.11.1: December 7 class changes; Hunter melee detection
 L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes."] = "德魯伊、聖騎士、牧師、盜賊和薩滿：配合12月7日的職業調整，更新了權重和天賦配置。"
 L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "獵人：遠程的野獸控制獵人不會再被誤認為近戰配置，近戰練功設定檔也改名為「近戰：單人練功」和「近戰：地城練功」。"
+-- 3.11.2: bag-open stutter fix
+L["Opening your bags no longer causes a brief stutter."] = "打開背包時不再出現短暫卡頓。"

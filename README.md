@@ -42,6 +42,10 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.11.2
+
+- **Bag stutter fix:** opening your bags no longer causes a brief stutter. Off-spec arrows are remembered instead of worked out again each time.
+
 ### 3.11.1 (Talents 1.4.16, Roadmap 3.5.0)
 
 - **December 7 class changes (WoW Forever):** Druid, Paladin, Priest, Rogue and Shaman weights (leveling, dungeon, PvP and raid) and talent builds updated.
@@ -468,7 +472,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.11.1 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.11.2 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

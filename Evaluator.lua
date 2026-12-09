@@ -1012,6 +1012,14 @@ local function ScoredOwned(weights, specName)
     return list
 end
 
+-- 3.11.2: true when the owned gear for this profile was read in full (every item's data loaded), so a result built on it
+-- can be kept (the off-spec bag arrows, Interface.lua).
+function MSC.OwnedScanComplete(weights, specName)
+    local hit = specName and ownedCache[specName]
+    local key = (MSC.ScoringRevision or 0) .. "|" .. MSC.OwnedRevision .. "|" .. (UnitLevel("player") or 0)
+    return (hit and hit.key == key and hit.weights == weights) and true or false
+end
+
 -- Shield tanks keep a shield (same rule as EvaluateUpgrade).
 local function NoTwoHanders(specName)
     if SGJ_Settings and SGJ_Settings.ShieldTankNo2H == false then return false end

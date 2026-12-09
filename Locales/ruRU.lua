@@ -2849,3 +2849,5 @@ L["Melee: Dungeon Leveling"] = "Ближний бой: Прокачка в по�
 -- 3.11.1: December 7 class changes; Hunter melee detection
 L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes."] = "Друид, Паладин, Жрец, Разбойник и Шаман: веса и билды талантов обновлены под изменения классов от 7 декабря."
 L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "Охотники: охотник «Повелитель зверей», стреляющий издалека, больше не принимается за билд ближнего боя, а профили прокачки ближнего боя теперь называются «Ближний бой: Соло-прокачка» и «Ближний бой: Прокачка в подземельях»."
+-- 3.11.2: bag-open stutter fix
+L["Opening your bags no longer causes a brief stutter."] = "Открытие сумок больше не вызывает кратковременных подтормаживаний."

@@ -1,5 +1,10 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.11.2
+
+### 🐛 Fixes
+- Opening your bags could cause a brief stutter (since 3.11.0). Each bag item's off-spec arrow is now remembered until your gear, talents, level, settings or ticked Off-Specs change, and your other spec's talents are read once per bag redraw instead of once per item.
+
 ## 🚀 v3.11.1
 
 ### 🔧 Leveling Weights (WoW Forever)

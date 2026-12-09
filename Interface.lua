@@ -288,6 +288,7 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1, arg2)
             for _, delay in ipairs({ 8, 25 }) do
                 C_Timer.After(delay, function()
                     if MSC.DropAllScans then MSC.DropAllScans() end
+                    if MSC.DropOffSpecArrowCache then MSC.DropOffSpecArrowCache() end
                     MSC.BagCacheDirty = true
                     QueueItemInfoRefresh()
                 end)
@@ -297,7 +298,10 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1, arg2)
     elseif event == "SPELL_DATA_LOAD_RESULT" then
         -- Rescan items scanned just before their Equip: text arrived (quest
         -- rewards read as soon as the quest frame opens), then redraw.
-        if MSC.DropRecentScans and MSC.DropRecentScans() then QueueItemInfoRefresh() end
+        if MSC.DropRecentScans and MSC.DropRecentScans() then
+            if MSC.DropOffSpecArrowCache then MSC.DropOffSpecArrowCache() end
+            QueueItemInfoRefresh()
+        end
 
 	elseif event == "START_LOOT_ROLL" then
         -- A tiny 0.1s delay ensures the Blizzard UI has finished creating the frame and assigning the rollID
@@ -1475,11 +1479,13 @@ end
 -- Specialization, the other spec: the same check as the tooltip's off-spec and other-spec lines (Judge.lua 5a / 5b),
 -- each scored with its own talents against the best gear you own for it, so an arrow shows exactly when the tooltip
 -- shows one of those upgrade lines.
-local function OffSpecUpgrade(link, specName)
-    if SGJ_Settings and SGJ_Settings.OffSpecArrows == false then return false end
+-- Returns: is an upgrade, and whether that answer is final (false while an item's data hasn't loaded yet).
+local function OffSpecUpgradeUncached(link, specName)
     local _, _, _, _, _, _, _, _, equipLoc = GetItemInfo(link)
-    if not equipLoc or equipLoc == "" or equipLoc == "INVTYPE_NON_EQUIP" or not MSC.IsItemUsable(link) then return false end
+    if not equipLoc then return false, false end
+    if equipLoc == "" or equipLoc == "INVTYPE_NON_EQUIP" or not MSC.IsItemUsable(link) then return false, true end
 
+    local complete = true
     local itemID = GetItemInfoInstant(link)
     local setPiece = MSC.ItemSetMap and itemID and MSC.ItemSetMap[itemID]
     local function IsUpgrade(tWeights, tSpec)
@@ -1490,9 +1496,11 @@ local function OffSpecUpgrade(link, specName)
             for _, l in pairs(MSC.GetBestOwnedGear(tWeights, tSpec) or {}) do
                 if l == link then inBest = true; break end
             end
+            if MSC.OwnedScanComplete and not MSC.OwnedScanComplete(tWeights, tSpec) then complete = false end
             if not inBest then return false end
         end
         local baselineGear = MSC.GetBestOwnedGear(tWeights, tSpec, link)
+        if MSC.OwnedScanComplete and not MSC.OwnedScanComplete(tWeights, tSpec) then complete = false end
         local tSlot = MSC.GetComparisonSlot(link, equipLoc, tWeights, tSpec, baselineGear)
         if not tSlot then return false end
         local n, o = MSC:EvaluateUpgrade(link, tSlot, tWeights, tSpec, baselineGear)
@@ -1512,23 +1520,44 @@ local function OffSpecUpgrade(link, specName)
                 return tWeights and IsUpgrade(tWeights, tSpec)
             end)
             MSC.TalentCache = original
-            if ok and up then return true end
+            if not ok then complete = false end
+            if ok and up then return true, complete end
         end
     end
 
     if MSC.HasDualSpec() and not (SGJ_Settings and SGJ_Settings.ShowOtherSpec == false) then
         local other = (MSC.GetActiveSpecGroup() == 1) and 2 or 1
         local up = false
-        pcall(MSC.WithSpecGroup, other, function()
+        local ok = pcall(MSC.WithSpecGroup, other, function()
             local oWeights, oSpec = MSC:GetWeightsForGroup(other)
             if not oWeights or not oSpec or oSpec == specName or seen[oSpec] then return end
             MSC.EvalSpecKey = oSpec
             up = IsUpgrade(oWeights, oSpec)
         end)
         MSC.EvalSpecKey = nil
-        if up then return true end
+        if not ok then complete = false end
+        if up then return true, complete end
     end
-    return false
+    return false, complete
+end
+
+-- 3.11.2: each item's off-spec answer is kept until something it depends on changes, as the main spec's scores are, so
+-- opening the bags doesn't work every item out again (2026-12-08, a player report: a stutter on each bag open).
+-- ScoringRevision moves with talents (either spec), level and scoring settings; OwnedRevision with the bags, bank and
+-- worn gear; offSpecRev with ticked off-specs and item text read again (MSC.DropOffSpecArrowCache).
+local offSpecCache, offSpecStamp, offSpecRev = {}, nil, 0
+function MSC.DropOffSpecArrowCache() offSpecRev = offSpecRev + 1 end
+local function OffSpecUpgrade(link, specName)
+    if SGJ_Settings and SGJ_Settings.OffSpecArrows == false then return false end
+    local stamp = table.concat({ MSC.ScoringRevision or 0, MSC.OwnedRevision or 0, UnitLevel("player") or 0, offSpecRev,
+        MSC.GetActiveSpecGroup and MSC.GetActiveSpecGroup() or 1, (SGJ_Settings and SGJ_Settings.ShowOtherSpec == false) and 0 or 1,
+        tostring(specName) }, "|")
+    if stamp ~= offSpecStamp then wipe(offSpecCache); offSpecStamp = stamp end
+    local hit = offSpecCache[link]
+    if hit ~= nil then return hit end
+    local up, complete = OffSpecUpgradeUncached(link, specName)
+    if complete then offSpecCache[link] = up end
+    return up
 end
 
 -- 3.9.0: "DE" marks gear that is safe to disenchant (no upgrade for you, your off-specs or your alts;
@@ -4206,6 +4235,7 @@ end
 -- 3.11.0: ticking or unticking an off-spec changes the blue bag arrows.
 if MSC.OffSpecListeners then
     table.insert(MSC.OffSpecListeners, function()
+        MSC.DropOffSpecArrowCache()
         MSC.QueueBagOverlayRefresh()
         if MSC.RequestBaganatorRefresh then MSC.RequestBaganatorRefresh() end
     end)

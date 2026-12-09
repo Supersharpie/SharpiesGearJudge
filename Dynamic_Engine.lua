@@ -385,7 +385,13 @@ local function ForEachClassicGroupTalent(fn, group)
     return spent > 0
 end
 
+-- 3.11.2: one read per group a frame. The bag arrows score every bag item for the other spec in one redraw, and each
+-- read walks the whole talent tree (2026-12-08: a stutter on each bag open). Talent changes bump ScoringRevision.
+local groupReads = {}
 function MSC.ReadTalentsForGroup(group)
+    local stamp = (MSC.ScoringRevision or 0) .. "|" .. GetTime()
+    local memo = groupReads[group]
+    if memo and memo.stamp == stamp then return memo.cache, memo.data end
     local cache, data = {}, {}
     local function Add(name, rank, tab, _, spellID) table.insert(data, { name = name, rank = rank, tab = tab, spellID = spellID }) end
     if not MSC.ForEachTraitTalent(Add, group) or #data == 0 then
@@ -396,6 +402,7 @@ function MSC.ReadTalentsForGroup(group)
         local k = TalentKey(t.name)
         cache[k] = math.max(cache[k] or 0, t.rank)
     end
+    groupReads[group] = { stamp = stamp, cache = cache, data = data }
     return cache, data
 end
 

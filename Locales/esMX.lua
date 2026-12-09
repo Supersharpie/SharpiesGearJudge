@@ -2701,3 +2701,5 @@ L["Melee: Dungeon Leveling"] = "Cuerpo a cuerpo: Subida de nivel en mazmorras"
 -- 3.11.1: December 7 class changes; Hunter melee detection
 L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes."] = "Druida, Paladín, Sacerdote, Pícaro y Chamán: pesos y configuraciones de talentos actualizados para los cambios de clase del 7 de diciembre."
 L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "Cazadores: un cazador de Dominio de bestias a distancia ya no se confunde con una configuración cuerpo a cuerpo, y los perfiles de subida de nivel cuerpo a cuerpo ahora se llaman «Cuerpo a cuerpo: Subida de nivel en solitario» y «Cuerpo a cuerpo: Subida de nivel en mazmorras»."
+-- 3.11.2: bag-open stutter fix
+L["Opening your bags no longer causes a brief stutter."] = "Abrir tus bolsas ya no causa un breve tirón."

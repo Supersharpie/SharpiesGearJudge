@@ -2812,3 +2812,5 @@ L["Melee: Dungeon Leveling"] = "Nahkampf: Instanz-Leveln"
 -- 3.11.1: December 7 class changes; Hunter melee detection
 L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes."] = "Druide, Paladin, Priester, Schurke und Schamane: Gewichtungen und Talent-Builds an die Klassenänderungen vom 7. Dezember angepasst."
 L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "Jäger: Ein Tierherrschafts-Jäger im Fernkampf wird nicht mehr für einen Nahkampf-Build gehalten, und die Nahkampf-Levelprofile heißen jetzt „Nahkampf: Solo-Leveln“ und „Nahkampf: Instanz-Leveln“."
+-- 3.11.2: bag-open stutter fix
+L["Opening your bags no longer causes a brief stutter."] = "Das Öffnen eurer Taschen verursacht kein kurzes Ruckeln mehr."

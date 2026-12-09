@@ -2098,3 +2098,5 @@ L["Melee: Dungeon Leveling"] = "근접: 던전 레벨업"
 -- 3.11.1: December 7 class changes; Hunter melee detection
 L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes."] = "드루이드, 성기사, 사제, 도적, 주술사: 12월 7일 직업 변경에 맞춰 가중치와 특성 빌드를 업데이트했습니다."
 L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "사냥꾼: 원거리 야수 사냥꾼이 더 이상 근접 빌드로 잘못 인식되지 않으며, 근접 레벨업 프로필의 이름이 「근접: 솔로 레벨업」과 「근접: 던전 레벨업」으로 바뀌었습니다."
+-- 3.11.2: bag-open stutter fix
+L["Opening your bags no longer causes a brief stutter."] = "가방을 열 때 잠깐 끊기던 현상이 더 이상 발생하지 않습니다."

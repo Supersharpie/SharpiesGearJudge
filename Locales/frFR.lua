@@ -2857,3 +2857,5 @@ L["Melee: Dungeon Leveling"] = "Mêlée : Montée en niveau en donjon"
 -- 3.11.1: December 7 class changes; Hunter melee detection
 L["Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes."] = "Druide, Paladin, Prêtre, Voleur et Chaman : pondérations et builds de talents mis à jour pour les changements de classes du 7 décembre."
 L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling."] = "Chasseurs : un chasseur Maîtrise des bêtes à distance n'est plus pris pour un build de mêlée, et les profils de montée en niveau en mêlée s'appellent désormais « Mêlée : Montée en niveau en solo » et « Mêlée : Montée en niveau en donjon »."
+-- 3.11.2: bag-open stutter fix
+L["Opening your bags no longer causes a brief stutter."] = "Ouvrir vos sacs ne provoque plus de bref ralentissement."

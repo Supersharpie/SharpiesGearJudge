@@ -17,6 +17,8 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    -- v3.11.2
+    { text = "Opening your bags no longer causes a brief stutter." },
     -- v3.11.1
     { text = "Druid, Paladin, Priest, Rogue and Shaman: weights and talent builds updated for the December 7 class changes.", forever = true },
     { text = "Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee build, and the melee leveling profiles are now called Melee: Solo Leveling and Melee: Dungeon Leveling.", forever = true },
