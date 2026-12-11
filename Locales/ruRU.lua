@@ -2853,3 +2853,13 @@ L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee buil
 L["Opening your bags no longer causes a brief stutter."] = "Открытие сумок больше не вызывает кратковременных подтормаживаний."
 -- 3.11.3: raid melee hit cap 8%
 L["Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%)."] = "Бойцы ближнего боя и охотники 60-го уровня: меткость теперь учитывается до 8% — предела игры против рейдовых боссов (раньше 9%)."
+-- Roadmap 3.5.1: level range fixes
+L["Roadmap: the level range now leaves out rewards from quests far above it, and moving the level bar clears the old results."] = "Roadmap: диапазон уровней теперь не включает награды за задания намного выше него, а перемещение ползунка уровня очищает старые результаты."
+
+-- Talents 1.4.17: build tags
+L["Talents: the build list says \"Fastest to 60\" and \"% slower to 60\" for the whole climb, and marks kills/h as \"now\" (your level only). Hover a build for details."] = "Talents: список билдов пишет «Быстрее всех до 60» и «на % медленнее до 60» для всей прокачки, а убийства/ч помечает «сейчас» (только ваш уровень). Наведите на билд, чтобы увидеть подробности."
+
+-- v3.11.4: Hunter / Warlock pet cut, Tier 1, Lesser Deflection
+L["Hunter and Warlock: weights and talent builds updated for the December 8-10 hotfix (pet auto attacks deal 17% less)."] = "Охотник и чернокнижник: веса и билды талантов обновлены под хотфикс 8-10 декабря (автоатаки питомцев наносят на 17% меньше урона)."
+L["Tier 1 sets: the new 4-piece bonuses from the December 10 hotfix (+24 Attack Power or +14 spell power) now count."] = "Комплекты T1: новые бонусы за 4 предмета из хотфикса 10 декабря (+24 к силе атаки или +14 к силе заклинаний) теперь учитываются."
+L["Lesser Deflection on bracers and necklaces now counts +5 Defense."] = "Малое отклонение на наручах и ожерельях теперь учитывается как +5 к защите."

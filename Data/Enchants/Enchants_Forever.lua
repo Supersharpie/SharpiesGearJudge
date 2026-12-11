@@ -43,7 +43,7 @@ MSC.EnchantDB = {
     [8218] = { name = "Spell Power (+6 Spell Power)", lvl = 31, spell = 1249057, showStats = true, stats = { ITEM_MOD_SPELL_POWER_SHORT = 6 } }, -- +$k1 Spell Power (Enchanting)
     [8219] = { name = "Healing Power (+11 Healing, +4 Spell Damage)", lvl = 31, spell = 1249058, showStats = true, stats = { ITEM_MOD_SPELL_DAMAGE_DONE_SHORT = 4, ITEM_MOD_SPELL_HEALING_DONE_SHORT = 11 } }, -- Healing Spells +$k1, Damage Spells +$k2 (Enchanting)
     [856] = { name = "Strength (+5 Strength)", lvl = 26, spell = 13661, showStats = true, spells = { [2] = 1249019 }, lvls = { [2] = 31 }, stats = { ITEM_MOD_STRENGTH_SHORT = 5 } }, -- Strength +5 (Enchanting)
-    [925] = { name = "Lesser Deflection", lvl = 24, spell = 13646, spells = { [2] = 1249060 }, lvls = { [2] = 31 }, stats = { ITEM_MOD_DEFENSE_SKILL_RATING_SHORT = 2 } }, -- Defense +5 (Enchanting)
+    [925] = { name = "Lesser Deflection", lvl = 24, spell = 13646, spells = { [2] = 1249060 }, lvls = { [2] = 31 }, stats = { ITEM_MOD_DEFENSE_SKILL_RATING_SHORT = 5 } }, -- Defense +5 (Enchanting)
     [2604] = { name = "Zandalar Signet of Serenity", lvl = 60, item = 20078, stats = { ITEM_MOD_SPELL_HEALING_DONE_SHORT = 33 } }, -- +33 Healing Spells (item)
     [2605] = { name = "Zandalar Signet of Mojo", lvl = 60, item = 20076, stats = { ITEM_MOD_SPELL_POWER_SHORT = 18 } }, -- +18 Spell Damage and Healing (item)
     [2606] = { name = "Zandalar Signet of Might", lvl = 60, item = 20077, stats = { ITEM_MOD_ATTACK_POWER_SHORT = 30 } }, -- +30 Attack Power (item)

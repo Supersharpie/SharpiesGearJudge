@@ -2825,3 +2825,13 @@ L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee buil
 L["Opening your bags no longer causes a brief stutter."] = "Abrir las bolsas ya no provoca un breve tirón."
 -- 3.11.3: raid melee hit cap 8%
 L["Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%)."] = "Cuerpo a cuerpo y cazadores de nivel 60: el golpe ahora cuenta hasta el 8 %, el límite del juego contra jefes de banda (antes 9 %)."
+-- Roadmap 3.5.1: level range fixes
+L["Roadmap: the level range now leaves out rewards from quests far above it, and moving the level bar clears the old results."] = "Roadmap: el rango de niveles ahora omite las recompensas de misiones muy por encima de él, y mover la barra de nivel borra los resultados anteriores."
+
+-- Talents 1.4.17: build tags
+L["Talents: the build list says \"Fastest to 60\" and \"% slower to 60\" for the whole climb, and marks kills/h as \"now\" (your level only). Hover a build for details."] = "Talents: la lista de builds indica «Más rápida hasta 60» y «% más lenta hasta 60» para toda la subida, y marca las muertes/h como «ahora» (solo tu nivel). Pasa el ratón por una build para ver los detalles."
+
+-- v3.11.4: Hunter / Warlock pet cut, Tier 1, Lesser Deflection
+L["Hunter and Warlock: weights and talent builds updated for the December 8-10 hotfix (pet auto attacks deal 17% less)."] = "Cazador y Brujo: pesos y builds de talentos actualizados para la corrección del 8-10 de diciembre (los ataques automáticos de las mascotas hacen un 17% menos de daño)."
+L["Tier 1 sets: the new 4-piece bonuses from the December 10 hotfix (+24 Attack Power or +14 spell power) now count."] = "Conjuntos de tier 1: ahora cuentan las nuevas bonificaciones de 4 piezas de la corrección del 10 de diciembre (+24 de poder de ataque o +14 de poder con hechizos)."
+L["Lesser Deflection on bracers and necklaces now counts +5 Defense."] = "Desvío menor en brazales y collares ahora cuenta +5 de defensa."

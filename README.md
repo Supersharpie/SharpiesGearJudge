@@ -42,6 +42,14 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.11.4 (Talents 1.4.17, Roadmap 3.5.1)
+
+- **Hunter and Warlock pet changes (WoW Forever):** weights and talent builds updated for the December 8-10 hotfix (pet auto attacks deal 17% less).
+- **Tier 1 set bonuses (WoW Forever):** the new 4-piece bonuses from the December 10 hotfix now count.
+- **Lesser Deflection (WoW Forever):** now counts +5 Defense on bracers and necklaces.
+- **Talents build list:** "Fastest to 60" and "% slower to 60" for the whole climb, kills/h marked "now" (your level only); hover a build for details.
+- **Roadmap level range:** leaves out rewards from quests far above it; moving the level bar clears the old results.
+
 ### 3.11.3
 
 - **Raid hit cap (WoW Forever):** melee and Hunter hit now counts up to 8% at level 60, the game's own cap against raid bosses (it was 9%).
@@ -476,7 +484,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.11.3 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.11.4 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

@@ -2102,3 +2102,13 @@ L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee buil
 L["Opening your bags no longer causes a brief stutter."] = "가방을 열 때 잠깐 끊기던 현상이 더 이상 발생하지 않습니다."
 -- 3.11.3: raid melee hit cap 8%
 L["Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%)."] = "60레벨 근접 및 사냥꾼: 적중이 이제 공격대 우두머리 상대 게임의 한도인 8%까지 계산됩니다(이전 9%)."
+-- Roadmap 3.5.1: level range fixes
+L["Roadmap: the level range now leaves out rewards from quests far above it, and moving the level bar clears the old results."] = "Roadmap: 레벨 범위보다 훨씬 높은 퀘스트의 보상은 이제 제외되며, 레벨 막대를 움직이면 이전 결과가 지워집니다."
+
+-- Talents 1.4.17: build tags
+L["Talents: the build list says \"Fastest to 60\" and \"% slower to 60\" for the whole climb, and marks kills/h as \"now\" (your level only). Hover a build for details."] = "Talents: 빌드 목록이 전체 레벨업 기준으로 \"60까지 가장 빠름\"과 \"60까지 % 느림\"을 표시하고, 시간당 킬 수는 \"(현재)\"(현재 레벨만)로 표시합니다. 자세한 내용은 빌드에 마우스를 올리세요."
+
+-- v3.11.4: Hunter / Warlock pet cut, Tier 1, Lesser Deflection
+L["Hunter and Warlock: weights and talent builds updated for the December 8-10 hotfix (pet auto attacks deal 17% less)."] = "사냥꾼과 흑마법사: 12월 8-10일 핫픽스(소환수 자동 공격 피해 17% 감소)에 맞춰 가중치와 특성 빌드를 업데이트했습니다."
+L["Tier 1 sets: the new 4-piece bonuses from the December 10 hotfix (+24 Attack Power or +14 spell power) now count."] = "티어 1 세트: 12월 10일 핫픽스의 새 4세트 효과(전투력 +24 또는 주문력 +14)가 이제 반영됩니다."
+L["Lesser Deflection on bracers and necklaces now counts +5 Defense."] = "손목 보호구와 목걸이의 하급 굴절이 이제 방어 숙련 +5로 계산됩니다."

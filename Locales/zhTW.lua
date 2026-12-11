@@ -2097,3 +2097,13 @@ L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee buil
 L["Opening your bags no longer causes a brief stutter."] = "打開背包時不再出現短暫卡頓。"
 -- 3.11.3: raid melee hit cap 8%
 L["Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%)."] = "60級近戰與獵人：命中現在計算到8%，即遊戲對團隊首領的上限（原為9%）。"
+-- Roadmap 3.5.1: level range fixes
+L["Roadmap: the level range now leaves out rewards from quests far above it, and moving the level bar clears the old results."] = "Roadmap：等級範圍現在會排除遠高於範圍的任務獎勵，移動等級條也會清除舊的結果。"
+
+-- Talents 1.4.17: build tags
+L["Talents: the build list says \"Fastest to 60\" and \"% slower to 60\" for the whole climb, and marks kills/h as \"now\" (your level only). Hover a build for details."] = "Talents：天賦列表以整段練功標示「到60最快」與「到60慢%」，並將每小時擊殺標為「（目前）」（僅限目前等級）。將滑鼠移到天賦上可查看詳情。"
+
+-- v3.11.4: Hunter / Warlock pet cut, Tier 1, Lesser Deflection
+L["Hunter and Warlock: weights and talent builds updated for the December 8-10 hotfix (pet auto attacks deal 17% less)."] = "獵人與術士：權重與天賦配置已依 12 月 8-10 日熱修正更新（寵物自動攻擊傷害降低 17%）。"
+L["Tier 1 sets: the new 4-piece bonuses from the December 10 hotfix (+24 Attack Power or +14 spell power) now count."] = "T1 套裝：12 月 10 日熱修正的新 4 件套效果（攻擊強度 +24 或法術能量 +14）現在會計入。"
+L["Lesser Deflection on bracers and necklaces now counts +5 Defense."] = "護腕與項鍊上的次級偏斜現在計為防禦 +5。"

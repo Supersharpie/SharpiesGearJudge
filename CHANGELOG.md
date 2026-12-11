@@ -1,5 +1,14 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.11.4
+
+### 🔧 Hunter and Warlock (WoW Forever)
+- December 8-10 hotfix: Hunter and Warlock pet auto attacks deal 17% less. Every Hunter and Warlock solo, dungeon and PvP leveling weight is measured again with the cut, and the raid weights for Beast Mastery, Marksmanship, Survival, Demonology and Affliction (raid damage 2-6% lower, stat values within 5%). Destruction is unchanged (the Imp only casts). Talent builds: see Talents 1.4.17.
+
+### 🐛 Fixes (WoW Forever)
+- Tier 1 sets: the December 10 4-piece bonuses count (+24 Attack Power on the physical sets, +14 spell power on the caster sets), and the Raiments of Conviction 5-piece reads Shadow Word: Death.
+- Lesser Deflection (bracer and necklace) counts +5 Defense, as since the December 9 hotfix (was 2).
+
 ## 🚀 v3.11.3
 
 ### 🐛 Fixes (WoW Forever)

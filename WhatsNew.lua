@@ -17,6 +17,14 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    -- v3.11.4
+    { text = "Hunter and Warlock: weights and talent builds updated for the December 8-10 hotfix (pet auto attacks deal 17% less).", forever = true },
+    { text = "Tier 1 sets: the new 4-piece bonuses from the December 10 hotfix (+24 Attack Power or +14 spell power) now count.", forever = true },
+    { text = "Lesser Deflection on bracers and necklaces now counts +5 Defense.", forever = true },
+    -- Talents 1.4.17 (shows with the next core release)
+    { text = "Talents: the build list says \"Fastest to 60\" and \"% slower to 60\" for the whole climb, and marks kills/h as \"now\" (your level only). Hover a build for details." },
+    -- Roadmap 3.5.1 (shows with the next core release)
+    { text = "Roadmap: the level range now leaves out rewards from quests far above it, and moving the level bar clears the old results." },
     -- v3.11.3
     { text = "Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%).", forever = true },
     -- v3.11.2

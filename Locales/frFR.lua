@@ -2861,3 +2861,13 @@ L["Hunters: a ranged Beast Mastery Hunter is no longer mistaken for a melee buil
 L["Opening your bags no longer causes a brief stutter."] = "Ouvrir vos sacs ne provoque plus de bref ralentissement."
 -- 3.11.3: raid melee hit cap 8%
 L["Level 60 melee and Hunters: hit is now valued up to 8%, the game's own cap against raid bosses (it was 9%)."] = "Corps à corps et chasseurs de niveau 60 : le toucher compte désormais jusqu'à 8 %, le plafond du jeu contre les boss de raid (avant 9 %)."
+-- Roadmap 3.5.1: level range fixes
+L["Roadmap: the level range now leaves out rewards from quests far above it, and moving the level bar clears the old results."] = "Roadmap : la plage de niveaux exclut désormais les récompenses des quêtes bien au-dessus, et déplacer la barre de niveau efface les anciens résultats."
+
+-- Talents 1.4.17: build tags
+L["Talents: the build list says \"Fastest to 60\" and \"% slower to 60\" for the whole climb, and marks kills/h as \"now\" (your level only). Hover a build for details."] = "Talents : la liste des builds indique « Le plus rapide jusqu'au 60 » et « % plus lent jusqu'au 60 » pour toute la montée, et marque les victimes/h comme « maintenant » (votre niveau seulement). Survolez un build pour les détails."
+
+-- v3.11.4: Hunter / Warlock pet cut, Tier 1, Lesser Deflection
+L["Hunter and Warlock: weights and talent builds updated for the December 8-10 hotfix (pet auto attacks deal 17% less)."] = "Chasseur et Démoniste : poids et builds de talents mis à jour pour le correctif du 8-10 décembre (les attaques automatiques des familiers infligent 17% de dégâts en moins)."
+L["Tier 1 sets: the new 4-piece bonuses from the December 10 hotfix (+24 Attack Power or +14 spell power) now count."] = "Ensembles de tier 1 : les nouveaux bonus 4 pièces du correctif du 10 décembre (+24 puissance d'attaque ou +14 puissance des sorts) comptent désormais."
+L["Lesser Deflection on bracers and necklaces now counts +5 Defense."] = "Déviation inférieure sur les brassards et les colliers compte désormais +5 en défense."

@@ -2934,33 +2934,33 @@ MSC.SetBonusScores = {
     -- Manaflare Regalia
         -- (2) Improves your chance to hit by 1%.
         -- (3) Reduces the cooldown of your Counterspell by 5 sec.
-        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Elementals.
+        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Elementals. / Increases damage and healing done by magical spells and effects by up to 14.
         -- (5) Reduces the cooldown of your Arcane Power by 60 sec, causes Combustion to last until you have dealt 4 critical strikes, and increases your chance to trigger Fingers of Frost by 5%.
-    [2098] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=28, ITEM_MOD_SPELL_POWER_SHORT=14}} },
+    [2098] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_SPELL_POWER_SHORT=14}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=28, ITEM_MOD_SPELL_POWER_SHORT=14}} },
     -- Grimstitch Armor
         -- (2) Improves your chance to hit by 1%.
         -- (3) Reduces the cooldown of your Kidney Shot ability by 3 sec.
-        -- (4) +36 Attack Power against Humanoids.
+        -- (4) +36 Attack Power against Humanoids. / +24 Attack Power.
         -- (5) Reduces the cost of your Eviscerate and Death Mark abilities by 5 Energy.
-    [2099] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [2099] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_ATTACK_POWER_SHORT=24}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Demonheart Raiment
         -- (2) Improves your chance to hit by 1%.
         -- (3) Reduces the cast time of your Banish spell by 1.5.1 sec.
-        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Demons.
+        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Demons. / Increases damage and healing done by magical spells and effects by up to 14.
         -- (5) Your Life Tap generates 20% more Mana at no additional Health cost.
-    [2100] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=28, ITEM_MOD_SPELL_POWER_SHORT=14}} },
+    [2100] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [4]={stats={ITEM_MOD_SPELL_POWER_SHORT=14}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=28, ITEM_MOD_SPELL_POWER_SHORT=14}} },
     -- Wildstalker Armor
         -- (2) Increases your attack speed and casting speed by 1%.
         -- (3) Reduces the cooldown of all your traps by 3 sec.
-        -- (4) +36 Attack Power against Beasts.
+        -- (4) +36 Attack Power against Beasts. / +24 Attack Power.
         -- (5) Reduces the cooldown of your Aimed Shot and Multi-Shot abilities by 1 sec.
-    [2101] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [2101] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_ATTACK_POWER_SHORT=24}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Battlegear of Glory
         -- (2) Increases your attack speed and casting speed by 1%.
         -- (3) Reduces the cooldown of your Intimidating Shout ability by 30 sec.
-        -- (4) +36 Attack Power against Humanoids.
+        -- (4) +36 Attack Power against Humanoids. / +24 Attack Power.
         -- (5) Reduces the cooldown of your Bloodrage ability by 30 sec.
-    [2102] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [2102] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_ATTACK_POWER_SHORT=24}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Battleplate of Glory
         -- (2) Increased Defense +7
         -- (3) Reduces the cooldown of your Challenging Shout ability by 5 min.
@@ -2976,15 +2976,15 @@ MSC.SetBonusScores = {
     -- Raiments of Conviction
         -- (2) Improves your chance to hit by 1%.
         -- (3) Increases the duration of your Shackle Undead spell by 10 sec.
-        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Undead.
-        -- (5) Reduces the cooldown of your Devouring Plague spell by 60 sec.
-    [2105] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Undead. / Increases damage and healing done by magical spells and effects by up to 14.
+        -- (5) Reduces the cooldown of your Shadow Word: Death spell by 3 sec.
+    [2105] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_SPELL_POWER_SHORT=14}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Justice Battlegear
         -- (2) Increases your attack speed and casting speed by 1%.
         -- (3) Reduces the cooldown of your Hammer of Justice spell by 5 sec.
-        -- (4) +36 Attack Power against Undead.
+        -- (4) +36 Attack Power against Undead. / +24 Attack Power.
         -- (5) Reduces the cooldown of your Judgement spell by 0.5.1 sec.
-    [2106] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [2106] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_ATTACK_POWER_SHORT=24}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Justice Armor
         -- (2) Increased Spirit +10
         -- (3) Reduces the cooldown of your Blessing of Protection spell by 30 sec.
@@ -3006,15 +3006,15 @@ MSC.SetBonusScores = {
     -- The Spiritcaller's Rage
         -- (2) Increases your attack speed and casting speed by 1%.
         -- (3) Increases the radius of effect of your beneficial Air and Earth totems by 10 yds.
-        -- (4) +36 Attack Power against Elementals.
+        -- (4) +36 Attack Power against Elementals. / +24 Attack Power.
         -- (5) Reduces the cooldown of your Stormstrike ability by 0.5.1 sec.
-    [2110] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [2110] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_ATTACK_POWER_SHORT=24}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- The Spiritcaller's Storm
         -- (2) Improves your chance to hit by 1%.
         -- (3) Reduces the cooldown of your Earthbind Totem spell by 2 sec.
-        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Elementals.
+        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Elementals. / Increases damage and healing done by magical spells and effects by up to 14.
         -- (5) Reduces the cooldown of your Lightning Mastery spell by 30 sec.
-    [2111] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [2111] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [4]={stats={ITEM_MOD_SPELL_POWER_SHORT=14}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Grovekeeper Raiment
         -- (2) Increased Spirit +10
         -- (3) Increases the range of your Rebirth spell by 15 yds and reduces its mana cost by 50%.
@@ -3030,15 +3030,15 @@ MSC.SetBonusScores = {
     -- Grovekeeper Eclipse
         -- (2) Improves your chance to hit by 1%.
         -- (3) Reduces the cooldown of your Nature's Grasp spell by 15 sec.
-        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Demons.
+        -- (4) Increases damage done by your spells and effects by up to 21 when fighting Demons. / Increases damage and healing done by magical spells and effects by up to 14.
         -- (5) Increases the duration of your Insect Swarm spell by 3 sec.
-    [2114] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=8, ITEM_MOD_SPELL_POWER_SHORT=4}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [2114] = { [2]={stats={ITEM_MOD_HIT_RATING_SHORT=10}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=8, ITEM_MOD_SPELL_POWER_SHORT=4}}, [4]={stats={ITEM_MOD_SPELL_POWER_SHORT=14}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Grovekeeper Ferocity
         -- (2) Increases your attack speed and casting speed by 1%.
         -- (3) Your Hibernate spell is now castable in Cat Form and its cast time is reduced by 1.5.1 sec while you are in Cat Form, but Hibernate gains a cooldown of 15 sec.
-        -- (4) +36 Attack Power against Demons.
+        -- (4) +36 Attack Power against Demons. / +24 Attack Power.
         -- (5) Reduces the cooldown of your Shifting Power ability by 1.1 sec.
-    [2115] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=18, ITEM_MOD_SPELL_POWER_SHORT=9}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=8, ITEM_MOD_SPELL_POWER_SHORT=4}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [2115] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=18, ITEM_MOD_SPELL_POWER_SHORT=9}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=8, ITEM_MOD_SPELL_POWER_SHORT=4}}, [4]={stats={ITEM_MOD_ATTACK_POWER_SHORT=24}, equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Rider of the Plaguelands
         -- (2) Increases movement speed while mounted by 5% in Eastern and Western Plaguelands.
         -- (3) Chance on melee attack to lash the target, inflicting 140 Shadow damage.
