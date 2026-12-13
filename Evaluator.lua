@@ -137,8 +137,29 @@ function MSC:GetCachedCharacterScore(gearTable, weights, specName, baselineGear)
         return MSC.EquippedScoreCache.score, MSC.EquippedScoreCache.stats, MSC.EquippedScoreCache.colors, MSC.EquippedScoreCache.sets
     end
 
+    -- Saved (off-spec / other-spec) baselines: the same set is scored for every bag arrow and
+    -- tooltip, so keep them too (wiped with the scoring revision; the key holds it anyway).
+    if baselineGear then
+        local bc = MSC.BaselineScoreCache
+        if not bc then bc = {}; MSC.BaselineScoreCache = bc end
+        -- Full item strings: the fingerprint has IDs only, and two suffixes of one item differ.
+        local parts = { key }
+        for slotID = 1, 19 do
+            local link = gearTable[slotID]
+            parts[#parts + 1] = link and (link:match("item:[%-?%d:]+") or link) or ""
+        end
+        key = table.concat(parts, "#")
+        local hit = bc[key]
+        if hit then return hit.score, hit.stats, hit.colors, hit.sets end
+        local score, stats, colors, sets = MSC:GetTotalCharacterScore(gearTable, weights, specName)
+        bc.n = (bc.n or 0) + 1
+        if bc.n > 64 then wipe(bc); bc.n = 1 end
+        bc[key] = { score = score, stats = stats, colors = colors, sets = sets }
+        return score, stats, colors, sets
+    end
+
     local score, stats, colors, sets = MSC:GetTotalCharacterScore(gearTable, weights, specName)
-    if not baselineGear and not MSC.EvalSpecGroup then -- the one-entry cache is the active spec's
+    if not MSC.EvalSpecGroup then -- the one-entry cache is the active spec's
         MSC.EquippedScoreCache = { key = key, score = score, stats = stats, colors = colors, sets = sets }
     end
     return score, stats, colors, sets
@@ -940,7 +961,19 @@ do
     for _, e in ipairs({ "BAG_UPDATE_DELAYED", "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LEVEL_UP", "BANKFRAME_OPENED", "BANKFRAME_CLOSED", "PLAYERBANKSLOTS_CHANGED" }) do
         pcall(f.RegisterEvent, f, e)
     end
+    -- Bag changes that don't change the gear you carry (a stack, a grey, a drink) keep the
+    -- owned-gear results: re-scoring them all was a stutter on every loot with bags open.
+    local bagSig
+    local function BagGearChanged()
+        local bags = {}
+        for b = 0, (NUM_BAG_SLOTS or 4) do bags[#bags + 1] = b end
+        local sig = table.concat(ContainerLinks(bags, {}), ",")
+        if sig == bagSig then return false end
+        bagSig = sig
+        return true
+    end
     f:SetScript("OnEvent", function(_, event)
+        if event == "BAG_UPDATE_DELAYED" and not bankOpen and not BagGearChanged() then return end
         if event == "BANKFRAME_OPENED" then
             bankOpen = true
             C_Timer.After(0.5, function() SaveBank(); MSC.OwnedRevision = MSC.OwnedRevision + 1 end)

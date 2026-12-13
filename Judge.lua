@@ -1024,9 +1024,19 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
     -- [[ 4. VALIDATE ITEM (synchronous -- no item data needed) ]]
     if not link or not IsEquippableItem(link) or not MSC.IsItemUsable(link) then
         -- gear this character can't wear can still be safe to disenchant (enchanters)
-        if link and (tooltip == GameTooltip or tooltip == ItemRefTooltip) and MSC.Enchanting and MSC.Enchanting.AddDisenchantLine then
-            local ok, added = pcall(MSC.Enchanting.AddDisenchantLine, tooltip, link)
-            if ok and added and tooltip:IsVisible() then tooltip:Show() end
+        if link and (tooltip == GameTooltip or tooltip == ItemRefTooltip) then
+            local added = false
+            if MSC.Enchanting and MSC.Enchanting.AddDisenchantLine then
+                local ok, a = pcall(MSC.Enchanting.AddDisenchantLine, tooltip, link)
+                added = ok and a
+            end
+            -- Roster: alts that can use gear this character can't
+            if link and IsEquippableItem(link) and MSC.RosterTooltipLines then
+                local before = tooltip:NumLines()
+                MSC.RosterTooltipLines(tooltip)
+                added = added or tooltip:NumLines() ~= before
+            end
+            if added and tooltip:IsVisible() then tooltip:Show() end
         end
         return
     end
@@ -1599,6 +1609,10 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
     -- Enchanters: the "safe to disenchant" line goes in before the resize below, so the tooltip is laid out once
     if (tooltip == GameTooltip or tooltip == ItemRefTooltip) and MSC.Enchanting and MSC.Enchanting.AddDisenchantLine then
         pcall(MSC.Enchanting.AddDisenchantLine, tooltip, link)
+    end
+    -- Roster's alt upgrades, also before the one Show below (a second Show flashes Daylight UI's Rich card)
+    if (tooltip == GameTooltip or tooltip == ItemRefTooltip) and MSC.RosterTooltipLines then
+        MSC.RosterTooltipLines(tooltip)
     end
 
     -- [[ 8. THE MAGIC SNAP ]]

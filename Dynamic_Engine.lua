@@ -36,7 +36,9 @@ function MSC:BumpScoringRevision()
     if MSC.ProcessedStatCache then wipe(MSC.ProcessedStatCache) end
     if MSC.ColorMatchCache then wipe(MSC.ColorMatchCache) end
     if MSC.EvaluationCache then wipe(MSC.EvaluationCache) end
-    if MSC.UsableCache then wipe(MSC.UsableCache) end
+    if MSC.BaselineScoreCache then wipe(MSC.BaselineScoreCache) end
+    -- UsableCache (class, race, armor type) is wiped on level-up and new skills only (Helpers.lua):
+    -- a gear swap fires this about 17 times and re-read every bag item's tooltip.
     -- Weights (and set bonus scores) are rebuilt lazily by GetCurrentWeights.
 end
 
@@ -836,7 +838,8 @@ function MSC.LevelingDriftShare(specKey)
     return f or 0
 end
 
-function MSC:GetLevelingRow(module, key)
+-- atLevel (optional, 2026-12-13 Stat Logic Why panel): read the row at another level instead of the player's.
+function MSC:GetLevelingRow(module, key, atLevel)
     local rows = module and module.LevelingWeights
     local row = rows and rows[key]
     if not row or not MSC.IsForever then return row end
@@ -850,7 +853,7 @@ function MSC:GetLevelingRow(module, key)
     local curveRole = MSC.LevelingCurveRole(module, role)
     local curve = curves and curveRole and curves[curveRole]
     if curve then
-        local level = UnitLevel("player")
+        local level = atLevel or UnitLevel("player")
         if level < lo then level = lo elseif level > hi then level = hi end
         -- then slid toward the role's quest-gear row by the worn gear (MSC.LevelingGearBlend)
         local gear = module.LevelingGear and module.LevelingGear[curveRole]
@@ -872,7 +875,7 @@ function MSC:GetLevelingRow(module, key)
     end
     if not nextKey then return row end
 
-    local t = (UnitLevel("player") - lo) / (nextLo - lo)
+    local t = ((atLevel or UnitLevel("player")) - lo) / (nextLo - lo)
     if t <= 0 then return row end
     local nextRow = rows[nextKey]
     if t >= 1 then return nextRow end
@@ -1010,14 +1013,163 @@ function MSC.GetCurrentWeights()
 end
 
 -- =========================================================================
--- 3. WEAPON SPEC BONUS (Delegated)
+-- 2b. WHY A WEIGHT IS WHAT IT IS (Stat Logic "Why" panel, 2026-12-13)
 -- =========================================================================
-function MSC:GetWeaponSpecBonus(itemLink, class, specKey)
-    if MSC.CurrentClass and MSC.CurrentClass.GetWeaponBonus then
-        return MSC.CurrentClass:GetWeaponBonus(itemLink)
+
+-- The leveling band key of a profile's role that holds a level (a chain that changes name, Paladin 41-51 -> Ret
+-- 52-59, followed), or nil for a profile that isn't a leveling band.
+function MSC.LevelingKeyAt(key, level)
+    local cls = MSC.CurrentClass
+    local rows = cls and cls.LevelingWeights
+    if not (rows and type(key) == "string" and rows[key] and level) then return nil end
+    local role = ParseLevelingBand(key)
+    if not role then return nil end
+    local best, bestLo
+    for k in pairs(rows) do
+        local r, lo, hi = ParseLevelingBand(k)
+        if r == role and lo and hi then
+            if level >= lo and level <= hi then return k end
+            if lo <= level and (not bestLo or lo > bestLo) then best, bestLo = k, lo end
+        end
     end
-    return 0
+    local k = best or key
+    local _, _, hi = ParseLevelingBand(k)
+    local guard = 0
+    while hi and level > hi and cls.LevelingNext and cls.LevelingNext[k] and rows[cls.LevelingNext[k]] and guard < 10 do
+        k = cls.LevelingNext[k]; _, _, hi = ParseLevelingBand(k); guard = guard + 1
+    end
+    return k
 end
+
+-- Where each of the current weights comes from:
+--   base[stat]     the profile's number with none of the player's talents (a leveling band's model at the
+--                  player's level); a capped stat keeps the profile's own number
+--   talents[i]     { name, rank, delta = { [stat] = change } }: each talent the player has, taken out alone
+--                  (a talent the model already assumes, like Improved Frostbolt, can show as a minus: without it
+--                  the weight would be higher)
+--   caps[stat]     { delta, below, cap }: a hit cap reached (the weight below the cap is `below`)
+--   other[stat]    the rest (buffs, PvP, expertise, talents that act together, rounding)
+--   levels[i]      { level, w = weights }: the same profile at later levels, with these talents and this gear
+-- Talents that change a capped stat are left to the cap line: without one the cap may not be reached.
+-- Cached per weights table. Returns nil when the profile's raw weights can't be found.
+local whyCache, whyFor
+function MSC.WeightBreakdown()
+    local final, key = MSC.GetCurrentWeights()
+    local cls = MSC.CurrentClass
+    if not (final and key and cls) then return nil end
+    local sig = tostring(final) .. "|" .. tostring(key) .. "|" .. (MSC.ScoringRevision or 0)
+    if whyFor == sig then return whyCache end
+
+    local raw, specKey, mathSpec = MSC:LookupRawWeights(key)
+    if not raw then return nil end
+    local spec = mathSpec or specKey or key
+    local base = (MSC.GearPointBlend and MSC.GearPointBlend(raw)) or raw
+    local out = { key = key, base = {}, talents = {}, caps = {}, other = {}, levels = {} }
+    for s, v in pairs(base) do if type(v) == "number" then out.base[s] = v end end
+
+    local function Run(r, sk) return (MSC:ApplyWeightPipeline(r, sk)) end
+    local ok, full = pcall(Run, raw, spec)
+    if not ok or type(full) ~= "table" then return nil end
+
+    -- Hit caps reached
+    local capState = MSC.ForeverHitCapState and MSC.ForeverHitCapState[full]
+    if capState then
+        for s, st in pairs(capState) do
+            local v = full[s]
+            if type(v) == "number" and st.mult and st.mult > 0 and st.mult < 1 then
+                local reached
+                for _, k in ipairs(st.knees or {}) do if k.mult == st.mult then reached = k.cap end end
+                out.caps[s] = { delta = v - v / st.mult, below = v / st.mult, cap = reached }
+            end
+        end
+    end
+
+    -- Talents, one at a time (keys that name the same talent go together)
+    local orig = MSC.GetTalentRank
+    if type(cls.Talents) == "table" and not MSC.BonusContext then
+        local byName, names = {}, {}
+        for tk, nm in pairs(cls.Talents) do
+            local label = type(nm) == "table" and nm.name or nm
+            local okR, r = pcall(orig, MSC, tk)
+            r = okR and tonumber(r) or 0
+            if r > 0 and type(label) == "string" then
+                if not byName[label] then byName[label] = { name = label, rank = r, keys = {} }; names[#names + 1] = label end
+                byName[label].keys[tk] = true
+                if r > byName[label].rank then byName[label].rank = r end
+            end
+        end
+        table.sort(names)
+        -- With none of them: the base the talent lines start from
+        if #names > 0 then
+            MSC.GetTalentRank = function(self, k)
+                for _, label in ipairs(names) do if byName[label].keys[k] then return 0 end end
+                return orig(self, k)
+            end
+            local okN, none = pcall(Run, raw, spec)
+            MSC.GetTalentRank = orig
+            if okN and type(none) == "table" then
+                for s, v in pairs(none) do
+                    if type(v) == "number" and not out.caps[s] then out.base[s] = v end
+                end
+                for s in pairs(out.base) do
+                    if not out.caps[s] and none[s] == nil then out.base[s] = 0 end
+                end
+                out.noTalents = true
+            end
+        end
+        for _, label in ipairs(names) do
+            local t = byName[label]
+            MSC.GetTalentRank = function(self, k) if t.keys[k] then return 0 end return orig(self, k) end
+            local ok2, without = pcall(Run, raw, spec)
+            MSC.GetTalentRank = orig
+            if ok2 and type(without) == "table" then
+                local d, any = {}, false
+                for s, v in pairs(full) do
+                    if type(v) == "number" and not out.caps[s] then
+                        local dv = v - (tonumber(without[s]) or 0)
+                        if math.abs(dv) >= 0.005 then d[s] = dv; any = true end
+                    end
+                end
+                if any then out.talents[#out.talents + 1] = { name = t.name, rank = t.rank, delta = d } end
+            end
+        end
+    end
+    MSC.GetTalentRank = orig
+
+    -- The rest, so the lines add up to the weight shown
+    for s, v in pairs(final) do
+        if type(v) == "number" then
+            local sum = (out.base[s] or 0) + (out.caps[s] and out.caps[s].delta or 0)
+            for _, t in ipairs(out.talents) do sum = sum + (t.delta[s] or 0) end
+            if math.abs(v - sum) >= 0.01 then out.other[s] = v - sum end
+        end
+    end
+
+    -- Later levels (leveling bands only): the next two tens, up to the level cap
+    local level = UnitLevel("player") or 1
+    local maxL = tonumber(GetMaxPlayerLevel and GetMaxPlayerLevel()) or 60
+    if maxL > 60 and MSC.IsVanillaRules then maxL = 60 end
+    if MSC.LevelingKeyAt(key, level) and level < maxL then
+        local targets, L = {}, (math.floor(level / 10) + 1) * 10
+        while #targets < 2 and L <= maxL do targets[#targets + 1] = L; L = L + 10 end
+        if #targets == 0 then targets[1] = maxL end
+        for _, lv in ipairs(targets) do
+            local k2 = MSC.LevelingKeyAt(key, lv)
+            local r2 = k2 and MSC:GetLevelingRow(cls, k2, lv)
+            local ok3, w2 = false, nil
+            if r2 then ok3, w2 = pcall(Run, r2, k2) end
+            if ok3 and type(w2) == "table" then out.levels[#out.levels + 1] = { level = lv, w = w2 } end
+        end
+    end
+
+    whyCache, whyFor = out, sig
+    return out
+end
+
+-- =========================================================================
+-- 3. WEAPON SPEC BONUS: MSC:GetWeaponSpecBonus lives in Evaluator.lua (loaded after this file; a
+-- 3-argument copy here was always replaced by it).
+-- =========================================================================
 
 -- =========================================================================
 -- 4. EVENT LISTENER (Cache Invalidation)

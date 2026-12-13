@@ -15,6 +15,7 @@ local _, MSC = ...
 --           better of the listed stats for the current profile (Spell Power for
 --           casters and healers, Attack Power for melee), scaled by the set's
 --           item level and piece count. Counts toward the score only.
+--           A bonus that only helps healing is listed as Healing instead.
 -- Resistance, run speed and similar utility bonuses are left unscored. The
 -- comment above each entry is the client's bonus text.
 -- ============================================================================
@@ -474,7 +475,7 @@ MSC.SetBonusScores = {
         -- (3) -0.1 sec to the casting time of your Flash Heal spell.
         -- (5) Improves your spell critical strike rating by 28.
         -- (8) Increases your chance of a critical hit with Prayer of Healing by 25%.
-    [202] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [5]={stats={ITEM_MOD_SPELL_CRIT_RATING_SHORT=28}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}} },
+    [202] = { [3]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=10}}, [5]={stats={ITEM_MOD_SPELL_CRIT_RATING_SHORT=28}}, [8]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=20}} },
     -- Felheart Raiment
         -- (3) Health or Mana gained from Drain Life and Drain Mana increased by 15%.
         -- (5) Your pet gains X stamina and X spell resistance against all schools of magic.
@@ -499,7 +500,7 @@ MSC.SetBonusScores = {
         -- (3) The radius of your totems that affect friendly targets is increased to 30 yd.
         -- (5) After casting your Healing Wave or Lesser Healing Wave spell, gives you a 25% chance to gain Mana equal to 35% of the base cost of the spell.
         -- (8) Your Healing Wave will now jump to additional nearby targets. Each jump reduces the effectiveness of the heal by 80%, and the spell will jump to up to two additional targets.
-    [207] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}} },
+    [207] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=10, ITEM_MOD_SPELL_POWER_SHORT=5}}, [5]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=7}}, [8]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=20}} },
     -- Lawbringer Armor
         -- (3) Increases the chance of triggering a Judgement of Light heal by 10%.
         -- (5) Increases your spell critical strike rating by 14. / Increases your critical strike rating by 14.
@@ -519,7 +520,7 @@ MSC.SetBonusScores = {
         -- (3) Restores 20 mana per 5 sec.
         -- (5) When struck in melee there is a X% chance you will Fade for X.
         -- (8) Your Greater Heals now have a heal over time component equivalent to a rank 5 Renew.
-    [211] = { [3]={stats={ITEM_MOD_MANA_REGENERATION_SHORT=20}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=16, ITEM_MOD_SPELL_POWER_SHORT=8}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=46, ITEM_MOD_SPELL_POWER_SHORT=23}} },
+    [211] = { [3]={stats={ITEM_MOD_MANA_REGENERATION_SHORT=20}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=16, ITEM_MOD_SPELL_POWER_SHORT=8}}, [8]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=23}} },
     -- Nemesis Raiment
         -- (3) Increases damage and healing done by magical spells and effects by up to 23.
         -- (5) Your pet gains X stamina and X spell resistance against all schools of magic.
@@ -534,7 +535,7 @@ MSC.SetBonusScores = {
         -- (3) Restores 20 mana per 5 sec.
         -- (5) Reduces the casting time of your Regrowth spell by 0.2 sec.
         -- (8) Increases the duration of your Rejuvenation spell by 3 sec.
-    [214] = { [3]={stats={ITEM_MOD_MANA_REGENERATION_SHORT=20}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=34, ITEM_MOD_SPELL_POWER_SHORT=17}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=22, ITEM_MOD_SPELL_POWER_SHORT=11}} },
+    [214] = { [3]={stats={ITEM_MOD_MANA_REGENERATION_SHORT=20}}, [5]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=17}}, [8]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=11}} },
     -- Dragonstalker Armor
         -- (3) Increases the ranged attack power bonus of your Aspect of the Hawk by 20%.
         -- (5) Increases your pet's stamina by X and all spell resistances by X.
@@ -544,7 +545,7 @@ MSC.SetBonusScores = {
         -- (3) Increases the amount healed by Chain Heal to targets beyond the first by 5%.
         -- (5) Increases your spell critical strike rating by 42.
         -- (8) When you cast a Healing Wave or Lesser Healing Wave, there is a 25% chance the target also receives a free Lightning Shield that causes X Nature damage to attacker on hit.
-    [216] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=22, ITEM_MOD_SPELL_POWER_SHORT=11}}, [5]={stats={ITEM_MOD_SPELL_CRIT_RATING_SHORT=42}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=46, ITEM_MOD_SPELL_POWER_SHORT=23}} },
+    [216] = { [3]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=11}}, [5]={stats={ITEM_MOD_SPELL_CRIT_RATING_SHORT=42}}, [8]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=23}} },
     -- Judgement Armor
         -- (3) Increases the radius of a Paladin's auras to 40 yd.
         -- (5) Increases damage and healing done by magical spells and effects by up to 47.
@@ -798,7 +799,7 @@ MSC.SetBonusScores = {
         -- (2) Restores 4 mana per 5 sec.
         -- (3) Reduces the casting time of your Holy Light spell by 0.1 sec.
         -- (5) Increases the duration of all Blessings by 10%.
-    [475] = { [2]={stats={ITEM_MOD_MANA_REGENERATION_SHORT=4}}, [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=18, ITEM_MOD_SPELL_POWER_SHORT=9}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
+    [475] = { [2]={stats={ITEM_MOD_MANA_REGENERATION_SHORT=4}}, [3]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=9}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}} },
     -- Augur's Regalia
         -- (2) Restores 4 mana per 5 sec.
         -- (3) Improves the duration of your Frost Shock spell by 1 sec.
@@ -905,7 +906,7 @@ MSC.SetBonusScores = {
     -- Stormcaller's Garb
         -- (3) Your Lightning Bolt, Chain Lightning, and Shock spells have a 20% chance to grant up to X Nature damage to spells for X.
         -- (5) -0.4 seconds on the casting time of your Chain Heal spell.
-    [501] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=24, ITEM_MOD_SPELL_POWER_SHORT=12}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=36, ITEM_MOD_SPELL_POWER_SHORT=18}} },
+    [501] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=24, ITEM_MOD_SPELL_POWER_SHORT=12}}, [5]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=18}} },
     -- Gift of the Gathering Storm
         -- (3) Increases the chain target damage multiplier of your Chain Lightning spell by 5%.
     [502] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}} },
@@ -926,7 +927,7 @@ MSC.SetBonusScores = {
     -- Garments of the Oracle
         -- (3) 20% chance that your heals on others will also heal you 10% of the amount healed.
         -- (5) Increases the duration of your Renew spell by 3 sec.
-    [507] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=24, ITEM_MOD_SPELL_POWER_SHORT=12}}, [5]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=18, ITEM_MOD_SPELL_POWER_SHORT=9}} },
+    [507] = { [3]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=12}}, [5]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=9}} },
     -- Finery of Infinite Wisdom
         -- (3) Increases the damage of your Shadow Word: Pain spell by 5%.
     [508] = { [3]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}} },
@@ -1000,7 +1001,7 @@ MSC.SetBonusScores = {
         -- (4) Reduces the mana cost of your Healing Touch, Regrowth, Rejuvenation, and Tranquility spells by 3%.
         -- (6) Your initial cast and Regrowth ticks will increase the maximum health of your target by up to 50, stacking up to 7 times.
         -- (8) On Healing Touch critical hits, you regain 30% of the mana cost of the spell.
-    [521] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=26, ITEM_MOD_SPELL_POWER_SHORT=13}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [6]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=26, ITEM_MOD_SPELL_POWER_SHORT=13}} },
+    [521] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=13}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=10}}, [6]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=26}}, [8]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=13}} },
     -- Champion's Guard
         -- (2) Increases attack power by 40.
         -- (4) Reduces the cooldown of your Gouge ability by 1 sec.
@@ -1023,7 +1024,7 @@ MSC.SetBonusScores = {
         -- (4) On Greater Heal critical hits, your target will gain Armor of Faith, absorbing up to X damage.
         -- (6) Reduces the threat from your healing spells.
         -- (8) Each spell you cast can trigger an Epiphany, increasing your mana regeneration by X for X.
-    [525] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=38, ITEM_MOD_SPELL_POWER_SHORT=19}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}} },
+    [525] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=7}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=19}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}} },
     -- Frostfire Regalia
         -- (2) Reduces cooldown on your Evocation by X minute.
         -- (4) Gives your Mage Armor a chance when struck by a harmful spell to increase resistance against that school of magic by X for X.
@@ -1035,13 +1036,13 @@ MSC.SetBonusScores = {
         -- (4) Increases the mana gained from your Mana Spring totems by 25%.
         -- (6) Your Healing Wave and Lesser Healing Wave spells have a chance to imbue your target with Totemic Power.
         -- (8) Your Lightning Shield spell also grants you X mana per 5 sec. while active.
-    [527] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=38, ITEM_MOD_SPELL_POWER_SHORT=19}}, [6]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}} },
+    [527] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=14, ITEM_MOD_SPELL_POWER_SHORT=7}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=38, ITEM_MOD_SPELL_POWER_SHORT=19}}, [6]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=26}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}} },
     -- Redemption Armor
         -- (2) Increases the amount healed by your Judgement of Light by 20.
         -- (4) Reduces cooldown on your Lay on Hands by X min.
         -- (6) Your Flash of Light and Holy Light spells have a chance to imbue your target with Holy Power.
         -- (8) Your Cleanse spell also heals the target for 200.
-    [528] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=26, ITEM_MOD_SPELL_POWER_SHORT=13}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [6]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}}, [8]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}} },
+    [528] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=26, ITEM_MOD_SPELL_POWER_SHORT=13}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [6]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=26}}, [8]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=26}} },
     -- Plagueheart Raiment
         -- (2) Your Shadow Bolts now have a chance to heal you for X.
         -- (4) Increases damage caused by your Corruption by 12%.
@@ -1205,7 +1206,7 @@ MSC.SetBonusScores = {
     [570] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=20}} },
     -- Whitemend Wisdom
         -- (2) Increases healing by up to 10% of your total Intellect.
-    [571] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=32, ITEM_MOD_SPELL_POWER_SHORT=16}} },
+    [571] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=16}} },
     -- Battlecast Garb
         -- (2) Increases the chance spell pushback and spell interrupt will be resisted by 5%.
     [572] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=16, ITEM_MOD_SPELL_POWER_SHORT=8}} },
@@ -1324,7 +1325,7 @@ MSC.SetBonusScores = {
     -- Crystalforge Raiment
         -- (2) Each time you cast a Judgement, your party members gain X mana.
         -- (4) Your critical heals from Flash of Light and Holy Light reduce the cast time of your next Holy Light spell by X.2 sec for X. This effect cannot occur more than once per minute.
-    [627] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
+    [627] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=29}} },
     -- Crystalforge Armor
         -- (2) Increases the damage from your Retribution Aura by 15.
         -- (4) Each time you use your Holy Shield ability, you gain X block value against a single attack in the next X.
@@ -1352,19 +1353,19 @@ MSC.SetBonusScores = {
     -- Cataclysm Raiment
         -- (2) Reduces the cost of your Lesser Healing Wave spell by 5%.
         -- (4) Your critical heals from Healing Wave, Lesser Healing Wave, and Chain Heal reduce the cast time of your next Healing Wave spell by X.2 sec for X. This effect cannot occur more than once per minute.
-    [634] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
+    [634] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=10}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=29}} },
     -- Cataclysm Regalia
         -- (2) Each time you cast an offensive spell, there is a chance your next Lesser Healing Wave will cost X less mana.
         -- (4) Your Lightning Bolt critical strikes have a chance to grant you X mana.
-    [635] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
+    [635] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
     -- Cataclysm Harness
         -- (2) Your melee attacks have a chance to reduce the cast time of your next Lesser Healing Wave by X.1 sec.
         -- (4) You gain 5% additional haste from your Flurry ability.
-    [636] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
+    [636] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
     -- Moonglade Raiment
         -- (2) Your Rejuvenation spell now also grants 35 dodge rating.
         -- (4) Reduces the mana cost of all shapeshifting by 25%.
-    [637] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=34, ITEM_MOD_SPELL_POWER_SHORT=17}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=26, ITEM_MOD_SPELL_POWER_SHORT=13}} },
+    [637] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=17}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=26, ITEM_MOD_SPELL_POWER_SHORT=13}} },
     -- Malorne Raiment
         -- (2) Your helpful spells have a chance to restore up to 120 mana.
         -- (4) Reduces the cooldown on your Nature's Swiftness ability by 24 sec.
@@ -1380,15 +1381,15 @@ MSC.SetBonusScores = {
     -- Nordrassil Harness
         -- (2) When you shift out of Bear Form, Dire Bear Form, or Cat Form, your next Regrowth spell takes X.1 fewer sec. to cast.
         -- (4) Your Shred ability deals an additional 75 damage, and your Lacerate ability does an additional 15 per application.
-    [641] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
+    [641] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
     -- Nordrassil Raiment
         -- (2) Increases the duration of your Regrowth spell by 6 sec.
         -- (4) Increases the final amount healed by your Lifebloom spell by 150.
-    [642] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=20, ITEM_MOD_SPELL_POWER_SHORT=10}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
+    [642] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=10}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=29}} },
     -- Nordrassil Regalia
         -- (2) When you shift out of Moonkin Form, your next Regrowth spell costs X less mana.
         -- (4) Increases your Starfire damage against targets afflicted with Moonfire or Insect Swarm by 10%.
-    [643] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
+    [643] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=58, ITEM_MOD_SPELL_POWER_SHORT=29}} },
     -- Oblivion Raiment
         -- (2) Grants your pet 45 mana per 5 sec.
         -- (4) Your Seed of Corruption deals 180 additional damage when it detonates.
@@ -1464,11 +1465,11 @@ MSC.SetBonusScores = {
     -- Hallowed Raiment
         -- (2) Gives you a 30% chance to avoid interruption caused by damage while casting Binding Heal.
         -- (4) Your Prayer of Mending heals an additional 100 health.
-    [662] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=18, ITEM_MOD_SPELL_POWER_SHORT=9}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=50, ITEM_MOD_SPELL_POWER_SHORT=25}} },
+    [662] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=9}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=25}} },
     -- Incarnate Raiment
         -- (2) Your Prayer of Healing spell now also causes an additional X healing over X.
         -- (4) Each time you cast Flash Heal, your next Greater Heal cast within X has its casting time reduced by X.1, stacking up to 5 times.
-    [663] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=36, ITEM_MOD_SPELL_POWER_SHORT=18}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=52, ITEM_MOD_SPELL_POWER_SHORT=26}} },
+    [663] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=18}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=26}} },
     -- Incarnate Regalia
         -- (2) Your Shadowfiend now has 75 more stamina and lasts 3 sec. longer.
         -- (4) Your Mind Flay and Smite spells deal 5% more damage.
@@ -1476,7 +1477,7 @@ MSC.SetBonusScores = {
     -- Avatar Raiment
         -- (2) If your Greater Heal brings the target to full health, you gain X mana.
         -- (4) Increases the duration of your Renew spell by 3 sec.
-    [665] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=40, ITEM_MOD_SPELL_POWER_SHORT=20}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=30, ITEM_MOD_SPELL_POWER_SHORT=15}} },
+    [665] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=20}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=15}} },
     -- Avatar Regalia
         -- (2) Each time you cast an offensive spell, there is a chance your next spell will cost X less mana.
         -- (4) Each time your Shadow Word: Pain deals damage, it has a chance to grant your next spell cast within X up to X damage and healing.
@@ -1515,7 +1516,7 @@ MSC.SetBonusScores = {
     -- Vestments of Absolution
         -- (2) Reduces the mana cost of your Prayer of Healing ability by 10%.
         -- (4) Increases the healing from your Greater Heal ability by 5%.
-    [675] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=22, ITEM_MOD_SPELL_POWER_SHORT=11}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=66, ITEM_MOD_SPELL_POWER_SHORT=33}} },
+    [675] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=11}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=33}} },
     -- Thunderheart Harness
         -- (2) Reduces the energy cost of your Mangle ability in Cat Form by 5 and increases the threat generated by your Mangle ability in Bear Form by 15%.
         -- (4) Increases the damage dealt by your Rip, Swipe, and Ferocious Bite abilities by 15%.
@@ -1527,7 +1528,7 @@ MSC.SetBonusScores = {
     -- Thunderheart Raiment
         -- (2) Reduces the cooldown of your Swiftmend ability by 2 sec.
         -- (4) Increases the healing from your Healing Touch ability by 5%.
-    [678] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=22, ITEM_MOD_SPELL_POWER_SHORT=11}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=66, ITEM_MOD_SPELL_POWER_SHORT=33}} },
+    [678] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=11}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=33}} },
     -- Lightbringer Armor
         -- (2) Increases the mana gained from your Spiritual Attunement ability by 10%.
         -- (4) Increases the damage dealt by your Consecration ability by 10%.
@@ -1539,7 +1540,7 @@ MSC.SetBonusScores = {
     -- Lightbringer Raiment
         -- (2) Increases the critical strike chance of your Holy Light ability by 5%.
         -- (4) Increases the healing from your Flash of Light ability by 5%.
-    [681] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=44, ITEM_MOD_SPELL_POWER_SHORT=22}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=66, ITEM_MOD_SPELL_POWER_SHORT=33}} },
+    [681] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=22}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=33}} },
     -- Skyshatter Harness
         -- (2) Your Earth Shock, Flame Shock, and Frost Shock abilities cost 10% less mana.
         -- (4) Whenever you use Stormstrike, you gain X attack power for X.
@@ -1547,7 +1548,7 @@ MSC.SetBonusScores = {
     -- Skyshatter Raiment
         -- (2) Your Chain Heal ability costs 10% less mana.
         -- (4) Increases the amount healed by your Chain Heal ability by 5%.
-    [683] = { [2]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=44, ITEM_MOD_SPELL_POWER_SHORT=22}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=66, ITEM_MOD_SPELL_POWER_SHORT=33}} },
+    [683] = { [2]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=22}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=33}} },
     -- Skyshatter Regalia
         -- (2) Whenever you have an air totem, an earth totem, a fire totem, and a water totem active at the same time, you gain X mana per 5 sec, X spell critical strike rating, and up to X spell damage.
         -- (4) Increases the damage dealt by your Lightning Bolt ability by 5%.
@@ -1555,7 +1556,7 @@ MSC.SetBonusScores = {
     -- Gladiator's Refuge
         -- (2) +35 Resilience Rating.
         -- (4) The casting time on your Regrowth spell is reduced by 0.2.2 sec.
-    [685] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=35}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=54, ITEM_MOD_SPELL_POWER_SHORT=27}} },
+    [685] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=35}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=27}} },
     -- Gladiator's Wartide
         -- (2) +35 Resilience Rating.
         -- (4) Reduces the cooldown of your Grounding Totem ability by 1.5.1 sec.
@@ -1567,7 +1568,7 @@ MSC.SetBonusScores = {
     -- Gladiator's Redemption
         -- (2) +35 Resilience Rating.
         -- (4) Increases the healing from your Holy Shock spell by X%.
-    [690] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=35}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=54, ITEM_MOD_SPELL_POWER_SHORT=27}} },
+    [690] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=35}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=27}} },
     -- Champion's Redoubt
         -- (2) Increases damage and healing done by magical spells and effects by up to 23.
         -- (3) Reduces the cooldown of your Hammer of Justice by 10 sec.
@@ -1608,7 +1609,7 @@ MSC.SetBonusScores = {
     -- Oathbound's Ornamented Battlegear
         -- (2) +35 Resilience Rating.
         -- (4) Increases the healing from your Holy Shock spell by X%.
-    [2015] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=35}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=50, ITEM_MOD_SPELL_POWER_SHORT=25}} },
+    [2015] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=35}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=25}} },
     -- Oathbound's Scaled Battlegear
         -- (2) +35 Resilience Rating.
         -- (4) Reduces the cooldown of your Hammer of Justice by 10 sec.
@@ -1656,7 +1657,7 @@ MSC.SetBonusScores = {
     -- Oathbound's Kodohide Battlegear
         -- (2) +35 Resilience Rating.
         -- (4) The casting time on your Regrowth spell is reduced by 0.2.2 sec.
-    [2027] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=35}}, [4]={equiv={ITEM_MOD_ATTACK_POWER_SHORT=50, ITEM_MOD_SPELL_POWER_SHORT=25}} },
+    [2027] = { [2]={stats={ITEM_MOD_RESILIENCE_RATING_SHORT=35}}, [4]={equiv={ITEM_MOD_SPELL_HEALING_DONE_SHORT=25}} },
 }
 
 -- =============================================================

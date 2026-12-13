@@ -1,5 +1,8 @@
 <Bindings>
-    <Binding name="SGJ_EQUIP_BEST" header="SHARPIESGEARJUDGE" category="ADDONS">
+    <Binding name="SGJ_TOGGLE_WINDOW" header="SHARPIESGEARJUDGE" category="ADDONS">
+        SGJ_ToggleMainWindow()
+    </Binding>
+    <Binding name="SGJ_EQUIP_BEST" category="ADDONS">
         SGJ_EquipBestUpgrade()
     </Binding>
 </Bindings>

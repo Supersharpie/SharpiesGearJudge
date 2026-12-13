@@ -1,5 +1,58 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.12.0
+
+### ✨ New
+- **Home page.** A new first tab: your name, level and total score on top, and a card from every installed Sharpie's addon below it.
+  - The top is a banner with your portrait in a class-colour ring, your class art and how many upgrades are in your bags.
+  - **What's New** is now a card at the bottom of the Home page instead of a popup after each update. After an update, one line in chat points to it and the window opens on Home. /sgj whatsnew, the minimap menu and the Options page take you there.
+  - Your total score counts up when it changes, the upgrades-in-your-bags line pulses gently, and items listed on the cards show their icon.
+  - Each card has its own colour along the top, an icon by its title, and lights up when you hover it. XP, talent build and Leveling Guide progress show as bars.
+  - **Your Gear:** your profile, total score and the biggest upgrades in your bags with their gain (hover for the item, Shift-click to link), and an **Equip Best Upgrade** button.
+  - **Talent Builds** (Talents 1.5.0): your build, how far along you are, the next talent and points to spend, or a nudge to pick a build.
+  - **Roadmap** (Roadmap 3.6.0): the biggest upgrade per slot from your last Calculate Roadmap, with where it comes from.
+  - **XP Tracker** (XP Bar 1.3.0): XP, rested XP, XP per hour and time to level.
+  - **Sharpie's Leveling Guide:** the chapter, your step, the time left and the next level goal, with buttons to show or hide the guide and open its options.
+  - **Sharpie's Loot Tracker** (1.2.0): this session's time, value, gold per hour and best drop, with a button to open it and a Settings button that lists its settings commands in chat.
+  - **Sharpie's Addons:** every addon in the suite with its version, or "Not installed".
+  - The page updates every 5 seconds while it's open. Players who have opened the window before keep landing on the tab they used last.
+- **Stat Logic: Why panel.** Click a stat to see where its weight comes from: the model's number for your level without your talents, what each of your talents adds or takes away, a hit cap you've reached (and what hit would be worth below it), and the rest. It also shows the weight at the next levels and what the stat is worth on the gear you wear.
+- **Minimap button tooltip.** Hover the button for your profile, total score and how many upgrades are in your bags. With Talents 1.5.0 it also shows talent points to spend and the next talent; with XP Bar 1.3.0, the XP and time to your next level.
+- **Score on Titan Panel and ElvUI.** The button is now a data source, so Titan Panel, Bazooka and ElvUI's LDB DataTexts show your total score and, with upgrades in your bags, a green arrow and how many.
+- **Right-click menu.** Besides the pages, right-clicking the minimap button opens Zone Quests (with Roadmap), What's New, and Sharpie's Leveling Guide and Loot Tracker when they're installed.
+- **Keybind to open the window** (Key Bindings > AddOns > Sharpie's Gear Judge), the same as `/sgj`.
+
+### 🔧 Changes
+- **The Receipt tab is now My Gear.** It no longer repeats the profile, score and bag upgrades the Home page shows, and gets things only it has:
+  - **Caps and Key Stats:** your hit caps (and defense for tanks) as bars, the same numbers as Stat Logic's rings.
+  - **Roadmap targets:** with the Roadmap installed and calculated, each slot shows the Roadmap's best item for it and how much it adds. Hover it for the item and where it drops, click it to open the Roadmap.
+  - Missing enchants as an orange row that flashes their slots in orange. Slots have a thin edge in the item's quality colour, flat score badges, and a soft class-colour stage behind your character. Your total score stays on Home.
+  - Stat Totals rows have a mark in each stat's colour.
+  - **Home:** the Your Gear card shows missing enchants and has a **Details** button that opens My Gear.
+- **Cleaner look.** The red buttons, checkboxes, dropdown boxes and scrollbars in every tab (plugins too) are now flat and use your class colour, like the Roadmap's buttons. Scrollbars are slim and hide when there is nothing to scroll.
+  - The window is less see-through (nameplates no longer show through it), has a soft shadow and a faint glow behind the title, and fades in when it opens.
+  - Tabs show an underline when you hover them.
+  - Your class crest shows faintly at the bottom of the side columns on Weapon Thunderdome, My Gear and Settings.
+  - **Settings > Classic Blizzard Buttons** keeps the game's own buttons instead (needs a /reload).
+- Escape closes the Gear Judge window.
+- The window's tabs keep one order whatever order the plugins load in: the Gear Judge pages, Spell Impact, Roadmap, Talents, Lab, Roster, XP, and Settings always last (it was in the middle).
+- What's New only lists a plugin's changes if you have that plugin.
+
+### 🐛 Fixes
+- **Equip Best Upgrade** no longer picks a weapon you haven't trained yet (such as a gun before you learn Guns), which only gave a "required proficiency" error. The Home page's upgrade count now matches its Your Gear list.
+- **Spell Impact, Compare an Item:** Clear now empties the box (it kept showing the last item you hovered), and the spell list no longer steps further right with each spell.
+- **Moving the window:** it could jump a couple of inches to the side when you started dragging it, mostly after changing its size with the mouse wheel. It now stays under the mouse, and the mouse wheel resizes it from its top-left corner.
+- Set bonuses that only improve healing (such as "Increases your chance of a critical hit with Prayer of Healing by 25%") counted as spell power for damage specs too. They now count as healing, so only healer profiles score them.
+- "Fetching item data..." no longer shows on reagents, quest items and other things that aren't gear.
+- With Baganator, bag arrows are redone after login once item texts have loaded, like the other bags.
+- With Roster, its alt lines now go in with the Gear Judge's own lines, so Daylight UI's Rich tooltip card is laid out once instead of twice (it could flash).
+
+### ⚡ Performance
+- Bag arrows: looting, drinking or any bag change that doesn't change the gear you carry no longer re-scores every owned item for the off-spec arrows.
+- Gear swaps no longer re-read every bag item's tooltip to check whether you can wear it. That's only checked again when you level up or learn something.
+- Off-spec and other-spec checks score your saved gear for that spec once, not again for every bag item and tooltip.
+- Tooltips look up Daylight UI's Rich card once instead of for every line.
+
 ## 🚀 v3.11.4
 
 ### 🔧 Hunter and Warlock (WoW Forever)

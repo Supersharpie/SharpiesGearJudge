@@ -42,6 +42,24 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.12.0 (Talents 1.5.0, Roadmap 3.6.0, Laboratory 3.1.7, XP 1.3.0)
+
+- **Home page:** a new first tab with your gear and the biggest upgrades in your bags, your talent build, Roadmap's best upgrades, XP, your Leveling Guide and Loot Tracker progress, and which of Sharpie's addons you have.
+- **Stat Logic: Why panel:** click a stat to see where its weight comes from (your talents, a hit cap, the model for your level), where it goes as you level, and what it's worth on your gear.
+- **Minimap button:** hover it for your total score, upgrades in your bags, talent points to spend (Talents) and time to level (XP). Titan Panel and ElvUI DataTexts can show the score and upgrades, and the right-click menu also opens Zone Quests and Sharpie's other addons.
+- **Gear Judge window:** Escape closes it, it has its own keybind (Key Bindings > AddOns), and Settings is always the last tab.
+- **My Gear:** the Receipt tab becomes My Gear, with missing enchants, your hit caps as bars and, with the Roadmap, its target item beside each slot. The Home Gear card has a Details button to it.
+- **What's New:** now at the bottom of the Home page instead of a popup; after an update a chat line points to it.
+- **Home page look:** a banner with your portrait and class art, coloured cards with icons, and bars for XP, talent build and guide progress.
+- **Cleaner look:** flat buttons, checkboxes and dropdowns in your class colour and slim scrollbars in every tab, a more solid window with a soft shadow. Settings > Classic Blizzard Buttons brings the old ones back.
+- **Set bonuses:** bonuses that only improve healing no longer count as spell power for damage specs.
+- **Fixes:** Equip Best Upgrade skips weapons you haven't trained yet, Spell Impact's Compare box clears properly, and the window no longer jumps when you drag it.
+- **Roadmap layout:** By slot lists your best upgrades from every dungeon and quest, Chain Upgrade plans a set dungeon by dungeon, and My Set shows it on your character with where to get each item.
+- **Roadmap, WoW Forever:** new Auction House (random-suffix greens), Vendors and Crafted rows, and a Wish List that searches the Auction House for the items you want.
+- **Roster:** a cleaner grid with class colours and full names.
+- **Lab:** Roadmap Picks now loads the set you planned in the Roadmap's My Set tab.
+- **Talents page:** long build descriptions no longer cover the settings.
+
 ### 3.11.4 (Talents 1.4.17, Roadmap 3.5.1)
 
 - **Hunter and Warlock pet changes (WoW Forever):** weights and talent builds updated for the December 8-10 hotfix (pet auto attacks deal 17% less).
@@ -269,16 +287,21 @@ Turn the bag and loot arrows and the loot alerts on or off in **Settings → Int
 - **Fast bag arrows** (on when bag arrows are enabled): quick single-slot scoring, with a full check for set pieces and weapons.
 - **Loot roll arrows** (**off** by default): highlights the best upgrade on group loot popups.
 - **Loot upgrade alerts** (**on** by default): when an item you loot or receive is an upgrade, a small alert shows it with the gain. Click it to equip (out of combat), right-click to close.
+- **Minimap button:** left-click opens the window, right-click lists every page plus Zone Quests, What's New and Sharpie's Leveling Guide or Loot Tracker if installed. Hover it for your profile, total score, upgrades in your bags, talent points to spend and time to level. Titan Panel, Bazooka and ElvUI's LDB DataTexts can show the score and upgrade count. The window also has a keybind (Key Bindings > AddOns > Sharpie's Gear Judge).
 - **Equip Best Upgrade:** a keybind (Key Bindings > AddOns > Sharpie's Gear Judge) or `/sgj equip` puts on the biggest upgrade in your bags, one item per press (out of combat). Bind-on-Equip items show the game's bind confirmation first. Works in a macro, so it can go on a controller button.
 - **Quest reward overlays:** marks the best choice among quest rewards, in the game's quest window and in **DaylightUI**'s NPC window (WoW Forever).
 - **Profession arrows** (always on): recipes that craft an upgrade for you get a green arrow, in Forever's professions window (**DaylightUI**'s too) and in the Classic profession and Enchanting windows (Era, TBC).
 
-### 🧾 The Gear Receipt
+### 🏠 Home Page
 
-Your equipped gear at a glance (`/sgj` → **Receipt**).
+The window's first tab (`/sgj` → **Home**): your name, level and total score, then a card from every installed Sharpie's addon: **Your Gear** (profile, score, missing enchants, the biggest upgrades in your bags, an Equip Best Upgrade button and Details for the My Gear tab), **Talent Builds** (your build's progress and next talent), **Roadmap** (the best upgrade per slot from your last scan and where it drops), **XP Tracker**, **Sharpie's Leveling Guide** (chapter, step and time left), **Sharpie's Loot Tracker** (session value and gold per hour) and a list of Sharpie's addons with their versions.
 
-- **Left:** your profile, total score and alerts ("2 missing enchants", "1 better item in your bags"). Click an alert to flash the slots it refers to.
-- **Middle:** your character with each slot's score beside it. Click a slot for its score breakdown.
+### 🧾 My Gear
+
+Your equipped gear in detail (`/sgj` → **My Gear**, or **Details** on the Home page's Your Gear card).
+
+- **Left:** missing enchants (click to flash their slots), your hit caps (and defense for tanks) as bars and, with the Roadmap, how many slots it has a target for.
+- **Middle:** your character with each slot's score beside it and, with the Roadmap, its best item for the slot and the gain. Click a slot for its score breakdown.
 - **Right:** your weighted stat totals.
 
 ### ⚔️ Weapon Thunderdome (built-in)
@@ -287,7 +310,7 @@ A core `/sgj` tab: compare six weapon setups (two-hander, one-hand + off-hand, d
 
 ### 📐 Stat Logic
 
-Your active profile, your cap rings (hit, defense and the like, picked for your role) and every stat weight. Hover a bar for the explanation and the math behind it.
+Your active profile, your cap rings (hit, defense and the like, picked for your role) and every stat weight. Hover a bar for the math behind it. Click a stat and the **Why** panel shows where its weight comes from: the model's number for your level, what each of your talents adds or takes away, a hit cap you've reached, the weight at your next levels, and what the stat is worth on your gear.
 
 ### 🔬 The Laboratory Plugin
 
@@ -484,7 +507,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.11.4 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.12.0 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

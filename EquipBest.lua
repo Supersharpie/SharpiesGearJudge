@@ -21,6 +21,9 @@ local busyUntil = 0
 
 BINDING_HEADER_SHARPIESGEARJUDGE = "Sharpie's Gear Judge"
 BINDING_NAME_SGJ_EQUIP_BEST = L["Equip Best Upgrade"]
+-- 3.12.0: a key to open and close the main window (the same as /sgj)
+BINDING_NAME_SGJ_TOGGLE_WINDOW = L["Open Gear Judge"]
+function SGJ_ToggleMainWindow() if MSC.ToggleMainMenu then MSC.ToggleMainMenu() end end
 
 -- The upgrade for one bag item, or nil: { link, slot, gain, pct (nil = an empty slot) }
 local function Judge(link, weights, specName, level)
@@ -28,6 +31,8 @@ local function Judge(link, weights, specName, level)
     if not itemName or not equipLoc or equipLoc == "" or equipLoc == "INVTYPE_NON_EQUIP" then return nil end
     if minLevel and minLevel > level then return nil end
     if not MSC.IsItemUsable(link) then return nil end
+    -- 3.12.0: an untrained weapon can't be put on ("You do not have the required proficiency")
+    if MSC.IsWeaponTrained and not MSC.IsWeaponTrained(link) then return nil end
     local slot = MSC.GetComparisonSlot(link, equipLoc, weights, specName)
     if not slot then return nil end
     local newScore, oldScore = MSC:EvaluateUpgrade(link, slot, weights, specName)
@@ -52,6 +57,37 @@ function MSC.FindBestBagUpgrade()
         end
     end
     return best
+end
+
+-- 3.12.0: every upgrade in the bags, biggest first (the Home page's list), or nil while the worn gear hasn't loaded.
+-- Kept until the bags, worn gear, level, talents or scoring settings change, and at most 30 s (an item's Equip:
+-- text can load after the item); not kept while an item's data is still missing.
+local listCache, listStamp
+function MSC.ListBagUpgrades()
+    if not (MSC.WornGearLoaded and MSC.WornGearLoaded()) then return nil end
+    local weights, specName = MSC.GetCurrentWeights()
+    if not weights then return nil end
+    local level = UnitLevel("player") or 0
+    local stamp = table.concat({ MSC.ScoringRevision or 0, MSC.OwnedRevision or 0, level, tostring(specName),
+        math.floor(GetTime() / 30) }, "|")
+    if stamp == listStamp then return listCache end
+    local list, complete = {}, true
+    for bag = 0, (NUM_BAG_SLOTS or 4) do
+        for slot = 1, (GetBagSlots(bag) or 0) do
+            local link = GetBagLink(bag, slot)
+            if link then
+                if not GetItemInfo(link) then
+                    complete = false
+                else
+                    local ok, data = pcall(Judge, link, weights, specName, level)
+                    if ok and data then list[#list + 1] = data end
+                end
+            end
+        end
+    end
+    table.sort(list, function(a, b) return a.gain > b.gain end)
+    if complete then listCache, listStamp = list, stamp end
+    return list
 end
 
 function MSC.EquipBestUpgrade()

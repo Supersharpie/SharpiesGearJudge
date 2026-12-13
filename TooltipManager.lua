@@ -32,7 +32,7 @@ TooltipManager:SetScript("OnEvent", function(self, event)
             -- GetItemInfo returns nil if the item is not locally cached yet.
             -- If we let Evaluator.lua scan it now, it will return 0 stats.
             if not GetItemInfo(link) then
-                
+
                 -- Create a listener to wait for the server to send the item data
                 if not MSC.CacheRetryFrame then
                     MSC.CacheRetryFrame = CreateFrame("Frame")
@@ -63,10 +63,14 @@ TooltipManager:SetScript("OnEvent", function(self, event)
                 MSC.PendingTooltip = tooltip
                 
                 -- Add a loading message and STOP the evaluation to prevent the 0-score bug
+                -- Not gear (reagents, quest items, recipes): still redrawn once loaded, but no
+                -- "Fetching" line on them.
+                local equipLoc = GetItemInfoInstant and select(4, GetItemInfoInstant(link))
+                if equipLoc == "" or equipLoc == "INVTYPE_NON_EQUIP_IGNORE" or equipLoc == "INVTYPE_BAG" then return end
                 tooltip:AddLine(" ")
                 local fetchText = (MSC.L and MSC.L["Fetching item data..."]) or "Fetching item data..."
                 tooltip:AddLine("|cff888888SGJ: " .. fetchText .. "|r")
-                tooltip:Show()
+                if tooltip:IsVisible() then tooltip:Show() end -- never Show a hidden tooltip
                 return 
             end
         end
@@ -174,13 +178,15 @@ end)
 local Rich = {}
 MSC.Rich = Rich
 
+local duiNs -- found once; Rich.On and Mark ran the module lookup for every line
 local function DuiTooltipNs()
+    if duiNs then return duiNs end
     local D = _G.DaylightUI
     if type(D) ~= "table" or type(D.GetModule) ~= "function" then return nil end
     local ok, mod = pcall(D.GetModule, D, "Tooltip")
     local ns = ok and type(mod) == "table" and mod.ns or nil
     if type(ns) == "table" and type(ns.Rich) == "table" and type(ns.Rich.On) == "function"
-        and type(ns.Rich.Piece) == "function" then return ns end
+        and type(ns.Rich.Piece) == "function" then duiNs = ns; return ns end
     return nil
 end
 

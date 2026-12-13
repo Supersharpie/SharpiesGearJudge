@@ -55,6 +55,11 @@ end
 
 -- [[ OPTIMIZATION: CACHE USABILITY ]]
 MSC.UsableCache = {} 
+do -- what you can wear changes with level (mail / plate at 40) and new skills, not with gear or talents
+    local f = CreateFrame("Frame")
+    for _, e in ipairs({ "PLAYER_LEVEL_UP", "SKILL_LINES_CHANGED", "LEARNED_SPELL_IN_TAB" }) do pcall(f.RegisterEvent, f, e) end
+    f:SetScript("OnEvent", function() wipe(MSC.UsableCache) end)
+end
 
 function MSC.IsItemUsable(itemLink)
     if not itemLink then return false end
@@ -130,6 +135,25 @@ function MSC.IsItemUsable(itemLink)
     -- the checks above defaulted to usable and the tooltip scan read nothing)
     if classID and not scanIncomplete then MSC.UsableCache[itemLink] = result end
     return result
+end
+
+-- 3.12.0: weapon subclass -> its weapon skill spell. Forever has no skill lines; a trained weapon skill is a
+-- known spell, the same in every language (the Roster's "grey out untrained weapons" uses the same table).
+local WEAPON_SKILL_SPELL = {
+    [0] = 196, [1] = 197, [2] = 264, [3] = 266, [4] = 198, [5] = 199, [6] = 200, [7] = 201,
+    [8] = 202, [10] = 227, [13] = 15590, [15] = 1180, [16] = 2567, [18] = 5011, [19] = 5009,
+}
+-- False only for a weapon whose skill this character hasn't trained yet (a Warrior's first gun before
+-- the Guns trainer). Anything else, or a client where no weapon skill reads as known, counts as trained.
+function MSC.IsWeaponTrained(itemLink)
+    if not (itemLink and IsPlayerSpell) then return true end
+    local _, _, _, _, _, _, _, _, _, _, _, classID, subClassID = GetItemInfo(itemLink)
+    local id = classID == 2 and WEAPON_SKILL_SPELL[subClassID]
+    if not id or IsPlayerSpell(id) then return true end
+    for _, other in pairs(WEAPON_SKILL_SPELL) do
+        if IsPlayerSpell(other) then return false end -- the API works and this skill is missing
+    end
+    return true
 end
 
 function MSC:IsJewelcrafter()

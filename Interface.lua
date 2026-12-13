@@ -56,7 +56,7 @@ MSC.Theme = {
     Value  = {0.96, 0.64, 0.80},
     Text   = {0.92, 0.92, 0.92},
     Muted  = {0.55, 0.55, 0.58},
-    Window = {0.06, 0.06, 0.08, 0.93},
+    Window = {0.06, 0.06, 0.08, 0.97},
     Panel  = {0.10, 0.10, 0.12, 0.80},
     Edge   = {1, 1, 1, 0.08},
     Section = {
@@ -149,6 +149,8 @@ local function TriggerFullUpdate()
     if MSC.UpdateReceipt then MSC.UpdateReceipt() end
     if MSC.UpdateLogic then MSC.UpdateLogic() end
     if MSC.UpdateMainFooter then MSC.UpdateMainFooter() end
+    if MSC.UpdateLauncherText then MSC.UpdateLauncherText() end
+    if MSC.UpdateHomeView then MSC.UpdateHomeView() end
 end
 
 local function RequestUpdate()
@@ -240,7 +242,7 @@ end
 
 MSC.RegisteredTabs = {
     { id=1, icon="Interface\\Icons\\INV_Sword_04", name=MSC.L["Weapon Thunderdome"], funcName="InitLabView", view="ViewLab", update="UpdateLabCalc" },
-    { id=2, icon="Interface\\Icons\\INV_Misc_Note_02", name=MSC.L["Receipt"], funcName="InitReceiptView", view="ViewReceipt", update="UpdateReceipt" },
+    { id=2, icon="Interface\\Icons\\INV_Misc_Note_02", name=MSC.L["My Gear"], funcName="InitReceiptView", view="ViewReceipt", update="UpdateReceipt" },
     { id=3, icon="Interface\\Icons\\Spell_Holy_MindVision", name=MSC.L["Stat Logic"], funcName="InitLogicView", view="ViewLogic", update="UpdateLogic" },
     { id=4, icon="Interface\\Icons\\INV_Gizmo_02", name=MSC.L["Settings"], funcName="InitSettingsView", view="ViewSettings" }
 }
@@ -291,6 +293,8 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1, arg2)
                     if MSC.DropOffSpecArrowCache then MSC.DropOffSpecArrowCache() end
                     MSC.BagCacheDirty = true
                     QueueItemInfoRefresh()
+                    -- Baganator keeps its own verdicts: redo them too, now the Equip: text is in
+                    if MSC.RequestBaganatorRefresh then pcall(MSC.RequestBaganatorRefresh) end
                 end)
             end
         end
@@ -381,6 +385,23 @@ function MSC.ApplyPanelSkin(frame)
     end
 end
 
+-- [[ CLASS ART IN A SIDE COLUMN ]] (3.12.0)
+-- Your class crest at the bottom of a side column, fading in from above, so the quiet columns aren't bare.
+-- Sits just above the column's shade; the text and buttons stay on top.
+function MSC.AddColumnArt(col, width, peak)
+    local _, class = UnitClass("player")
+    if not class then return end
+    width = width or col:GetWidth() or 200
+    local art = col:CreateTexture(nil, "BACKGROUND", nil, 1)
+    art:SetTexture("Interface\\AddOns\\SharpiesGearJudge\\Textures\\" .. class:sub(1, 1):upper() .. class:sub(2):lower() .. ".tga")
+    art:SetSize(width - 8, width - 8); art:SetPoint("BOTTOM", col, "BOTTOM", 0, 50)
+    peak = peak or 0.22
+    if not (art.SetGradient and CreateColor and pcall(art.SetGradient, art, "VERTICAL", CreateColor(1, 1, 1, peak), CreateColor(1, 1, 1, 0))) then
+        art:SetAlpha(peak * 0.6)
+    end
+    return art
+end
+
 -- =============================================================
 -- 2. VIEW DEFINITIONS
 -- =============================================================
@@ -408,6 +429,7 @@ function MSC.InitLabView(parent)
         t:SetPoint("TOP" .. side, 0, 0); t:SetPoint("BOTTOM" .. side, 0, 0)
     end
     Divider(L, "RIGHT"); Divider(R, "LEFT")
+    MSC.AddColumnArt(L, LAB_LEFT_W); MSC.AddColumnArt(R, LAB_RIGHT_W)
 
     -- ==========================================
     -- LEFT: PROFILE, HOW TO USE, CLEAR
@@ -652,6 +674,32 @@ end
 local RECEIPT_LEFT_W, RECEIPT_RIGHT_W = 200, 220
 local RECEIPT_SLOT, RECEIPT_SLOT_TOP, RECEIPT_SLOT_STEP = 37, -40, 54
 local RECEIPT_STAT_ROWS = 24
+local RECEIPT_ENCHANT_COLOR, RECEIPT_UPGRADE_COLOR = { 1, 0.62, 0.2 }, { 0.3, 1, 0.3 }
+
+-- 3.12.0: a 1px frame of four edge textures `out` pixels outside `owner` (flat slot borders and flash rings)
+local function EdgeRing(owner, layer, sub, out, thick)
+    local edges = {}
+    local o, t = out or 1, thick or 1
+    for i = 1, 4 do edges[i] = owner:CreateTexture(nil, layer, nil, sub) end
+    edges[1]:SetPoint("TOPLEFT", -o, o); edges[1]:SetPoint("TOPRIGHT", o, o); edges[1]:SetHeight(t)
+    edges[2]:SetPoint("BOTTOMLEFT", -o, -o); edges[2]:SetPoint("BOTTOMRIGHT", o, -o); edges[2]:SetHeight(t)
+    edges[3]:SetPoint("TOPLEFT", -o, o); edges[3]:SetPoint("BOTTOMLEFT", -o, -o); edges[3]:SetWidth(t)
+    edges[4]:SetPoint("TOPRIGHT", o, o); edges[4]:SetPoint("BOTTOMRIGHT", o, -o); edges[4]:SetWidth(t)
+    return edges
+end
+local function PaintRing(edges, r, g, b, a)
+    for _, e in ipairs(edges) do e:SetColorTexture(r, g, b, a or 1) end
+end
+-- A slot's edge: the item's quality colour, a faint line when empty, the accent while hovered
+local function PaintSlotEdge(btn)
+    if not btn.Edges then return end
+    if btn.hovered then local a = MSC.Theme.Accent; PaintRing(btn.Edges, a[1], a[2], a[3], 1); return end
+    local q = btn.quality
+    local qc = q and q > 1 and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q]
+    if qc then PaintRing(btn.Edges, qc.r, qc.g, qc.b, 0.85)
+    elseif btn.link then PaintRing(btn.Edges, 1, 1, 1, 0.25)
+    else PaintRing(btn.Edges, 1, 1, 1, 0.10) end
+end
 
 -- col: L/R = columns beside the model (row 1 at top), W = weapon row under the feet
 local RECEIPT_SLOTS = {
@@ -678,6 +726,9 @@ local RECEIPT_SLOTS = {
 local function FlashReceiptSlots(kind)
     for _, btn in ipairs(MSC.ReceiptSlots) do
         if (kind == "Enchant" and btn.MissingEnchant) or (kind == "Upgrade" and btn.BagUpgrade) then
+            -- 3.12.0: the flash is a flat ring in the alert's own colour (orange enchant, green upgrade)
+            local c = (kind == "Enchant") and RECEIPT_ENCHANT_COLOR or RECEIPT_UPGRADE_COLOR
+            if btn.GlowEdges then for _, e in ipairs(btn.GlowEdges) do e:SetColorTexture(c[1], c[2], c[3], 1) end end
             btn.Flash:Stop(); btn.Glow:Show(); btn.Flash:Play()
         end
     end
@@ -704,55 +755,91 @@ function MSC.InitReceiptView(parent)
         t:SetPoint("TOP" .. side, 0, 0); t:SetPoint("BOTTOM" .. side, 0, 0)
     end
     Divider(f.LeftCol, "RIGHT"); Divider(f.RightCol, "LEFT")
+    MSC.AddColumnArt(f.LeftCol, RECEIPT_LEFT_W); MSC.AddColumnArt(f.RightCol, RECEIPT_RIGHT_W)
 
     -- ==========================================
-    -- LEFT: PROFILE, TOTAL SCORE, ALERTS
+    -- LEFT: MISSING ENCHANTS, CAPS, ROADMAP
     -- ==========================================
+    -- 3.12.0 My Gear: the profile, total score and bag upgrades are on the Home page now; this column holds what
+    -- only this page shows. The sections stack in MSC.UpdateReceipt, since each one's height changes.
     local L = f.LeftCol
     local innerW = RECEIPT_LEFT_W - 28
+    f.InnerW = innerW
 
     local header = L:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    header:SetPoint("TOPLEFT", 14, -12); header:SetText(MSC.L["Your Gear"]); MSC.StyleHeading(header, "Gold", innerW)
-
-    local profLbl = L:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    profLbl:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 0, -14); profLbl:SetText(MSC.L["Profile"]); profLbl:SetTextColor(0.6, 0.6, 0.6)
-    f.Info = L:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    f.Info:SetPoint("TOPLEFT", profLbl, "BOTTOMLEFT", 0, -3); f.Info:SetWidth(innerW); f.Info:SetJustifyH("LEFT")
-
-    local scoreLbl = L:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    scoreLbl:SetPoint("TOPLEFT", f.Info, "BOTTOMLEFT", 0, -14); scoreLbl:SetText(MSC.L["Total Score"]); scoreLbl:SetTextColor(0.6, 0.6, 0.6)
-    f.Score = L:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
-    f.Score:SetPoint("TOPLEFT", scoreLbl, "BOTTOMLEFT", 0, -4)
-    f.Score:SetFont("Fonts\\FRIZQT__.TTF", 26, "OUTLINE"); f.Score:SetTextColor(0, 1, 0)
+    header:SetPoint("TOPLEFT", 14, -12); header:SetText(MSC.L["My Gear"]); MSC.StyleHeading(header, "Gold", innerW)
 
     local alertHdr = L:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    alertHdr:SetPoint("TOPLEFT", f.Score, "BOTTOMLEFT", 0, -22); alertHdr:SetText(MSC.L["Alerts"]); MSC.StyleHeading(alertHdr, "Red", innerW)
+    alertHdr:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 0, -18); alertHdr:SetText(MSC.L["Alerts"]); MSC.StyleHeading(alertHdr, "Red", innerW)
 
+    -- a flat row with a bar in its colour on the left; click flashes the slots it is about
     local function AlertLine(anchor, icon, kind)
+        local c = (kind == "Enchant") and RECEIPT_ENCHANT_COLOR or RECEIPT_UPGRADE_COLOR
         local b = CreateFrame("Button", nil, L)
-        b:SetSize(innerW, 18); b:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, anchor == alertHdr and -11 or -6)
-        b.Icon = b:CreateTexture(nil, "ARTWORK"); b.Icon:SetSize(16, 16); b.Icon:SetPoint("LEFT"); b.Icon:SetTexture(icon)
-        b.Text = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); b.Text:SetPoint("LEFT", b.Icon, "RIGHT", 4, 0); b.Text:SetTextColor(1, 0.65, 0.2)
+        b:SetSize(innerW, 24); b:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -11)
+        b.Bg = b:CreateTexture(nil, "BACKGROUND"); b.Bg:SetAllPoints(); b.Bg:SetColorTexture(c[1], c[2], c[3], 0.08)
+        b.Bar = b:CreateTexture(nil, "ARTWORK"); b.Bar:SetWidth(2); b.Bar:SetPoint("TOPLEFT"); b.Bar:SetPoint("BOTTOMLEFT"); b.Bar:SetColorTexture(c[1], c[2], c[3], 0.9)
+        b.Icon = b:CreateTexture(nil, "ARTWORK"); b.Icon:SetSize(16, 16); b.Icon:SetPoint("LEFT", 8, 0); b.Icon:SetTexture(icon)
+        b.Text = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); b.Text:SetPoint("LEFT", b.Icon, "RIGHT", 6, 0)
+        b.Text:SetPoint("RIGHT", -6, 0); b.Text:SetJustifyH("LEFT"); b.Text:SetWordWrap(false); b.Text:SetTextColor(c[1], c[2], c[3])
         b:SetScript("OnClick", function() FlashReceiptSlots(kind) end)
-        b:SetScript("OnEnter", function(self) self.Text:SetTextColor(1, 0.85, 0.4) end)
-        b:SetScript("OnLeave", function(self) self.Text:SetTextColor(1, 0.65, 0.2) end)
+        b:SetScript("OnEnter", function(self) self.Bg:SetColorTexture(c[1], c[2], c[3], 0.18); self.Text:SetTextColor(1, 1, 1) end)
+        b:SetScript("OnLeave", function(self) self.Bg:SetColorTexture(c[1], c[2], c[3], 0.08); self.Text:SetTextColor(c[1], c[2], c[3]) end)
         return b
     end
     f.EnchantAlert = AlertLine(alertHdr, "Interface\\DialogFrame\\UI-Dialog-Icon-AlertOther", "Enchant")
-    f.UpgradeAlert = AlertLine(f.EnchantAlert, "Interface\\DialogFrame\\UI-Dialog-Icon-AlertNew", "Upgrade")
 
     f.NoAlerts = L:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    f.NoAlerts:SetPoint("TOPLEFT", alertHdr, "BOTTOMLEFT", 0, -11); f.NoAlerts:SetText(MSC.L["No alerts"]); f.NoAlerts:SetTextColor(0.6, 0.6, 0.6)
+    f.NoAlerts:SetPoint("TOPLEFT", alertHdr, "BOTTOMLEFT", 0, -11); f.NoAlerts:SetText(MSC.L["No alerts"]); f.NoAlerts:SetTextColor(unpack(MSC.Theme.Muted))
 
     f.AlertHint = L:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    f.AlertHint:SetPoint("TOPLEFT", f.UpgradeAlert, "BOTTOMLEFT", 0, -8); f.AlertHint:SetWidth(innerW); f.AlertHint:SetJustifyH("LEFT")
-    f.AlertHint:SetText(MSC.L["Click an alert to highlight its slots."]); f.AlertHint:SetTextColor(0.5, 0.5, 0.5)
+    f.AlertHint:SetPoint("TOPLEFT", f.EnchantAlert, "BOTTOMLEFT", 0, -8); f.AlertHint:SetWidth(innerW); f.AlertHint:SetJustifyH("LEFT")
+    f.AlertHint:SetText(MSC.L["Click an alert to highlight its slots."]); f.AlertHint:SetTextColor(unpack(MSC.Theme.Muted))
+
+    -- Caps: the same caps as Stat Logic's rings (hit, spell hit, defense ...), as bars
+    f.CapHdr = L:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    f.CapHdr:SetText(MSC.L["Caps and Key Stats"]); MSC.StyleHeading(f.CapHdr, "Teal", innerW)
+    f.NoCaps = L:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    f.NoCaps:SetPoint("TOPLEFT", f.CapHdr, "BOTTOMLEFT", 0, -11); f.NoCaps:SetWidth(innerW); f.NoCaps:SetJustifyH("LEFT")
+    f.NoCaps:SetText(MSC.L["No caps to track for this profile."]); f.NoCaps:SetTextColor(unpack(MSC.Theme.Muted))
+    f.CapRows = {}
+    for i = 1, 6 do
+        local row = CreateFrame("Frame", nil, L); row:SetSize(innerW, 30); row:EnableMouse(true)
+        row.Label = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.Label:SetPoint("TOPLEFT", 0, 0); row.Label:SetTextColor(unpack(MSC.Theme.Text))
+        row.Value = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.Value:SetPoint("TOPRIGHT", 0, 0); row.Value:SetTextColor(unpack(MSC.Theme.Value))
+        row.Track = row:CreateTexture(nil, "BACKGROUND"); row.Track:SetHeight(6); row.Track:SetPoint("BOTTOMLEFT", 0, 4); row.Track:SetPoint("BOTTOMRIGHT", 0, 4)
+        row.Track:SetColorTexture(1, 1, 1, 0.07)
+        row.Fill = row:CreateTexture(nil, "ARTWORK"); row.Fill:SetHeight(6); row.Fill:SetPoint("LEFT", row.Track, "LEFT", 0, 0)
+        row:SetScript("OnEnter", function(self)
+            local ring = self.ring
+            if not ring then return end
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(MSC.L[ring.l] or ring.l, 1, 1, 1)
+            if ring.rawCap and ring.rawCap > 0 and ring.rawVal then
+                GameTooltip:AddDoubleLine(MSC.L["Rating:"], string_format("%d / %d", ring.rawVal, ring.rawCap), 1, 0.82, 0, 1, 1, 1)
+            end
+            GameTooltip:Show()
+        end)
+        row:SetScript("OnLeave", GameTooltip_Hide)
+        row:Hide()
+        f.CapRows[i] = row
+    end
+
+    -- Roadmap (when it's installed): how many slots have a target, and a button to it. Each slot shows its own target.
+    f.RmHdr = L:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    f.RmHdr:SetText("Roadmap"); MSC.StyleHeading(f.RmHdr, "Green", innerW)
+    f.RmText = L:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    f.RmText:SetPoint("TOPLEFT", f.RmHdr, "BOTTOMLEFT", 0, -11); f.RmText:SetWidth(innerW); f.RmText:SetJustifyH("LEFT")
+    f.RmBtn = CreateFrame("Button", nil, L, "UIPanelButtonTemplate")
+    f.RmBtn:SetSize(innerW, 22); f.RmBtn:SetPoint("TOPLEFT", f.RmText, "BOTTOMLEFT", 0, -8); f.RmBtn:SetText("Roadmap")
+    f.RmBtn:SetScript("OnClick", function() if MSC.OpenMainWindow then MSC.OpenMainWindow("ViewRoadmap") end end)
+    f.RmHdr:Hide(); f.RmText:Hide(); f.RmBtn:Hide()
 
     -- ==========================================
     -- CENTRE: CHARACTER MODEL AND SLOTS
     -- ==========================================
     local C = f.Center
-    local SIDE_W = RECEIPT_SLOT + 2 + 40 + 2 + 16 -- slot, score badge, alert icon
+    local SIDE_W = RECEIPT_SLOT + 3 + 50 -- slot, then the score badge over the Roadmap target (3.12.0)
 
     -- Mouse-wheel zoom: some clients' DressUpModel has no Get/SetPortraitZoom (a wheel turn
     -- errored in the Roadmap's copy of this); then the camera distance is scaled instead.
@@ -769,10 +856,63 @@ function MSC.InitReceiptView(parent)
         if m.SetPortraitZoom then m:SetPortraitZoom(0) end
         if m.SetCamDistanceScale then m.sgjZoom = 1; m:SetCamDistanceScale(1) end
     end
+    -- 3.12.0: a stage behind the model: a soft glow of your class colour rising from the floor, and a floor line
+    do
+        local a = MSC.Theme.Accent
+        local stage = C:CreateTexture(nil, "BACKGROUND", nil, 1)
+        stage:SetPoint("TOPLEFT", C, "TOPLEFT", SIDE_W + 8, -30); stage:SetPoint("BOTTOMRIGHT", C, "BOTTOMRIGHT", -(SIDE_W + 8), 106)
+        stage:SetColorTexture(0, 0, 0, 0) -- only an anchor: the glow is drawn in bands below
+        -- the glow fades out to both sides and upward: horizontal bands, each two halves fading to the edges,
+        -- strongest at the floor (a single texture can only fade one way, which left a hard-edged box)
+        -- nested layers that all start at the floor, so no band edges overlap into lines
+        local BANDS, PEAK = 14, 0.20
+        local bands = {}
+        for k = 1, BANDS do
+            local alpha = PEAK / BANDS
+            for side = 1, 2 do
+                local t = C:CreateTexture(nil, "BACKGROUND", nil, 1)
+                t:SetColorTexture(1, 1, 1, 1)
+                local from, to = side == 1 and 0 or alpha, side == 1 and alpha or 0
+                if not (t.SetGradient and CreateColor and pcall(t.SetGradient, t, "HORIZONTAL", CreateColor(a[1], a[2], a[3], from), CreateColor(a[1], a[2], a[3], to))) then
+                    t:SetColorTexture(a[1], a[2], a[3], alpha * 0.4)
+                end
+                bands[#bands + 1] = { t = t, k = k, side = side }
+            end
+        end
+        local function LayoutBands()
+            local h = stage:GetHeight()
+            if not h or h <= 0 then return end
+            for _, b in ipairs(bands) do
+                b.t:ClearAllPoints()
+                b.t:SetHeight(math_floor(h * (b.k / BANDS) ^ 1.6 + 0.5)) -- most layers short: brightest at the floor
+                if b.side == 1 then
+                    b.t:SetPoint("BOTTOMLEFT", stage, "BOTTOMLEFT", 0, 0); b.t:SetPoint("BOTTOMRIGHT", stage, "BOTTOM", 0, 0)
+                else
+                    b.t:SetPoint("BOTTOMLEFT", stage, "BOTTOM", 0, 0); b.t:SetPoint("BOTTOMRIGHT", stage, "BOTTOMRIGHT", 0, 0)
+                end
+            end
+        end
+        C:HookScript("OnSizeChanged", LayoutBands); C:HookScript("OnShow", LayoutBands)
+        if C_Timer then C_Timer.After(0, LayoutBands) end
+        local floor = C:CreateTexture(nil, "BORDER")
+        floor:SetHeight(1); floor:SetPoint("BOTTOMLEFT", stage, "BOTTOMLEFT", 0, 0); floor:SetPoint("BOTTOMRIGHT", stage, "BOTTOMRIGHT", 0, 0)
+        floor:SetColorTexture(1, 1, 1, 1)
+        if not (floor.SetGradient and CreateColor and pcall(floor.SetGradient, floor, "HORIZONTAL", CreateColor(a[1], a[2], a[3], 0), CreateColor(a[1], a[2], a[3], 0.6))) then
+            floor:SetColorTexture(a[1], a[2], a[3], 0.3)
+        end
+        -- the line fades out at both ends: a second half mirrored
+        floor:ClearAllPoints(); floor:SetPoint("BOTTOMLEFT", stage, "BOTTOMLEFT", 0, 0); floor:SetPoint("BOTTOMRIGHT", stage, "BOTTOM", 0, 0)
+        local floor2 = C:CreateTexture(nil, "BORDER")
+        floor2:SetHeight(1); floor2:SetPoint("BOTTOMLEFT", stage, "BOTTOM", 0, 0); floor2:SetPoint("BOTTOMRIGHT", stage, "BOTTOMRIGHT", 0, 0)
+        floor2:SetColorTexture(1, 1, 1, 1)
+        if not (floor2.SetGradient and CreateColor and pcall(floor2.SetGradient, floor2, "HORIZONTAL", CreateColor(a[1], a[2], a[3], 0.6), CreateColor(a[1], a[2], a[3], 0))) then
+            floor2:SetColorTexture(a[1], a[2], a[3], 0.3)
+        end
+    end
     pcall(function()
         f.Model = CreateFrame("DressUpModel", nil, C, "ModelWithControlsTemplate")
         f.Model:SetPoint("TOPLEFT", C, "TOPLEFT", SIDE_W + 8, -30)
-        f.Model:SetPoint("BOTTOMRIGHT", C, "BOTTOMRIGHT", -(SIDE_W + 8), 90)
+        f.Model:SetPoint("BOTTOMRIGHT", C, "BOTTOMRIGHT", -(SIDE_W + 8), 106)
         f.Model:SetUnit("player")
         f.Model:SetScript("OnMouseWheel", ZoomModel)
         f.Model:SetScript("OnMouseDown", function(self, button)
@@ -786,9 +926,18 @@ function MSC.InitReceiptView(parent)
 
     local title = C:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     title:SetPoint("TOP", 0, -12); title:SetText(MSC.L["Equipped"]); MSC.StyleHeading(title, "Gold")
+    do -- 3.12.0: a short centred line under the title, fading out at both ends
+        local a = MSC.Theme.Accent
+        for side = 1, 2 do
+            local t = C:CreateTexture(nil, "ARTWORK"); t:SetHeight(1); t:SetWidth(70); t:SetColorTexture(1, 1, 1, 1)
+            t:SetPoint(side == 1 and "TOPRIGHT" or "TOPLEFT", title, "BOTTOM", 0, -4)
+            local from, to = side == 1 and 0 or 0.6, side == 1 and 0.6 or 0
+            if not (t.SetGradient and CreateColor and pcall(t.SetGradient, t, "HORIZONTAL", CreateColor(a[1], a[2], a[3], from), CreateColor(a[1], a[2], a[3], to))) then t:SetColorTexture(a[1], a[2], a[3], 0.3) end
+        end
+    end
 
     local hint = C:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    hint:SetPoint("BOTTOM", 0, 10); hint:SetText(MSC.L["Click a slot for its score breakdown"]); hint:SetTextColor(0.5, 0.5, 0.5)
+    hint:SetPoint("BOTTOM", 0, 5); hint:SetText(MSC.L["Click a slot for its score breakdown"]); hint:SetTextColor(unpack(MSC.Theme.Muted))
 
     local _, playerClass = UnitClass("player")
     local relicClass = (playerClass == "PALADIN" or playerClass == "SHAMAN" or playerClass == "DRUID")
@@ -799,34 +948,72 @@ function MSC.InitReceiptView(parent)
         local y = RECEIPT_SLOT_TOP - (s.row - 1) * RECEIPT_SLOT_STEP
         if s.col == "L" then btn:SetPoint("TOPLEFT", C, "TOPLEFT", 8, y)
         elseif s.col == "R" then btn:SetPoint("TOPRIGHT", C, "TOPRIGHT", -8, y)
-        else btn:SetPoint("BOTTOM", C, "BOTTOM", (s.row - 2) * 70, 50) end
+        else btn:SetPoint("BOTTOM", C, "BOTTOM", (s.row - 2) * 70, 62) end
 
         local tex = (s.id == 18 and relicClass) and "Relic" or s.tex
         btn.EmptyTexture = "Interface\\Paperdoll\\UI-PaperDoll-Slot-" .. tex
 
         -- Score badge: right of the slot on the left column, left of it on the right column, under it for weapons
-        btn.ScoreFrame = CreateFrame("Frame", nil, btn, "BackdropTemplate"); btn.ScoreFrame:SetSize(40, 20)
+        btn.ScoreFrame = CreateFrame("Frame", nil, btn, "BackdropTemplate"); btn.ScoreFrame:SetSize(40, 18)
         MSC.ApplyPanelSkin(btn.ScoreFrame)
-        btn.ScoreText = btn.ScoreFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); btn.ScoreText:SetPoint("CENTER"); btn.ScoreText:SetTextColor(1, 0.9, 0)
-        btn.Alert = btn:CreateTexture(nil, "OVERLAY"); btn.Alert:SetSize(16, 16); btn.Alert:Hide()
+        btn.ScoreText = btn.ScoreFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); btn.ScoreText:SetPoint("CENTER"); btn.ScoreText:SetTextColor(unpack(MSC.Theme.Value))
+        -- 3.12.0: flat slot: a dark backing, a 1px edge in the item's quality colour (accent while hovered), a soft hover light
+        btn.Back = btn:CreateTexture(nil, "BACKGROUND", nil, -2); btn.Back:SetPoint("TOPLEFT", -1, 1); btn.Back:SetPoint("BOTTOMRIGHT", 1, -1)
+        btn.Back:SetColorTexture(0, 0, 0, 0.55)
+        btn.Edges = EdgeRing(btn, "OVERLAY", 1, 1, 1)
+        local hl = btn:CreateTexture(nil, "HIGHLIGHT"); hl:SetAllPoints(); hl:SetColorTexture(1, 1, 1, 0.12)
+        PaintSlotEdge(btn)
+        -- 3.12.0: the alert mark sits on the slot's corner; the badge is at the top beside the slot, and under it the
+        -- Roadmap's target for the slot (its icon and gain) when the Roadmap is installed and has one
+        btn.Col = s.col
+        btn.AlertHolder = CreateFrame("Frame", nil, btn); btn.AlertHolder:SetAllPoints(); btn.AlertHolder:SetFrameLevel(btn:GetFrameLevel() + 4)
+        btn.Alert = btn.AlertHolder:CreateTexture(nil, "OVERLAY"); btn.Alert:SetSize(16, 16); btn.Alert:Hide()
+        btn.Target = CreateFrame("Button", nil, btn); btn.Target:SetSize(50, 16); btn.Target:Hide()
+        btn.Target.Icon = btn.Target:CreateTexture(nil, "ARTWORK"); btn.Target.Icon:SetSize(16, 16); btn.Target.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+        btn.Target.Text = btn.Target:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); btn.Target.Text:SetTextColor(0.3, 1, 0.3)
+        local tgtHl = btn.Target:CreateTexture(nil, "HIGHLIGHT"); tgtHl:SetAllPoints(btn.Target.Icon); tgtHl:SetColorTexture(1, 1, 1, 0.2)
         if s.col == "L" then
-            btn.ScoreFrame:SetPoint("LEFT", btn, "RIGHT", 2, 0); btn.Alert:SetPoint("LEFT", btn.ScoreFrame, "RIGHT", 2, 0)
+            btn.ScoreFrame:SetPoint("TOPLEFT", btn, "TOPRIGHT", 3, 0); btn.Target:SetPoint("TOPLEFT", btn.ScoreFrame, "BOTTOMLEFT", 0, -2)
+            btn.Target.Icon:SetPoint("LEFT"); btn.Target.Text:SetPoint("LEFT", btn.Target.Icon, "RIGHT", 3, 0)
+            btn.Alert:SetPoint("CENTER", btn, "TOPLEFT", 2, -2)
         elseif s.col == "R" then
-            btn.ScoreFrame:SetPoint("RIGHT", btn, "LEFT", -2, 0); btn.Alert:SetPoint("RIGHT", btn.ScoreFrame, "LEFT", -2, 0)
+            btn.ScoreFrame:SetPoint("TOPRIGHT", btn, "TOPLEFT", -3, 0); btn.Target:SetPoint("TOPRIGHT", btn.ScoreFrame, "BOTTOMRIGHT", 0, -2)
+            btn.Target.Icon:SetPoint("RIGHT"); btn.Target.Text:SetPoint("RIGHT", btn.Target.Icon, "LEFT", -3, 0)
+            btn.Alert:SetPoint("CENTER", btn, "TOPRIGHT", -2, -2)
         else
-            btn.ScoreFrame:SetPoint("TOP", btn, "BOTTOM", 0, -2); btn.Alert:SetPoint("TOPRIGHT", btn, "TOPRIGHT", 6, 6)
+            btn.ScoreFrame:SetPoint("TOP", btn, "BOTTOM", 0, -2); btn.Target:SetPoint("TOP", btn.ScoreFrame, "BOTTOM", 0, -2)
+            btn.Target.Icon:SetPoint("LEFT"); btn.Target.Text:SetPoint("LEFT", btn.Target.Icon, "RIGHT", 3, 0)
+            btn.Alert:SetPoint("CENTER", btn, "TOPRIGHT", -2, -2)
         end
+        btn.Target:SetScript("OnEnter", function(self)
+            local e = self.entry
+            if not e then return end
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetHyperlink(e.link)
+            GameTooltip:AddLine(" ")
+            GameTooltip:AddDoubleLine(MSC.L["Roadmap target"], string_format("+%.1f", e.gain or 0), 0.45, 0.88, 0.45, 0.3, 1, 0.3)
+            if e.src and e.src ~= "" then GameTooltip:AddLine(e.src, 0.8, 0.8, 0.8, true) end
+            GameTooltip:AddLine(MSC.L["Click to open the Roadmap."], 0.5, 0.5, 0.5)
+            GameTooltip:Show()
+        end)
+        btn.Target:SetScript("OnLeave", GameTooltip_Hide)
+        btn.Target:SetScript("OnClick", function(self)
+            if self.entry and IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink then ChatEdit_InsertLink(self.entry.link); return end
+            if MSC.OpenMainWindow then MSC.OpenMainWindow("ViewRoadmap") end
+        end)
 
         -- Highlight used when an alert line is clicked
-        btn.Glow = btn:CreateTexture(nil, "OVERLAY", nil, 2)
-        btn.Glow:SetSize(RECEIPT_SLOT * 1.8, RECEIPT_SLOT * 1.8); btn.Glow:SetPoint("CENTER")
-        btn.Glow:SetTexture("Interface\\Buttons\\UI-ActionButton-Border"); btn.Glow:SetBlendMode("ADD"); btn.Glow:SetVertexColor(1, 0.7, 0.1); btn.Glow:Hide()
+        -- 3.12.0: a flat 2px ring just outside the slot, coloured by the alert (FlashReceiptSlots)
+        btn.Glow = CreateFrame("Frame", nil, btn); btn.Glow:SetAllPoints(); btn.Glow:SetFrameLevel(btn:GetFrameLevel() + 3)
+        btn.GlowEdges = EdgeRing(btn.Glow, "OVERLAY", 2, 3, 2)
+        btn.Glow:Hide()
         btn.Flash = btn.Glow:CreateAnimationGroup()
         local fa = btn.Flash:CreateAnimation("Alpha"); fa:SetFromAlpha(1); fa:SetToAlpha(0.15); fa:SetDuration(0.35); fa:SetSmoothing("IN_OUT")
         btn.Flash:SetLooping("BOUNCE")
         btn.Flash:SetScript("OnLoop", function(self) self.loops = (self.loops or 0) + 1; if self.loops >= 6 then self.loops = 0; self:Stop(); btn.Glow:Hide() end end)
 
         btn:SetScript("OnEnter", function(self)
+            self.hovered = true; PaintSlotEdge(self)
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             if self.link then GameTooltip:SetHyperlink(self.link) else GameTooltip:SetText(label, 1, 1, 1) end
             if self.MissingEnchant or self.BagUpgrade then GameTooltip:AddLine(" ") end
@@ -834,7 +1021,7 @@ function MSC.InitReceiptView(parent)
             if self.BagUpgrade then GameTooltip:AddLine(MSC.L["Better item in bags!"], 1, 0, 0) end
             GameTooltip:Show()
         end)
-        btn:SetScript("OnLeave", GameTooltip_Hide)
+        btn:SetScript("OnLeave", function(self) self.hovered = nil; PaintSlotEdge(self); GameTooltip_Hide() end)
 
         btn:RegisterForClicks("AnyUp")
         btn:SetScript("OnClick", function(self) if self.link then MSC:ShowScoreBreakdown(self.link, self.SlotID) end end)
@@ -849,7 +1036,7 @@ function MSC.InitReceiptView(parent)
     local statHdr = R:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     statHdr:SetPoint("TOPLEFT", 14, -12); statHdr:SetText(MSC.L["Stat Totals"]); MSC.StyleHeading(statHdr, "Blue", RECEIPT_RIGHT_W - 28)
     local statSub = R:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    statSub:SetPoint("TOPLEFT", statHdr, "BOTTOMLEFT", 0, -9); statSub:SetText(MSC.L["Weighted stats from all your gear"]); statSub:SetTextColor(0.6, 0.6, 0.6)
+    statSub:SetPoint("TOPLEFT", statHdr, "BOTTOMLEFT", 0, -9); statSub:SetText(MSC.L["Weighted stats from all your gear"]); statSub:SetTextColor(unpack(MSC.Theme.Muted))
 
     MSC.SummaryRows = {}
     local rowW = RECEIPT_RIGHT_W - 28
@@ -858,8 +1045,11 @@ function MSC.InitReceiptView(parent)
         row:SetPoint("TOPLEFT", statSub, "BOTTOMLEFT", 0, -10 - (i - 1) * 20)
         local line = row:CreateTexture(nil, "BACKGROUND"); line:SetColorTexture(1, 1, 1, 0.05); line:SetHeight(1)
         line:SetPoint("BOTTOMLEFT"); line:SetPoint("BOTTOMRIGHT")
+        -- 3.12.0: every other row faintly shaded, and a short bar in the stat's own colour on the left
+        if i % 2 == 0 then local z = row:CreateTexture(nil, "BACKGROUND", nil, -1); z:SetAllPoints(); z:SetColorTexture(1, 1, 1, 0.025) end
+        row.Tick = row:CreateTexture(nil, "ARTWORK"); row.Tick:SetSize(2, 10); row.Tick:SetPoint("LEFT", 0, 0)
         row.Value = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.Value:SetPoint("RIGHT", 0, 0); row.Value:SetJustifyH("RIGHT"); row.Value:SetTextColor(unpack(MSC.Theme.Value))
-        row.Label = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); row.Label:SetPoint("LEFT", 0, 0)
+        row.Label = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); row.Label:SetPoint("LEFT", 7, 0)
         row.Label:SetPoint("RIGHT", row.Value, "LEFT", -6, 0); row.Label:SetJustifyH("LEFT"); row.Label:SetWordWrap(false); row.Label:SetTextColor(unpack(MSC.Theme.Text))
         table_insert(MSC.SummaryRows, row)
     end
@@ -867,6 +1057,35 @@ function MSC.InitReceiptView(parent)
     f:SetScript("OnShow", function() if f.Model then f.Model:SetUnit("player") end; MSC.UpdateReceipt() end)
     MSC.ViewReceipt = f
 end
+
+-- A worn item in a slot that takes an enchant, with none on it (My Gear's alert and the Home page's Gear card)
+local ENCHANT_SLOTS = { [1] = true, [3] = true, [5] = true, [7] = true, [8] = true, [9] = true, [10] = true, [15] = true, [16] = true, [17] = true }
+function MSC.IsMissingEnchant(slotID, link)
+    if not (link and ENCHANT_SLOTS[slotID]) then return false end
+    local _, _, _, _, _, _, _, _, equipLoc = GetItemInfo(link)
+    if equipLoc == "INVTYPE_HOLDABLE" or equipLoc == "INVTYPE_TABARD" or equipLoc == "INVTYPE_BODY" then return false end
+    local _, enchantID = link:match("item:(%d+):(%d+)")
+    return (tonumber(enchantID) or 0) == 0
+end
+function MSC.CountMissingEnchants()
+    local n = 0
+    for slotID in pairs(ENCHANT_SLOTS) do
+        if MSC.IsMissingEnchant(slotID, GetInventoryItemLink("player", slotID)) then n = n + 1 end
+    end
+    return n
+end
+
+-- The Roadmap's best target for a slot (when it's installed and calculated), or nil
+-- (skip lists an item already shown on the paired ring/trinket slot, so one item isn't counted twice)
+local function RoadmapTarget(slotID, skip)
+    local RM = MSC.Roadmap
+    if not (RM and RM.AllResults) or (RM.IgnoredSlots and RM.IgnoredSlots[slotID]) then return nil end
+    for _, e in ipairs(RM.AllResults[slotID] or {}) do
+        if e.link and (e.gain or 0) > 0 and not (skip and skip == e.link) then return e end
+    end
+    return nil
+end
+local PAIRED_SLOT = { [11] = 12, [12] = 11, [13] = 14, [14] = 13 }
 
 function MSC.UpdateReceipt()
     -- [[ LAZY LOADING OPTIMIZATION ]]
@@ -880,7 +1099,6 @@ function MSC.UpdateReceipt()
     if not weights then return end
 
     local displayName = MSC.ProfileName(specName) or specName
-    MSC.ViewReceipt.Info:SetText(displayName)
     
     local gearTable = {}
     for i=1, 18 do 
@@ -889,7 +1107,6 @@ function MSC.UpdateReceipt()
     end
     local totalScore, combinedStats = MSC:GetTotalCharacterScore(gearTable, weights, specName)
     combinedStats = combinedStats or {}
-    MSC.ViewReceipt.Score:SetText(string_format("%.1f", totalScore))
     
     if MSC.BagCacheDirty then
         MSC.BagCache = {}
@@ -910,10 +1127,37 @@ function MSC.UpdateReceipt()
 
     local useFast = (not SGJ_Settings or SGJ_Settings.FastBagArrows ~= false)
     local enchantCount, upgradeCount = 0, 0
+    local rmCount, rmGain = 0, 0
+    local shownTargets = {}
 
     for _, btn in ipairs(MSC.ReceiptSlots) do
         local link = GetInventoryItemLink(unit, btn.SlotID)
         btn.link = link; btn.Alert:Hide(); btn.MissingEnchant = nil; btn.BagUpgrade = nil
+        btn.quality = link and GetInventoryItemQuality and GetInventoryItemQuality(unit, btn.SlotID) or nil
+        PaintSlotEdge(btn)
+        local pairTgt = PAIRED_SLOT[btn.SlotID] and shownTargets[PAIRED_SLOT[btn.SlotID]]
+        local tgt = RoadmapTarget(btn.SlotID, pairTgt and pairTgt.link)
+        shownTargets[btn.SlotID] = tgt
+        btn.Target.entry = tgt
+        -- the badge sits level with the slot, and moves up to make room when a Roadmap target shows under it
+        if btn.Col == "L" or btn.Col == "R" then
+            local left = btn.Col == "L"
+            btn.ScoreFrame:ClearAllPoints()
+            if tgt and link then btn.ScoreFrame:SetPoint(left and "TOPLEFT" or "TOPRIGHT", btn, left and "TOPRIGHT" or "TOPLEFT", left and 3 or -3, 0)
+            else btn.ScoreFrame:SetPoint(left and "LEFT" or "RIGHT", btn, left and "RIGHT" or "LEFT", left and 3 or -3, 0) end
+            -- an empty slot has no badge: its target takes the badge's place
+            btn.Target:ClearAllPoints()
+            if link then btn.Target:SetPoint(left and "TOPLEFT" or "TOPRIGHT", btn.ScoreFrame, left and "BOTTOMLEFT" or "BOTTOMRIGHT", 0, -2)
+            else btn.Target:SetPoint(left and "LEFT" or "RIGHT", btn, left and "RIGHT" or "LEFT", left and 3 or -3, 0) end
+        end
+        if tgt then
+            btn.Target.Icon:SetTexture(select(5, GetItemInfoInstant(tgt.link)))
+            btn.Target.Text:SetText(string_format("+%d", math_floor(tgt.gain + 0.5)))
+            btn.Target:Show()
+            rmCount, rmGain = rmCount + 1, rmGain + tgt.gain
+        else
+            btn.Target:Hide()
+        end
         if link then
             SetItemButtonTexture(btn, GetInventoryItemTexture(unit, btn.SlotID))
             local stats = MSC.SafeGetItemStats(link, btn.SlotID, weights, specName)
@@ -921,15 +1165,9 @@ function MSC.UpdateReceipt()
             local whole = math_floor(score)
             if whole > 0 then btn.ScoreText:SetText(whole); btn.ScoreFrame:Show() else btn.ScoreText:SetText(""); btn.ScoreFrame:Hide() end
             
-            local _, _, _, _, _, _, _, _, equipLoc = GetItemInfo(link)
-            if equipLoc ~= "INVTYPE_HOLDABLE" and equipLoc ~= "INVTYPE_TABARD" and equipLoc ~= "INVTYPE_BODY" then
-                 local _, enchantID = link:match("item:(%d+):(%d+)")
-                 enchantID = tonumber(enchantID) or 0
-                 local validSlots = {[1]=true,[3]=true,[5]=true,[7]=true,[8]=true,[9]=true,[10]=true,[15]=true,[16]=true,[17]=true}
-                 if validSlots[btn.SlotID] and enchantID == 0 then 
-                    btn.Alert:SetTexture("Interface\\DialogFrame\\UI-Dialog-Icon-AlertOther"); btn.Alert:Show()
-                    btn.MissingEnchant = true; enchantCount = enchantCount + 1 
-                 end
+            if MSC.IsMissingEnchant(btn.SlotID, link) then
+                btn.Alert:SetTexture("Interface\\DialogFrame\\UI-Dialog-Icon-AlertOther"); btn.Alert:Show()
+                btn.MissingEnchant = true; enchantCount = enchantCount + 1
             end
             local foundUpgrade = false
             for _, cachedItem in ipairs(MSC.BagCache) do
@@ -969,20 +1207,60 @@ function MSC.UpdateReceipt()
         if sortedStats[i] then
             row:Show(); local clean = MSC.GetCleanStatName(sortedStats[i].key)
             row.Label:SetText(clean); row.Value:SetText((string_format("%.1f", sortedStats[i].val):gsub("%.0$", "")))
+            local sc = MSC.StatColors and MSC.StatColors[sortedStats[i].key]
+            if sc then row.Tick:SetColorTexture(sc[1], sc[2], sc[3], 0.9) else local a = MSC.Theme.Accent; row.Tick:SetColorTexture(a[1], a[2], a[3], 0.5) end
         else row:Hide() end
     end
 
-    -- [[ ALERT SUMMARY (left column) ]]
+    -- [[ LEFT COLUMN: alerts, caps, Roadmap, stacked ]]
     local v = MSC.ViewReceipt
     v.EnchantAlert:SetShown(enchantCount > 0)
     v.EnchantAlert.Text:SetText(string_format(enchantCount == 1 and MSC.L["%d missing enchant"] or MSC.L["%d missing enchants"], enchantCount))
-    v.UpgradeAlert:ClearAllPoints()
-    if enchantCount > 0 then v.UpgradeAlert:SetPoint("TOPLEFT", v.EnchantAlert, "BOTTOMLEFT", 0, -6)
-    else v.UpgradeAlert:SetPoint("TOPLEFT", v.EnchantAlert, "TOPLEFT", 0, 0) end
-    v.UpgradeAlert:SetShown(upgradeCount > 0)
-    v.UpgradeAlert.Text:SetText(string_format(upgradeCount == 1 and MSC.L["%d better item in your bags"] or MSC.L["%d better items in your bags"], upgradeCount))
-    v.NoAlerts:SetShown(enchantCount == 0 and upgradeCount == 0)
-    v.AlertHint:SetShown(enchantCount > 0 or upgradeCount > 0)
+    v.NoAlerts:SetShown(enchantCount == 0)
+    v.AlertHint:SetShown(enchantCount > 0)
+    v.CapHdr:ClearAllPoints(); v.CapHdr:SetPoint("TOPLEFT", (enchantCount > 0) and v.AlertHint or v.NoAlerts, "BOTTOMLEFT", 0, -22)
+
+    local ok, rings = false, nil
+    if MSC.GetClassRings then ok, rings = pcall(MSC.GetClassRings, select(2, UnitClass("player")), combinedStats, weights, specName) end
+    if not ok or type(rings) ~= "table" then rings = {} end
+    local acc, last, y = MSC.Theme.Accent, nil, 0
+    for i, row in ipairs(v.CapRows) do
+        local ring = rings[i]
+        row.ring = ring
+        if ring then
+            row.Label:SetText(MSC.L[ring.l] or ring.l)
+            if (ring.m or 0) > 0 then
+                row.Value:SetText(string_format(ring.fmt, ring.v) .. " / " .. string_format(ring.fmt, ring.m))
+                local frac = math_max(0, math_min(1, (ring.v or 0) / ring.m))
+                row.Track:Show(); row.Fill:SetShown(frac > 0); row.Fill:SetWidth(math_max(1, v.InnerW * frac))
+                if frac >= 1 then row.Fill:SetColorTexture(0.3, 1, 0.3, 0.9) else row.Fill:SetColorTexture(acc[1], acc[2], acc[3], 0.9) end
+                row:SetHeight(30)
+            else
+                row.Value:SetText(string_format(ring.fmt, ring.v or 0))
+                row.Track:Hide(); row.Fill:Hide(); row:SetHeight(18)
+            end
+            row:ClearAllPoints(); row:SetPoint("TOPLEFT", v.CapHdr, "BOTTOMLEFT", 0, -11 - y)
+            y = y + row:GetHeight() + 6
+            row:Show(); last = row
+        else
+            row:Hide()
+        end
+    end
+    v.NoCaps:SetShown(last == nil)
+    last = last or v.NoCaps
+
+    local hasRoadmap = MSC.Roadmap and MSC.Roadmap.AllResults and true or false
+    v.RmHdr:SetShown(hasRoadmap); v.RmText:SetShown(hasRoadmap); v.RmBtn:SetShown(hasRoadmap)
+    if hasRoadmap then
+        v.RmHdr:ClearAllPoints(); v.RmHdr:SetPoint("TOPLEFT", last, "BOTTOMLEFT", 0, -20)
+        if rmCount > 0 then
+            v.RmText:SetText(string_format(rmCount == 1 and MSC.L["%d slot has a Roadmap target (+%.1f in all)."] or MSC.L["%d slots have a Roadmap target (+%.1f in all)."], rmCount, rmGain))
+            v.RmText:SetTextColor(unpack(MSC.Theme.Text))
+        else
+            v.RmText:SetText(MSC.L["Calculate the Roadmap to see a target for each slot."])
+            v.RmText:SetTextColor(unpack(MSC.Theme.Muted))
+        end
+    end
 end
 
 -- =============================================================
@@ -1572,6 +1850,36 @@ function MSC.GetBagArrowVerdict(link, weights, specName, bag, slot)
     if v ~= "UP" and link and GetItemInfo(link) and OffSpecUpgrade(link, specName) then return "OFF" end
     if v ~= "UP" and link and MSC.Enchanting and MSC.Enchanting.SafeToDisenchant(link, bag, slot) then return "DE" end
     return v
+end
+
+-- 3.12.0: how many items in your bags are upgrades for the active profile (the green bag arrows), for the
+-- minimap button. Kept until the bags, worn gear, level, talents or scoring settings change, and at most 30 s
+-- (an item's Equip: text can load after the item, which changes its score without changing those); nil while the
+-- worn gear hasn't loaded. An item whose data hasn't arrived yet isn't counted, and the count isn't kept.
+local upgradeCount, upgradeStamp
+function MSC.CountBagUpgrades()
+    if not (MSC.WornGearLoaded and MSC.WornGearLoaded()) then return nil end
+    local ok, weights, specName = pcall(MSC.GetCurrentWeights)
+    if not (ok and weights) then return nil end
+    local stamp = table.concat({ MSC.ScoringRevision or 0, MSC.OwnedRevision or 0, UnitLevel("player") or 0, tostring(specName),
+        math.floor(GetTime() / 30) }, "|")
+    if stamp == upgradeStamp then return upgradeCount end
+    local n, complete = 0, true
+    for bag = 0, (NUM_BAG_SLOTS or 4) do
+        for slot = 1, (GetContainerNumSlots(bag) or 0) do
+            local link = GetContainerItemLink(bag, slot)
+            if link then
+                if not GetItemInfo(link) then
+                    complete = false
+                else
+                    local okV, v = pcall(BaseBagVerdict, link, weights, specName)
+                    if okV and v == "UP" then n = n + 1 end
+                end
+            end
+        end
+    end
+    if complete then upgradeCount, upgradeStamp = n, stamp end
+    return n
 end
 
 -- The texture for a bag verdict ("UP", "OFF", "DOWN" or "DE").
@@ -2620,7 +2928,10 @@ function MSC.GetRingRole(class, profileKey)
     return "melee"
 end
 
-local function GetClassRings(class, stats, weights, profileKey)
+local GetClassRings
+-- 3.12.0: My Gear shows the same caps as bars
+function MSC.GetClassRings(...) return GetClassRings(...) end
+function GetClassRings(class, stats, weights, profileKey)
     local playerLevel = UnitLevel("player")
 	local rings = {}
     local CAP_HIT_MELEE = 9
@@ -3035,8 +3346,9 @@ local function GetClassRings(class, stats, weights, profileKey)
     return rings
 end
 
--- Layout: profile and cap rings (left) | stat weight bars, full width (right, scrolls)
+-- Layout: profile and cap rings (left) | stat weight bars (middle, scrolls) | why the selected weight is what it is (right)
 local LOGIC_LEFT_W = 220
+local LOGIC_WHY_W = 250
 
 function MSC.InitLogicView(parent)
     local f = CreateFrame("Frame", nil, parent); f:SetAllPoints(); f:Hide()
@@ -3069,24 +3381,180 @@ function MSC.InitLogicView(parent)
 
     local hint = L:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     hint:SetPoint("BOTTOMLEFT", 14, 14); hint:SetWidth(LOGIC_LEFT_W - 28); hint:SetJustifyH("LEFT")
-    hint:SetText(MSC.L["Hover a ring or a bar to see the math behind it."]); hint:SetTextColor(0.5, 0.5, 0.5)
+    hint:SetText(MSC.L["Hover a ring for the math. Click a stat to see why it is worth that."]); hint:SetTextColor(0.5, 0.5, 0.5)
+
+    -- ==========================================
+    -- FAR RIGHT: WHY THIS WEIGHT (2026-12-13)
+    -- ==========================================
+    local why = CreateFrame("Frame", nil, f)
+    why:SetPoint("TOPRIGHT"); why:SetPoint("BOTTOMRIGHT"); why:SetWidth(LOGIC_WHY_W)
+    local wShade = why:CreateTexture(nil, "BACKGROUND"); wShade:SetAllPoints(); wShade:SetColorTexture(0, 0, 0, 0.25)
+    local wEdge = why:CreateTexture(nil, "BORDER"); wEdge:SetColorTexture(1, 1, 1, 0.08); wEdge:SetWidth(1)
+    wEdge:SetPoint("TOPLEFT"); wEdge:SetPoint("BOTTOMLEFT")
+    local whyLbl = why:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    whyLbl:SetPoint("TOPLEFT", 14, -12); whyLbl:SetText(MSC.L["Why This Weight"]); MSC.StyleHeading(whyLbl, "Teal", LOGIC_WHY_W - 28)
+    why.Stat = why:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")
+    why.Stat:SetPoint("TOPLEFT", whyLbl, "BOTTOMLEFT", 0, -11); why.Stat:SetWidth(LOGIC_WHY_W - 28); why.Stat:SetJustifyH("LEFT")
+    why.Value = why:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    why.Value:SetPoint("TOPLEFT", why.Stat, "BOTTOMLEFT", 0, -3); why.Value:SetWidth(LOGIC_WHY_W - 28); why.Value:SetJustifyH("LEFT")
+    why.Body = CreateFrame("Frame", nil, why)
+    why.Body:SetPoint("TOPLEFT", why.Value, "BOTTOMLEFT", 0, -10); why.Body:SetPoint("BOTTOMRIGHT", -14, 10)
+    why.lines = {}
+    f.Why = why
 
     -- ==========================================
     -- RIGHT: STAT WEIGHTS
     -- ==========================================
     local wLbl = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    wLbl:SetPoint("TOPLEFT", L, "TOPRIGHT", 16, -12); wLbl:SetText(MSC.L["Stat Weights"]); MSC.StyleHeading(wLbl, "Purple", 830 - LOGIC_LEFT_W - 46)
+    wLbl:SetPoint("TOPLEFT", L, "TOPRIGHT", 16, -12); wLbl:SetText(MSC.L["Stat Weights"]); MSC.StyleHeading(wLbl, "Purple", 830 - LOGIC_LEFT_W - LOGIC_WHY_W - 46)
     local wSub = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    wSub:SetPoint("LEFT", wLbl, "RIGHT", 10, 0); wSub:SetText(MSC.L["Score per point of each stat, highest first"]); wSub:SetTextColor(0.6, 0.6, 0.6)
+    wSub:SetPoint("LEFT", wLbl, "RIGHT", 10, 0); wSub:SetText(MSC.L["Score per point, highest first"]); wSub:SetTextColor(0.6, 0.6, 0.6)
 
     local scroll = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", L, "TOPRIGHT", 12, -36); scroll:SetPoint("BOTTOMRIGHT", -30, 10)
+    scroll:SetPoint("TOPLEFT", L, "TOPRIGHT", 12, -36); scroll:SetPoint("BOTTOMRIGHT", why, "BOTTOMLEFT", -28, 10)
     local content = CreateFrame("Frame", nil, scroll); content:SetSize(560, 800); scroll:SetScrollChild(content)
     scroll:SetScript("OnSizeChanged", function(self, w) if w and w > 100 then content:SetWidth(w) end end)
     f.Scroll = scroll
     f.Content = content
     f:SetScript("OnShow", function() MSC.UpdateLogic() end)
     MSC.ViewLogic = f
+end
+
+-- The Why panel: where the selected stat's weight comes from (MSC.WeightBreakdown), where it goes as you level,
+-- and what it is worth on your gear (2026-12-13).
+local function WhyLine(why, i)
+    local ln = why.lines[i]
+    if not ln then
+        ln = {}
+        ln.l = why.Body:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); ln.l:SetJustifyH("LEFT")
+        ln.r = why.Body:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); ln.r:SetJustifyH("RIGHT")
+        why.lines[i] = ln
+    end
+    return ln
+end
+
+local function Signed(v)
+    return string_format("%+.2f", v)
+end
+
+function MSC.UpdateLogicWhy()
+    local view = MSC.ViewLogic
+    local why = view and view.Why
+    if not why then return end
+    for _, ln in ipairs(why.lines) do ln.l:Hide(); ln.r:Hide() end
+    local ctx = view.WhyCtx
+    local stat = MSC.LogicSelected
+    local weight = ctx and stat and ctx.weights[stat]
+    if type(weight) ~= "number" then
+        why.Stat:SetText(""); why.Value:SetText(MSC.L["Click a stat to see why it is worth that."]); why.Value:SetTextColor(0.6, 0.6, 0.6)
+        return
+    end
+    local W = LOGIC_WHY_W - 28
+    local n, y = 0, 0
+    local muted, text = MSC.Theme.Muted, MSC.Theme.Text
+    local gold = MSC.Theme.Section.Gold
+    -- kind: "head" (section title), "row" (label and value), "note" (grey, wrapped), "total"
+    local function Row(kind, left, right, rc)
+        n = n + 1
+        local ln = WhyLine(why, n)
+        ln.l:ClearAllPoints(); ln.r:ClearAllPoints()
+        if kind == "head" then
+            if n > 1 then y = y - 8 end
+            ln.l:SetFontObject("GameFontNormalSmall"); ln.l:SetTextColor(gold[1], gold[2], gold[3])
+        elseif kind == "note" then
+            ln.l:SetFontObject("GameFontHighlightSmall"); ln.l:SetTextColor(muted[1], muted[2], muted[3])
+        else
+            ln.l:SetFontObject(kind == "total" and "GameFontNormal" or "GameFontHighlightSmall")
+            ln.l:SetTextColor(text[1], text[2], text[3])
+        end
+        ln.l:SetPoint("TOPLEFT", why.Body, "TOPLEFT", 0, y)
+        ln.l:SetWidth(right and (W - 64) or W); ln.l:SetWordWrap(true)
+        ln.l:SetText(left); ln.l:Show()
+        if right then
+            ln.r:SetFontObject(kind == "total" and "GameFontNormal" or "GameFontHighlightSmall")
+            ln.r:SetPoint("TOPRIGHT", why.Body, "TOPRIGHT", 0, y); ln.r:SetWidth(62)
+            local c = rc or text
+            ln.r:SetTextColor(c[1], c[2], c[3]); ln.r:SetText(right); ln.r:Show()
+        end
+        y = y - math_max(ln.l:GetStringHeight() or 12, 12) - 4
+    end
+    local GREEN, RED = { 0.45, 0.88, 0.45 }, { 1.0, 0.45, 0.42 }
+    local function SignColor(v) return v >= 0 and GREEN or RED end
+
+    local name = (MSC.GetCleanStatName and MSC.GetCleanStatName(stat)) or stat
+    why.Stat:SetText((name:gsub("%s*Rating", "")))
+    why.Value:SetText(string_format(MSC.L["%.2f score per point"], weight))
+    why.Value:SetTextColor(MSC.Theme.Value[1], MSC.Theme.Value[2], MSC.Theme.Value[3])
+
+    local ok, bd = pcall(MSC.WeightBreakdown)
+    if ok and bd then
+        local level = UnitLevel("player") or 1
+        Row("head", MSC.L["Where it comes from"])
+        local leveling = MSC.LevelingKeyAt and MSC.LevelingKeyAt(bd.key, level)
+        local noTal = bd.noTalents and not bd.caps[stat]
+        local baseLabel
+        if leveling then
+            baseLabel = string_format(noTal and MSC.L["Model at level %d, without your talents"] or MSC.L["Model at level %d"], level)
+        else
+            baseLabel = noTal and MSC.L["Profile, without your talents"] or MSC.L["Profile value"]
+        end
+        Row("row", baseLabel, string_format("%.2f", bd.base[stat] or 0))
+        local list = {}
+        for _, t in ipairs(bd.talents) do
+            local d = t.delta[stat]
+            if d and math_abs(d) >= 0.01 then table_insert(list, { name = t.name, rank = t.rank, d = d }) end
+        end
+        table_sort(list, function(a, b) return math_abs(a.d) > math_abs(b.d) end)
+        for _, t in ipairs(list) do
+            Row("row", string_format(MSC.L["Talent: %s (%d)"], t.name, t.rank), Signed(t.d), SignColor(t.d))
+        end
+        local cap = bd.caps[stat]
+        if cap then
+            Row("row", cap.cap and string_format(MSC.L["Hit cap reached (%.1f%%)"], cap.cap) or MSC.L["Hit cap reached"], Signed(cap.delta), SignColor(cap.delta))
+            Row("note", string_format(MSC.L["Below the cap it would be worth %.2f."], cap.below))
+        end
+        local other = bd.other[stat]
+        if other then Row("row", MSC.L["Other adjustments"], Signed(other), SignColor(other)) end
+        Row("total", MSC.L["Total"], string_format("%.2f", weight))
+        if other and math_abs(other) >= 0.05 then
+            Row("note", MSC.L["Other: buffs, PvP, and talents that work together."])
+        end
+        if #list == 0 and not cap and leveling then
+            Row("note", MSC.L["The model already counts the talents your build takes by this level."])
+        end
+
+        if #bd.levels > 0 then
+            Row("head", MSC.L["As you level"])
+            for _, e in ipairs(bd.levels) do
+                local v = tonumber(e.w[stat]) or 0
+                local d = v - weight
+                local dc = math_abs(d) < 0.005 and muted or SignColor(d)
+                Row("row", string_format(MSC.L["At level %d"], e.level), string_format("%.2f", v), dc)
+            end
+            Row("note", MSC.L["With your current talents and gear."])
+        end
+    end
+
+    local amount = ctx.gear[stat] or 0
+    if amount > 0 then
+        Row("head", MSC.L["On your gear"])
+        local score = amount * weight
+        Row("row", string_format(MSC.L["%s from gear"], (amount % 1 == 0) and string_format("%d", amount) or string_format("%.1f", amount)),
+            string_format("%.0f", score))
+        if ctx.total and ctx.total > 0 then
+            Row("row", MSC.L["Share of your score"], string_format("%.0f%%", 100 * score / ctx.total))
+        end
+    end
+end
+
+-- Marks the selected stat's bar and fills the Why panel for it.
+function MSC.SelectLogicStat(statKey)
+    MSC.LogicSelected = statKey
+    local content = MSC.ViewLogic and MSC.ViewLogic.Content
+    for _, c in ipairs((content and content.children) or {}) do
+        if c.Sel then c.Sel:SetShown(c.StatKey == statKey); c.SelEdge:SetShown(c.StatKey == statKey) end
+    end
+    MSC.UpdateLogicWhy()
 end
 
 function MSC.UpdateLogic()
@@ -3114,7 +3582,8 @@ function MSC.UpdateLogic()
     local currentGear = {}
     for i=1, 18 do currentGear[i] = GetInventoryItemLink("player", i) end
     
-    local _, stats = MSC:GetTotalCharacterScore(currentGear, weights, detectedKey)
+    local totalScore, stats = MSC:GetTotalCharacterScore(currentGear, weights, detectedKey)
+    stats = stats or {}
     local rings = GetClassRings(select(2, UnitClass("player")), stats, weights, detectedKey)
     
     for i, ring in ipairs(rings) do
@@ -3205,6 +3674,10 @@ function MSC.UpdateLogic()
         end 
     end
     table_sort(sorted, function(a,b) return a.v > b.v end)
+    -- The Why panel keeps the stat picked before, else the top one
+    local sel = MSC.LogicSelected
+    if not (sel and type(weights[sel]) == "number" and weights[sel] > 0) then MSC.LogicSelected = sorted[1] and sorted[1].k end
+    view.WhyCtx = { weights = weights, stats = stats, gear = {}, total = tonumber(totalScore) or 0, key = detectedKey }
 
     for _, s in ipairs(sorted) do
         local bar = MSC.GetFromPool("WeightRows", content, function(p)
@@ -3212,6 +3685,10 @@ function MSC.UpdateLogic()
              local b = CreateFrame("Frame", nil, p)
              b:EnableMouse(true)
              b.Hover = b:CreateTexture(nil, "BACKGROUND"); b.Hover:SetAllPoints(); b.Hover:SetColorTexture(1, 1, 1, 0.04); b.Hover:Hide()
+             b.Sel = b:CreateTexture(nil, "BACKGROUND", nil, 1); b.Sel:SetAllPoints(); b.Sel:SetColorTexture(1, 1, 1, 0.07); b.Sel:Hide()
+             b.SelEdge = b:CreateTexture(nil, "ARTWORK"); b.SelEdge:SetWidth(2)
+             b.SelEdge:SetPoint("TOPLEFT"); b.SelEdge:SetPoint("BOTTOMLEFT")
+             b:SetScript("OnMouseDown", function(self) if self.StatKey then MSC.SelectLogicStat(self.StatKey) end end)
              b.Track = b:CreateTexture(nil, "BORDER"); b.Track:SetColorTexture(1, 1, 1, 0.06); b.Track:SetHeight(3)
              b.Track:SetPoint("BOTTOMLEFT", 4, 2); b.Track:SetPoint("BOTTOMRIGHT", -4, 2)
              b.Fill = CreateFrame("StatusBar", nil, b); b.Fill:SetAllPoints(b.Track)
@@ -3240,6 +3717,8 @@ function MSC.UpdateLogic()
                     GameTooltip:AddLine(" ")
                     GameTooltip:AddLine(self.Reason, 0.6, 0.6, 0.6, true) 
                  end
+                 GameTooltip:AddLine(" ")
+                 GameTooltip:AddLine(MSC.L["Click to see why it is worth that."], 0.35, 0.88, 0.82)
                  GameTooltip:Show()
                  self.Hover:Show()
              end)
@@ -3263,6 +3742,10 @@ function MSC.UpdateLogic()
         local realTotal = 0
 
         bar.StatName = name; bar.Weight = s.v; bar.Reason = reason; bar.CurrentVal = currentVal
+        bar.StatKey = s.k; view.WhyCtx.gear[s.k] = currentVal
+        local acc = MSC.Theme.Accent
+        bar.SelEdge:SetColorTexture(acc[1], acc[2], acc[3], 0.9)
+        bar.Sel:SetShown(s.k == MSC.LogicSelected); bar.SelEdge:SetShown(s.k == MSC.LogicSelected)
 
         bar:ClearAllPoints(); bar:SetPoint("TOPLEFT", 0, yOff); bar:SetSize(barW, 36)
         bar.sub:SetWidth(barW - 8); bar.sub:SetJustifyH("LEFT"); bar.sub:SetWordWrap(false)
@@ -3289,6 +3772,7 @@ function MSC.UpdateLogic()
         table_insert(content.children, bar)
     end
     content:SetHeight(math_abs(yOff) + 50)
+    MSC.UpdateLogicWhy()
 end
 
 -- Layout: section list (left) | option cards in two columns, with the spec list across the bottom (right, scrolls)
@@ -3312,6 +3796,7 @@ function MSC.InitSettingsView(parent)
     local navShade = nav:CreateTexture(nil, "BACKGROUND"); navShade:SetAllPoints(); navShade:SetColorTexture(0, 0, 0, 0.25)
     local navLine = nav:CreateTexture(nil, "BORDER"); navLine:SetColorTexture(1, 1, 1, 0.08); navLine:SetWidth(1)
     navLine:SetPoint("TOPRIGHT"); navLine:SetPoint("BOTTOMRIGHT")
+    MSC.AddColumnArt(nav, SETTINGS_NAV_W)
 
     local navTitle = nav:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     navTitle:SetPoint("TOPLEFT", 14, -12); navTitle:SetText(MSC.L["Settings"]); MSC.StyleHeading(navTitle, "Gold", SETTINGS_NAV_W - 28)
@@ -3470,7 +3955,9 @@ function MSC.InitSettingsView(parent)
     local cbLootArrows = CreateCheck(MSC.L["Show Loot Roll Arrows"], "ShowLootArrows", MSC.L["Shows green upgrade arrows on group loot popups."], cbOffSpecArrows, -20, -5)
     local cbLootToast = CreateCheck(MSC.L["Show Loot Upgrade Alerts"], "ShowLootToast", MSC.L["Shows a small alert when an item you loot or receive is an upgrade. Click it to equip the item."], cbLootArrows, 0, -5)
     -- SGJ_API.lua: answer loot council / loot distribution addons' score requests (addon prefix "SGJ")
-    CreateCheck(MSC.L["Share Scores With Group Addons"], "ShareScores", MSC.L["Lets loot council and loot distribution addons in your group ask Sharpie's Gear Judge how much an item would upgrade you. Only your upgrade % and scores are sent."], cbLootToast, 0, -5)
+    local cbShare = CreateCheck(MSC.L["Share Scores With Group Addons"], "ShareScores", MSC.L["Lets loot council and loot distribution addons in your group ask Sharpie's Gear Judge how much an item would upgrade you. Only your upgrade % and scores are sent."], cbLootToast, 0, -5)
+    -- 3.12.0: Skin.lua restyles the stock controls; this keeps the game's own look (read when a control is first shown, so it needs a reload)
+    CreateCheck(MSC.L["Classic Blizzard Buttons"], "ClassicWidgets", MSC.L["Keeps the game's own buttons, checkboxes and scrollbars in this window instead of the flat ones. Takes effect after /reload."], cbShare, 0, -5)
 
     -- ==========================================
     -- SECTION 2: TOOLTIP VISUALS (left column)
@@ -3811,14 +4298,44 @@ function MSC.InitSettingsView(parent)
     if wasShown then f:Show() end
 end
 
+-- 3.12.0: tabs keep one order whatever order the plugins load in: Home, the Gear Judge pages, then the plugins
+-- (Roadmap, Talents, Lab, Roster, XP), Settings always last. A tab not listed goes before Settings, in the
+-- order it registered. Things open a tab by its view key (MSC.SwitchTab("ViewSettings")), since the numbers
+-- move when a plugin's tab is added.
+local TAB_ORDER = {
+    ViewHome = 5, ViewLab = 10, ViewReceipt = 20, ViewLogic = 30, ViewSpellImpact = 35,
+    ViewRoadmap = 40, ViewTalents = 50, ViewLaboratory = 60, ViewRoster = 70, ViewXPTracker = 80,
+    ViewSettings = 1000,
+}
+
+function MSC.TabIndex(viewKey)
+    for i, tab in ipairs(MSC.RegisteredTabs) do
+        if tab.view == viewKey then return i end
+    end
+end
+
+local function SortTabs()
+    local active = MSC.ActiveTab and MSC.RegisteredTabs[MSC.ActiveTab]
+    local activeKey = active and active.view
+    for i, tab in ipairs(MSC.RegisteredTabs) do tab.seq = tab.seq or i end
+    table.sort(MSC.RegisteredTabs, function(a, b)
+        local oa, ob = TAB_ORDER[a.view] or 900, TAB_ORDER[b.view] or 900
+        if oa ~= ob then return oa < ob end
+        return a.seq < b.seq
+    end)
+    for i, tab in ipairs(MSC.RegisteredTabs) do tab.id = i end
+    if activeKey then MSC.ActiveTab = MSC.TabIndex(activeKey) end
+end
+
+-- Returns the tab's view key, which MSC.OpenMainWindow / MSC.SwitchTab take (it was the tab's number before 3.12.0).
 function MSC.RegisterPluginTab(name, icon, initFunc, viewKey, updateFuncKey)
-    local newID = #MSC.RegisteredTabs + 1
     table_insert(MSC.RegisteredTabs, {
-        id = newID, name = name, icon = icon,
+        name = name, icon = icon, seq = 100 + #MSC.RegisteredTabs,
         directFunc = initFunc, view = viewKey, update = updateFuncKey
     })
+    SortTabs()
     if MSC.MainFrame and MSC.MainFrame:IsShown() then MSC.RenderSidebarButtons() end
-    return newID
+    return viewKey
 end
 
 -- Main window: title row, a flat text tab row with an accent underline on the
@@ -3845,8 +4362,11 @@ function MSC.RenderSidebarButtons()
                 btn.Text:SetPoint("CENTER", 0, 1)
                 btn.Line = btn:CreateTexture(nil, "OVERLAY"); btn.Line:SetColorTexture(unpack(T.Accent)); btn.Line:SetHeight(2)
                 btn.Line:SetPoint("BOTTOMLEFT", 6, 0); btn.Line:SetPoint("BOTTOMRIGHT", -6, 0); btn.Line:Hide()
-                btn:SetScript("OnEnter", function(self) if self.ID ~= MSC.ActiveTab then self.Text:SetTextColor(1, 1, 1) end end)
-                btn:SetScript("OnLeave", function(self) if self.ID ~= MSC.ActiveTab then self.Text:SetTextColor(0.65, 0.65, 0.68) end end)
+                -- 3.12.0: the open tab has a faint accent fill; hovering another tab shows a dim underline
+                btn.Fill = btn:CreateTexture(nil, "BACKGROUND"); btn.Fill:SetColorTexture(T.Accent[1], T.Accent[2], T.Accent[3], 0.07)
+                btn.Fill:SetPoint("TOPLEFT", 2, -2); btn.Fill:SetPoint("BOTTOMRIGHT", -2, 0); btn.Fill:Hide()
+                btn:SetScript("OnEnter", function(self) if self.ID ~= MSC.ActiveTab then self.Text:SetTextColor(1, 1, 1); self.Line:SetAlpha(0.4); self.Line:Show() end end)
+                btn:SetScript("OnLeave", function(self) if self.ID ~= MSC.ActiveTab then self.Text:SetTextColor(0.65, 0.65, 0.68); self.Line:Hide() end end)
                 btn:SetScript("OnClick", function(self) MSC.SwitchTab(self.ID) end)
                 MSC.NavButtons[idx] = btn
             end
@@ -3898,12 +4418,69 @@ function MSC.ToggleMainMenu()
     f:SetSize(MAIN_CONTENT_W + MAIN_PAD * 2, MAIN_TITLE_H + MAIN_TABS_H + MAIN_CONTENT_H + MAIN_FOOTER_H + 4)
     f:SetPoint("CENTER"); f:SetMovable(true); f:EnableMouse(true); f:RegisterForDrag("LeftButton")
 
+    -- 3.12.0: moving. The window could jump to the side when a drag started, even after pinning it by a corner, so the
+    -- game's StartMoving is not used here. The window is moved by hand: where the mouse went down and where the window
+    -- was are noted, and each frame the window's top-left follows the mouse by exactly the distance it moved. All in the
+    -- window's own scale, so its mouse-wheel scale can't throw it off. A drag ends on mouse up, on close or when the
+    -- button is no longer held.
+    local function PinTopLeft()
+        local l, t = f:GetLeft(), f:GetTop()
+        if l and t then f:ClearAllPoints(); f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t) end
+    end
+    local function CursorInFrame()
+        local x, y = GetCursorPosition()
+        local s = f:GetEffectiveScale()
+        return x / s, y / s
+    end
+    local drag
+    local function NoteDown(_, button)
+        if button ~= "LeftButton" then return end
+        local l, t = f:GetLeft(), f:GetTop()
+        if not l then return end
+        local x, y = CursorInFrame()
+        drag = { x = x, y = y, l = l, t = t }
+    end
+    local function StopMove()
+        if not f.isMoving then drag = nil; return end
+        f.isMoving = nil; drag = nil
+        f:SetScript("OnUpdate", nil)
+        PinTopLeft()
+    end
+    local function FollowMouse()
+        if not drag or not IsMouseButtonDown("LeftButton") then StopMove(); return end
+        local x, y = CursorInFrame()
+        f:ClearAllPoints()
+        f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", drag.l + (x - drag.x), drag.t + (y - drag.y))
+    end
+    local function StartMove()
+        if not drag then NoteDown(nil, "LeftButton") end
+        if not drag then return end
+        f.isMoving = true
+        f:SetScript("OnUpdate", FollowMouse)
+        FollowMouse()
+    end
+    f.SetScaleKeepCorner = function(self, scale)
+        local old = self:GetScale()
+        local l, t = self:GetLeft(), self:GetTop()
+        self:SetScale(scale)
+        if l and t then
+            self:ClearAllPoints()
+            self:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l * old / scale, t * old / scale)
+        end
+    end
+
     f:SetScript("OnHide", function()
+        StopMove()
         if MSC.BreakdownFrame then MSC.BreakdownFrame:Hide() end
     end)
-    f:SetScript("OnShow", function() MSC.UpdateMainFooter() end)
+    f:SetScript("OnShow", function()
+        MSC.UpdateMainFooter()
+        if f.FadeIn then f.FadeIn:Stop(); f.FadeIn:Play() end
+        if MSC.Skin then MSC.Skin.SkinOpenTab() end
+    end)
 
-    f:SetScript("OnDragStart", f.StartMoving); f:SetScript("OnDragStop", f.StopMovingOrSizing); f:SetFrameStrata("HIGH")
+    f:SetScript("OnMouseDown", NoteDown); f:SetScript("OnMouseUp", StopMove)
+    f:SetScript("OnDragStart", StartMove); f:SetScript("OnDragStop", StopMove); f:SetFrameStrata("HIGH")
     MSC.CreateModernBorder(f, 1)
     f.border:SetBackdropBorderColor(unpack(T.Edge))
 
@@ -3918,14 +4495,47 @@ function MSC.ToggleMainMenu()
     f.Stripe = f:CreateTexture(nil, "ARTWORK")
     f.Stripe:SetColorTexture(unpack(T.Accent)); f.Stripe:SetHeight(2)
     f.Stripe:SetPoint("TOPLEFT"); f.Stripe:SetPoint("TOPRIGHT")
+    -- 3.12.0: a soft shadow around the window (rings of fading black, no art file needed) and a faint accent
+    -- glow behind the title row.
+    f.Shadow = CreateFrame("Frame", nil, f)
+    f.Shadow:SetFrameLevel(math.max(0, f:GetFrameLevel() - 1))
+    for i, alpha in ipairs({ 0.30, 0.20, 0.12, 0.06, 0.03 }) do
+        local o = 1 + i * 2
+        local function Ring(p1, p2, x1, y1, x2, y2, w, h)
+            local t = f.Shadow:CreateTexture(nil, "BACKGROUND")
+            t:SetColorTexture(0, 0, 0, alpha)
+            t:SetPoint(p1, f, p1, x1, y1); t:SetPoint(p2, f, p2, x2, y2)
+            if w then t:SetWidth(w) end
+            if h then t:SetHeight(h) end
+        end
+        Ring("TOPLEFT", "TOPRIGHT", -o, o, o, o, nil, 2)
+        Ring("BOTTOMLEFT", "BOTTOMRIGHT", -o, -o, o, -o, nil, 2)
+        Ring("TOPLEFT", "BOTTOMLEFT", -o, o - 2, -o, -o + 2, 2, nil)
+        Ring("TOPRIGHT", "BOTTOMRIGHT", o, o - 2, o, -o + 2, 2, nil)
+    end
+    f.Glow = f:CreateTexture(nil, "BACKGROUND", nil, -6)
+    f.Glow:SetPoint("TOPLEFT", 0, -2); f.Glow:SetPoint("TOPRIGHT", 0, -2); f.Glow:SetHeight(MAIN_TITLE_H + MAIN_TABS_H)
+    f.Glow:SetColorTexture(1, 1, 1, 1)
+    if f.Glow.SetGradient and CreateColor then
+        local okGlow = pcall(f.Glow.SetGradient, f.Glow, "VERTICAL", CreateColor(T.Accent[1], T.Accent[2], T.Accent[3], 0), CreateColor(T.Accent[1], T.Accent[2], T.Accent[3], 0.10))
+        if not okGlow then f.Glow:Hide() end
+    else
+        f.Glow:Hide()
+    end
+    -- A short fade when the window opens; closing stays instant.
+    f.FadeIn = f:CreateAnimationGroup()
+    local fade = f.FadeIn:CreateAnimation("Alpha")
+    fade:SetFromAlpha(0); fade:SetToAlpha(1); fade:SetDuration(0.12); fade:SetSmoothing("OUT")
 
     -- Title row: name in the accent colour, version and open tab under it, PvP toggle and close on the right
     f.Header = CreateFrame("Frame", nil, f); f.Header:SetPoint("TOPLEFT", 0, 0); f.Header:SetPoint("TOPRIGHT", 0, 0)
     f.Header:SetHeight(MAIN_TITLE_H + MAIN_TABS_H); f.Header:EnableMouse(true); f.Header:RegisterForDrag("LeftButton")
-    f.Header:SetScript("OnDragStart", function() f:StartMoving() end); f.Header:SetScript("OnDragStop", function() f:StopMovingOrSizing() end)
+    f.Header:SetScript("OnMouseDown", NoteDown); f.Header:SetScript("OnMouseUp", StopMove)
+    f.Header:SetScript("OnDragStart", StartMove); f.Header:SetScript("OnDragStop", StopMove)
     f.Header:SetScript("OnMouseWheel", function(self, delta)
+        if f.isMoving then return end
         local cur = f:GetScale(); if delta > 0 then cur = cur + 0.05 else cur = cur - 0.05 end
-        if cur < 0.6 then cur = 0.6 end; if cur > 1.4 then cur = 1.4 end; f:SetScale(cur)
+        if cur < 0.6 then cur = 0.6 end; if cur > 1.4 then cur = 1.4 end; f:SetScaleKeepCorner(cur)
     end)
 
     f.Title = f.Header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge"); f.Title:SetPoint("TOPLEFT", MAIN_PAD + 4, -10)
@@ -3964,6 +4574,7 @@ function MSC.ToggleMainMenu()
         pvp:SetScript("OnLeave", GameTooltip_Hide)
         table_insert(MSC.PvPToggleListeners, Paint)
         f.PvPToggle = pvp
+        if MSC.Skin and MSC.Skin.Enabled() then MSC.Skin.Check(pvp) end
     end
 
     -- Tab row with a hairline under it
@@ -3991,6 +4602,7 @@ function MSC.ToggleMainMenu()
     local profLbl = f.Footer:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); profLbl:SetPoint("RIGHT", f.FooterProfile, "LEFT", -8, 0)
     profLbl:SetText(MSC.L["Profile"]); profLbl:SetTextColor(unpack(T.Text))
     MSC.MainFrame = f
+    tinsert(UISpecialFrames, "SGJ_MainFrame") -- 3.12.0: Escape closes it
 
     MSC.InitLabView(f.Content)
     MSC.InitReceiptView(f.Content)
@@ -3999,6 +4611,7 @@ function MSC.ToggleMainMenu()
     MSC.RenderSidebarButtons()
     MSC.SwitchTab(MSC.SavedTabIndex())
     f:Show()
+    if f.FadeIn then f.FadeIn:Play() end
 end
 
 -- The window reopens on the tab used last, kept between logins (SGJ_Settings.LastTab holds the tab's view key,
@@ -4009,14 +4622,19 @@ function MSC.SavedTabIndex()
     return 1
 end
 
+-- id: the tab's number or its view key ("ViewSettings")
 function MSC.SwitchTab(id)
+    if type(id) == "string" then
+        id = MSC.TabIndex(id)
+        if not id then return end
+    end
     MSC.ActiveTab = id
     if SGJ_Settings and MSC.RegisteredTabs[id] then SGJ_Settings.LastTab = MSC.RegisteredTabs[id].view end
     if MSC.BreakdownFrame then MSC.BreakdownFrame:Hide() end
     if MSC.NavButtons then
         for i, btn in ipairs(MSC.NavButtons) do
-            if i == id then btn.Text:SetTextColor(unpack(MSC.Theme.Accent)); btn.Line:Show()
-            else btn.Text:SetTextColor(0.65, 0.65, 0.68); btn.Line:Hide() end
+            if i == id then btn.Text:SetTextColor(unpack(MSC.Theme.Accent)); btn.Line:SetAlpha(1); btn.Line:Show(); if btn.Fill then btn.Fill:Show() end
+            else btn.Text:SetTextColor(0.65, 0.65, 0.68); btn.Line:Hide(); if btn.Fill then btn.Fill:Hide() end end
         end
     end
     for _, tab in ipairs(MSC.RegisteredTabs) do if MSC[tab.view] then MSC[tab.view]:Hide() end end
@@ -4033,6 +4651,7 @@ function MSC.SwitchTab(id)
             if tab.update and MSC[tab.update] then MSC[tab.update]() end
         end
     end
+    if MSC.Skin and MSC.MainFrame and MSC.MainFrame:IsShown() then MSC.Skin.SkinOpenTab() end -- 3.12.0: flat controls on every tab
     MSC.UpdateMainFooter()
 end
 
@@ -4047,8 +4666,48 @@ local ldb = LibStub and LibStub:GetLibrary("LibDataBroker-1.1", true)
 local dbIcon = LibStub and LibStub:GetLibrary("LibDBIcon-1.0", true)
 local MINIMAP_ICON_NAME = "SharpiesGearJudge"
 
+-- 3.12.0: the tooltip is a quick status check. The core adds the profile, total score and bag upgrades; a
+-- plugin adds its own lines with MSC.AddLauncherTooltipLines(function(tooltip) ... end) (Talents: points to
+-- spend, XP Bar: time to level). Each runs in a pcall, so one plugin's error can't empty the tooltip.
+MSC.LauncherTooltipLines = MSC.LauncherTooltipLines or {}
+function MSC.AddLauncherTooltipLines(fn)
+    if type(fn) == "function" then table_insert(MSC.LauncherTooltipLines, fn) end
+end
+
+local UPGRADE_ICON = "|TInterface\\AddOns\\SharpiesGearJudge\\Textures\\Upgrade.png:0|t"
+
+-- The worn gear's total score and the profile it's scored for, or nil (also the Home page's)
+local function CurrentScore()
+    local ok, weights, key = pcall(MSC.GetCurrentWeights)
+    if not (ok and weights) then return nil end
+    local gear = {}
+    for i = 1, 18 do gear[i] = GetInventoryItemLink("player", i) end
+    local okScore, score = pcall(MSC.GetTotalCharacterScore, MSC, gear, weights, key)
+    if not (okScore and type(score) == "number") then return nil end
+    return score, key
+end
+MSC.GetWornScore = CurrentScore
+
+MSC.AddLauncherTooltipLines(function(tooltip)
+    local score, key = CurrentScore()
+    if not score then return end
+    local T, L = MSC.Theme, MSC.L
+    local name = (MSC.ProfileName and MSC.ProfileName(key)) or key or ""
+    tooltip:AddDoubleLine(L["Profile"], name, T.Text[1], T.Text[2], T.Text[3], T.Value[1], T.Value[2], T.Value[3])
+    tooltip:AddDoubleLine(L["Total Score"], string.format("%.1f", score), T.Text[1], T.Text[2], T.Text[3], T.Value[1], T.Value[2], T.Value[3])
+    local n = MSC.CountBagUpgrades()
+    if n and n > 0 then
+        tooltip:AddLine(UPGRADE_ICON .. " " .. string.format(n == 1 and L["%d upgrade in your bags"] or L["%d upgrades in your bags"], n), 0.3, 1, 0.3)
+    elseif n then
+        tooltip:AddLine(L["No upgrades in your bags"], 0.6, 0.6, 0.6)
+    end
+end)
+
 local ldbObject = ldb and ldb:NewDataObject(MINIMAP_ICON_NAME, {
-    type = "launcher",
+    -- 3.12.0: a data source (was a launcher), so Titan Panel, Bazooka and ElvUI's LDB DataTexts show the score
+    -- and the bag upgrade count (MSC.UpdateLauncherText). LibDBIcon still draws the minimap button from it.
+    type = "data source",
+    label = "Gear Judge",
     text = "Gear Judge",
     icon = "Interface\\Icons\\INV_Misc_Spyglass_02",
     -- Left-click opens or closes the window (on the last used tab); right-click lists the pages to jump straight to one.
@@ -4057,10 +4716,36 @@ local ldbObject = ldb and ldb:NewDataObject(MINIMAP_ICON_NAME, {
     end,
     OnTooltipShow = function(tooltip)
         tooltip:AddLine("|cffffd100Sharpie's Gear Judge|r")
-        tooltip:AddLine(MSC.L["Click to open the interface."], 1, 1, 1)
-        tooltip:AddLine(MSC.L["Right-click to choose a page."], 1, 1, 1)
+        for _, fn in ipairs(MSC.LauncherTooltipLines) do pcall(fn, tooltip) end
+        tooltip:AddLine(" ")
+        tooltip:AddLine(MSC.L["Click to open the interface."], 0.7, 0.7, 0.7)
+        tooltip:AddLine(MSC.L["Right-click to choose a page."], 0.7, 0.7, 0.7)
     end,
 })
+
+-- The data source text: "1234.5" and, with upgrades in the bags, the green arrow and how many. Called from the
+-- shared 0.5 s update (gear, bags, talents, item data); runs at most every 2 s and waits out combat.
+local launcherTextPending = false
+local function RunLauncherText()
+    launcherTextPending = false
+    if not ldbObject then return end
+    if InCombatLockdown and InCombatLockdown() then
+        launcherTextPending = true
+        C_Timer.After(5, RunLauncherText)
+        return
+    end
+    local score = CurrentScore()
+    if not score then ldbObject.text = "Gear Judge"; return end
+    local text = string.format("%.1f", score)
+    local n = MSC.CountBagUpgrades()
+    if n and n > 0 then text = text .. "  " .. UPGRADE_ICON .. " " .. n end
+    ldbObject.text = text
+end
+function MSC.UpdateLauncherText()
+    if launcherTextPending or not ldbObject then return end
+    launcherTextPending = true
+    C_Timer.After(2, RunLauncherText)
+end
 
 local pageMenu
 function MSC.ShowPageMenu(anchor)
@@ -4075,7 +4760,31 @@ function MSC.ShowPageMenu(anchor)
                 local info = UIDropDownMenu_CreateInfo()
                 info.text = tab.name or ""; info.icon = tab.icon
                 info.checked = open and MSC.ActiveTab == i or nil
-                info.func = function() MSC.OpenMainWindow(i); CloseDropDownMenus() end
+                local key = tab.view
+                info.func = function() MSC.OpenMainWindow(key); CloseDropDownMenus() end
+                UIDropDownMenu_AddButton(info, level)
+            end
+            -- 3.12.0: the windows outside the main one, and Sharpie's other addons when they're installed
+            -- (each opens as its own slash command does with nothing after it)
+            local extras = {}
+            local slash = SlashCmdList or {}
+            if slash.SGJ_ZONEQUESTS then
+                local zoneQuests = "Zone Quests" -- Roadmap's own string (translated in its locales; only shown with Roadmap)
+                extras[#extras + 1] = { MSC.L[zoneQuests], "Interface\\Icons\\INV_Misc_Map_01", function() slash.SGJ_ZONEQUESTS("") end }
+            end
+            extras[#extras + 1] = { MSC.L["What's New"], "Interface\\Icons\\INV_Misc_Note_01", function() if MSC.ShowWhatsNew then MSC.ShowWhatsNew() end end }
+            if slash.SHARPIESLEVELINGGUIDE then
+                extras[#extras + 1] = { "Sharpie's Leveling Guide", "Interface\\Icons\\INV_Misc_Book_09", function() slash.SHARPIESLEVELINGGUIDE("") end }
+            end
+            if slash.SHARPIESLOOTTRACKER then
+                extras[#extras + 1] = { "Sharpie's Loot Tracker", "Interface\\Icons\\INV_Misc_Bag_10", function() slash.SHARPIESLOOTTRACKER("") end }
+            end
+            if UIDropDownMenu_AddSeparator then UIDropDownMenu_AddSeparator(level) end
+            for _, e in ipairs(extras) do
+                local info = UIDropDownMenu_CreateInfo()
+                info.text = e[1]; info.icon = e[2]; info.notCheckable = true
+                local fn = e[3]
+                info.func = function() CloseDropDownMenus(); pcall(fn) end
                 UIDropDownMenu_AddButton(info, level)
             end
         end, "MENU")

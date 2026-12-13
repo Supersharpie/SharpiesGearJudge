@@ -364,7 +364,8 @@ local function InitView(parent)
     local cmpLines = {}
     for i = 1, MAX_COMPARE do
         local n = Rc:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        n:SetPoint("TOPLEFT", i == 1 and cmpHead or cmpLines[i - 1].V, "BOTTOMLEFT", 0, i == 1 and -8 or -7)
+        -- the value line sits 8 px in, so the next name steps back out by 8 (it crept right one step a spell)
+        n:SetPoint("TOPLEFT", i == 1 and cmpHead or cmpLines[i - 1].V, "BOTTOMLEFT", i == 1 and 0 or -8, i == 1 and -8 or -7)
         n:SetWidth(innerR); n:SetJustifyH("LEFT"); n:SetWordWrap(false)
         local v = Rc:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         v:SetPoint("TOPLEFT", n, "BOTTOMLEFT", 8, -2); v:SetWidth(innerR - 8); v:SetJustifyH("LEFT")
@@ -424,7 +425,8 @@ local function InitView(parent)
         GameTooltip:Show()
     end)
     slot:SetScript("OnLeave", GameTooltip_Hide)
-    bClear:SetScript("OnClick", function() Pin(nil) end)
+    -- Clear empties the box: the pinned item and the last hovered one (the box then waits for the next hover)
+    bClear:SetScript("OnClick", function() MSC.SpellImpactLastLink = nil; Pin(nil) end)
     f.Pin = Pin
 
     -- ==========================================
@@ -455,9 +457,7 @@ end
 
 -- Opens the /sgj window on this tab
 function MSC.OpenSpellImpact()
-    for i, tab in ipairs(MSC.RegisteredTabs or {}) do
-        if tab.view == VIEW_KEY then MSC.OpenMainWindow(i); return end
-    end
+    MSC.OpenMainWindow(VIEW_KEY)
 end
 
 if MSC.RegisterPluginTab then

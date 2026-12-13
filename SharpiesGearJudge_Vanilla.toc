@@ -2,7 +2,7 @@
 ## Title: |cff00ccffSharpie's Gear Judge|r (Era Edition)
 ## Notes: The Final Verdict on your gear.
 ## Author: SuperSharpie
-## Version: 3.11.4-Era
+## Version: 3.12.0-Era
 ## SavedVariables: SGJ_Settings, SharpiesGearJudgeDB
 
 Libs\LibStub\LibStub.lua
@@ -49,10 +49,12 @@ Classes\ERA\Druid.lua
 Classes\ERA\GearPoints_Era.lua
 
 Interface.lua
+Skin.lua
 LootToast.lua
 EquipBest.lua
 WhatsNew.lua
 AddonPanel.lua
+Home.lua
 Judge.lua
 SGJ_API.lua
 
