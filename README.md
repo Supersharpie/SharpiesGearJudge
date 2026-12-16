@@ -42,6 +42,12 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.13.0 (Talents 1.5.1, Roadmap 3.6.1)
+
+- **Tooltip Sections:** Settings has a box for each part of Gear Judge's item tooltips, with a sample tooltip that changes as you tick them, so you can keep tooltips short.
+- **WoW Forever weights:** Warlock, Hunter and Mage leveling weights updated for the December 11 hotfix (Drain Life, Health Funnel, Healthstones, Mend Pet, Ice Barrier); Bear weights use Dire Bear Form from level 40.
+- **Fix:** the mouse wheel resizes the window anywhere over it, not only over the title row.
+
 ### 3.12.0 (Talents 1.5.0, Roadmap 3.6.0, Laboratory 3.1.7, XP 1.3.0)
 
 - **Home page:** a new first tab with your gear and the biggest upgrades in your bags, your talent build, Roadmap's best upgrades, XP, your Leveling Guide and Loot Tracker progress, and which of Sharpie's addons you have.
@@ -423,7 +429,6 @@ Gear is always judged without the buffs you happen to have on. These add the one
 - **Assume Consumables** — Assume temporary weapon buffs like Sharpening Stones or Weightstones.
 - **Gear for Raiding** (WoW Forever, on by default) — Only changes scores at levels 50-59 (at 60 the raid caps always apply). On: hit and tank defense count up to the raid caps, and your leveling weights slide toward your level-60 weights. Off: gear is judged for leveling until 60; turn it off if you won't raid. Greyed out while Gear for PvP is on.
 - **Gear for PvP** (WoW Forever, off by default) — Score gear for fighting other players. Saved for each spec.
-- **Show Other Spec on Tooltips** — With Dual Specialization, also show upgrades for your other spec.
 
 Your own racials are always applied.
 
@@ -431,6 +436,14 @@ Your own racials are always applied.
 
 - **Active Scoring Profile** — **Auto-Detect** picks a profile from your talents. It does not pick imported Pawn profiles. Hybrid builds may show an "uncertain" note in Stat Logic, so pick one by hand if needed.
 - **Delete Custom Profile** — Remove a profile you imported.
+
+### Tooltip Sections
+
+A box for each part of Gear Judge's item tooltips, all on by default, with a sample tooltip beside them that changes as you tick them.
+
+- **Essential:** Judge's Score · Upgrade or Downgrade % · Item Score.
+- **Helpful:** Verdict Profile · Off-spec upgrades · Show Other Spec on Tooltips (Dual Specialization) · Set bonus gained or broken · Show Spell Impact (WoW Forever) · Roster: your alts' upgrades (with Roster).
+- **Extra:** Judge's Notes and proc estimates · Projected enchant and gems · Stat gains and losses · Equipped tag and the ring or trinket compared · Safe to disenchant (enchanters).
 
 ### Off-Specs
 
@@ -507,7 +520,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.12.0 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.13.0 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

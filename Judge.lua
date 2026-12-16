@@ -588,6 +588,13 @@ local Scratch_Tooltip_Old = {}
 local Scratch_Tooltip_Diffs = {}
 local TEX_UP = "|TInterface\\AddOns\\SharpiesGearJudge\\Textures\\Upgrade.png:14:14:0:-2|t"
 local TEX_DOWN = "|TInterface\\AddOns\\SharpiesGearJudge\\Textures\\Downgrade.png:14:14:0:-2|t"
+MSC.TEX_UP, MSC.TEX_DOWN = TEX_UP, TEX_DOWN   -- the Tooltip Sections preview (Interface.lua) draws the same verdict
+
+-- 3.13.0 Tooltip Sections (Discord request): each block on item tooltips can be switched off in Settings. A section
+-- shows unless its setting is false, so a missing setting keeps today's tooltip.
+function MSC.TipOn(key)
+    return not (SGJ_Settings and SGJ_Settings[key] == false)
+end
 -- Judge's Note colours (read-only)
 local NOTE_CL_DEFAULT, NOTE_CR_DEFAULT = {r=0.85, g=0.6, b=1.0}, {r=0.64, g=0.21, b=0.93}
 local NOTE_CL_PVP, NOTE_CR_PVP = {r=1.0, g=0.6, b=0.6}, {r=1.0, g=0.2, b=0.2}
@@ -1026,7 +1033,7 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
         -- gear this character can't wear can still be safe to disenchant (enchanters)
         if link and (tooltip == GameTooltip or tooltip == ItemRefTooltip) then
             local added = false
-            if MSC.Enchanting and MSC.Enchanting.AddDisenchantLine then
+            if MSC.Enchanting and MSC.Enchanting.AddDisenchantLine and MSC.TipOn("TipDisenchant") then
                 local ok, a = pcall(MSC.Enchanting.AddDisenchantLine, tooltip, link)
                 added = ok and a
             end
@@ -1076,6 +1083,13 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
 
     -- [[ 6. SCORING DUPLICATE GUARD ]]
     -- (visibility is guaranteed by the gatekeeper above)
+    -- With the score line switched off (Tooltip Sections) there's no line to find: the last draw is remembered
+    -- instead, and counts only while the tooltip still holds as many lines as it had then (cleared or rebuilt, it has
+    -- fewer). OnTooltipCleared forgets it.
+    if not MSC.TipOn("TipScore") and tooltip.SGJ_DrawnLink == link and tooltip.SGJ_DrawnLines
+        and tooltip:NumLines() >= tooltip.SGJ_DrawnLines then
+        return
+    end
     if tooltipName then
         for i = 2, tooltip:NumLines() do
             local leftLine = _G[tooltipName .. "TextLeft" .. i]
@@ -1121,14 +1135,21 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
         local delta = newScore - oldScore
         
         -- [[ THE HEADER ]]
-        tooltip:AddLine(" ")
+        -- The blank line before the block goes in with its first line, so a tooltip with every section off gets none
+        local led = false
+        local function Lead() if not led then led = true; tooltip:AddLine(" ") end end
+        local On = MSC.TipOn
         -- Daylight UI's Rich card (TooltipManager.lua MSC.Rich): the score as a row and what it's
         -- worn with on a line of its own (beside the score it cut the item's name short)
         local rich = MSC.Rich and MSC.Rich.On(tooltip)
-        if rich then
+        if not On("TipScore") then
+            -- switched off (Tooltip Sections)
+        elseif rich then
+            Lead()
             MSC.Rich.Row(tooltip, MSC.Rich.Label(MSC.L["Judge's Score:"]), string_format("|cffffffff%.1f|r", newScore), nil, nil, MSC.L["Judge's Score:"])
             if contextMsg then MSC.Rich.Hint(tooltip, MSC.Rich.Plain(contextMsg)) end
         else
+            Lead()
             local scoreLabel = MSC.L["Judge's Score:"]
             if contextMsg then scoreLabel = scoreLabel .. " " .. contextMsg end
             tooltip:AddDoubleLine(scoreLabel, string_format("|cffffffff%.1f|r", newScore), 1, 0.82, 0)
@@ -1145,8 +1166,9 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
             end
             return s
         end
-        local itemScore = SlotScore(itemNewStats, link)
+        local itemScore = On("TipItemScore") and SlotScore(itemNewStats, link)
         if itemScore then
+            Lead()
             local txt = string_format("|cffffffff%.1f|r", itemScore)
             local wornLink = GetInventoryItemLink("player", slotId)
             if not isEquipped and wornLink and itemOldStats and next(itemOldStats) then
@@ -1163,23 +1185,27 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
         local _, _, capInfo = MSC.GetCurrentWeights()
         if capInfo then displayName = displayName .. " |cff00ff00(" .. capInfo .. " " .. MSC.L["Capped"] .. ")|r" end
         -- a long profile name squeezed the row's label to "Verd..." on the Daylight card: then one wrapping line instead
-        local vLabel = MSC.Rich.Label(MSC.L["Verdict Profile:"])
-        if rich and (#vLabel + #MSC.Rich.Plain(displayName)) > 30 then
-            MSC.Rich.Text(tooltip, MSC.L["Verdict Profile:"] .. " |cff00ccff" .. displayName .. "|r")
-        elseif rich then MSC.Rich.Row(tooltip, vLabel, "|cff00ccff" .. displayName .. "|r", nil, nil, MSC.L["Verdict Profile:"])
-        else tooltip:AddDoubleLine(MSC.L["Verdict Profile:"], "|cff00ccff" .. displayName .. "|r", 1, 0.82, 0) end
-        -- Uncrushable only counts with Holy Shield / Shield Block up (Helpers ApplyForeverUncrushable)
-        if type(MSC.UncrushableNeedsActive) == "string" then
-            tooltip:AddLine(string_format(MSC.L["Uncrushable only while %s is up: keep it up on bosses."], MSC.UncrushableNeedsActive), 0.6, 0.6, 0.6, true)
+        if On("TipProfile") then
+            Lead()
+            local vLabel = MSC.Rich.Label(MSC.L["Verdict Profile:"])
+            if rich and (#vLabel + #MSC.Rich.Plain(displayName)) > 30 then
+                MSC.Rich.Text(tooltip, MSC.L["Verdict Profile:"] .. " |cff00ccff" .. displayName .. "|r")
+            elseif rich then MSC.Rich.Row(tooltip, vLabel, "|cff00ccff" .. displayName .. "|r", nil, nil, MSC.L["Verdict Profile:"])
+            else tooltip:AddDoubleLine(MSC.L["Verdict Profile:"], "|cff00ccff" .. displayName .. "|r", 1, 0.82, 0) end
+            -- Uncrushable only counts with Holy Shield / Shield Block up (Helpers ApplyForeverUncrushable)
+            if type(MSC.UncrushableNeedsActive) == "string" then
+                tooltip:AddLine(string_format(MSC.L["Uncrushable only while %s is up: keep it up on bosses."], MSC.UncrushableNeedsActive), 0.6, 0.6, 0.6, true)
+            end
         end
 
         -- [[ THE EQUIPPED SPLIT ]]
         if isEquipped then
-            tooltip:AddLine(MSC.L["|cff00ffff* EQUIPPED *|r"])
+            if On("TipEquipped") then Lead(); tooltip:AddLine(MSC.L["|cff00ffff* EQUIPPED *|r"]) end
             -- Enchant Mode "Project Best": the worn item is scored with the best
             -- enchant for its slot too (so the comparison is like for like).
             -- Show which one, and whether the item already has it.
-            if SGJ_Settings and SGJ_Settings.EnchantMode == 3 and itemNewStats and itemNewStats.IS_PROJECTED and itemNewStats.ENCHANT_TEXT then
+            if On("TipProjections") and SGJ_Settings and SGJ_Settings.EnchantMode == 3 and itemNewStats and itemNewStats.IS_PROJECTED and itemNewStats.ENCHANT_TEXT then
+                Lead()
                 local name = CleanText(itemNewStats.ENCHANT_TEXT)
                 local eid = tonumber(string_match(link, "item:%-?%d+:(%-?%d+)")) or 0
                 local current = eid > 0 and MSC.EnchantDB and MSC.EnchantDB[eid]
@@ -1191,13 +1217,13 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                 tooltip:AddDoubleLine(MSC.L["Projected Enchant:"], name, 0, 1, 1, 1, 1, 1)
             end
         else
-            if equipLoc == "INVTYPE_FINGER" or equipLoc == "INVTYPE_TRINKET" then
+            if (equipLoc == "INVTYPE_FINGER" or equipLoc == "INVTYPE_TRINKET") and On("TipEquipped") then
                 local comparedItemLink = GetInventoryItemLink("player", slotId)
-                if comparedItemLink then tooltip:AddDoubleLine(MSC.L["vs."], comparedItemLink, 0.6, 0.6, 0.6, 1, 1, 1) end
+                if comparedItemLink then Lead(); tooltip:AddDoubleLine(MSC.L["vs."], comparedItemLink, 0.6, 0.6, 0.6, 1, 1, 1) end
             end
 
             -- [[ 3. JUDGE'S NOTES ]]
-            if link then
+            if link and On("TipNotes") then
                 local itemID = tonumber(string_match(link, "item:(%d+)"))
                 local noteDisplayed = false
 
@@ -1216,13 +1242,13 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                             end
                         end
                         if statStr ~= "" then
-                            tooltip:AddLine(" ")
+                            Lead(); tooltip:AddLine(" ")
                             tooltip:AddLine(MSC.L["Evaluated As: "] .. "|cff00ff00" .. statStr .. "|r", 1, 1, 1, true) 
                         end
                         
                         local rawRelicTable = MSC.CurrentClass.Relics or MSC.CurrentClass.Totems or MSC.CurrentClass.Idols
                         if rawRelicTable and type(rawRelicTable[itemID]) == "table" and rawRelicTable[itemID].note then
-                            tooltip:AddLine(" ")
+                            Lead(); tooltip:AddLine(" ")
                             tooltip:AddLine(MSC.L["Judge's Note: "] .. "|cffA335ED" .. rawRelicTable[itemID].note .. "|r", 0.85, 0.6, 1.0, true)
                             noteDisplayed = true
                         end
@@ -1244,11 +1270,11 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                     end
 
                     if entry and entry.note then
-                        tooltip:AddLine(" ")
+                        Lead(); tooltip:AddLine(" ")
                         local hexColor = string.format("ff%02x%02x%02x", cR.r*255, cR.g*255, cR.b*255)
                         tooltip:AddLine(MSC.L["Judge's Note: "] .. "|c" .. hexColor .. entry.note .. "|r", cL.r, cL.g, cL.b, true)
                     elseif not entry and itemNewStats and (itemNewStats._RAW_PROCS or itemNewStats._PROC_ESTIMATE) then
-                        tooltip:AddLine(" ")
+                        Lead(); tooltip:AddLine(" ")
                         -- Damage procs with no curated entry are scored as an estimate
                         -- (Helpers GetRawItemStats 4b); say how much.
                         local est = itemNewStats._PROC_ESTIMATE
@@ -1277,9 +1303,13 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
             -- [[ 4. UPGRADE/DOWNGRADE MATH ]]
             -- On Daylight UI's Rich card the verdict is a tag in the card's header (its color says which)
             local function Verdict(text, r, g, b)
+                Lead()
                 if rich then MSC.Rich.Tag(tooltip, MSC.Rich.Plain(text), { r, g, b }) else tooltip:AddLine(text) end
             end
-            if delta > 0.01 then 
+            local showVerdict = On("TipVerdict")
+            if not showVerdict then
+                -- switched off (Tooltip Sections)
+            elseif delta > 0.01 then
                 if oldScore > 0 then
                     local percentDiff = ((newScore - oldScore) / oldScore) * 100
                     Verdict(string_format(MSC.L["|cff00ff00%s Upgrade (+%.1f / +%.1f%%)|r"], TEX_UP, delta, percentDiff), 0, 1, 0)
@@ -1300,7 +1330,7 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
             -- A one-hander for a dual-wielder can go in either hand: the
             -- verdict above is for the hand where it gains the most, this
             -- line is the other hand's.
-            if equipLoc == "INVTYPE_WEAPON" and (slotId == 16 or slotId == 17) and MSC.CanDualWield() then
+            if showVerdict and equipLoc == "INVTYPE_WEAPON" and (slotId == 16 or slotId == 17) and MSC.CanDualWield() then
                 local otherSlot = (slotId == 16) and 17 or 16
                 local oNew, oOld = MSC:EvaluateUpgrade(link, otherSlot, weights, specName)
                 local d = (oNew or 0) - (oOld or 0)
@@ -1309,7 +1339,7 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                 tooltip:AddLine(string_format(fmt, string_format("%s%+.1f|r", color, d)), 0.7, 0.7, 0.7)
             end
 
-            if MSC.SetBonusScores and oldSetCounts and newSetCounts then
+            if MSC.SetBonusScores and oldSetCounts and newSetCounts and On("TipSetBonus") then
                 -- Only sets worn before or after the swap can change (not all 500+ sets).
                 local function CheckSet(setID)
                     local scores = MSC.SetBonusScores[setID]
@@ -1320,12 +1350,12 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                     if nC < oC then
                         for req, _ in pairs(scores) do
                             local rN = tonumber(req)
-                            if rN and oC >= rN and nC < rN then tooltip:AddLine(string_format(MSC.L["|cffff0000!!! WARNING: Breaking Set Bonus (%d) !!!|r"], rN)) end
+                            if rN and oC >= rN and nC < rN then Lead(); tooltip:AddLine(string_format(MSC.L["|cffff0000!!! WARNING: Breaking Set Bonus (%d) !!!|r"], rN)) end
                         end
                     elseif nC > oC then
                         for req, _ in pairs(scores) do
                             local rN = tonumber(req)
-                            if rN and nC >= rN and oC < rN then tooltip:AddLine(string_format(MSC.L["|cff00ff00+++ GAINED: %d-pc Set Bonus! +++|r"], rN)) end
+                            if rN and nC >= rN and oC < rN then Lead(); tooltip:AddLine(string_format(MSC.L["|cff00ff00+++ GAINED: %d-pc Set Bonus! +++|r"], rN)) end
                         end
                     end
                 end
@@ -1346,7 +1376,7 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
             -- doesn't make every item look like an upgrade. Leveling profiles
             -- follow your level (MSC.ResolveTrackedProfile).
             local trackedNow = {}
-            for pick in pairs(MSC.GetTrackedSpecs()) do
+            for pick in pairs(On("TipOffSpecs") and MSC.GetTrackedSpecs() or {}) do   -- off (Tooltip Sections): not even scored
                 local tSpec = MSC.ResolveTrackedProfile(pick)
                 if tSpec ~= specName and not trackedNow[tSpec] then
                     trackedNow[tSpec] = true
@@ -1370,6 +1400,7 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                             if tDelta > 0.01 then
                                 local prettySpec = (MSC.CurrentClass.PrettyNames and MSC.CurrentClass.PrettyNames[tSpec]) or tSpec
                                 local label = "|cff00ccff" .. prettySpec .. " |cff888888(" .. MSC.L["off-spec"] .. "):|r"
+                                Lead()
                                 tooltip:AddDoubleLine(label, string_format(MSC.L["|cff00ff00+%d (Upgrade)|r"], math_floor(tDelta)), 1, 1, 1, 1, 1, 1)
 
                                 if oSC and nSC and MSC.SetBonusScores then
@@ -1415,6 +1446,7 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                     if oDelta > 0.01 then
                         local pretty = (MSC.CurrentClass and MSC.CurrentClass.PrettyNames and MSC.CurrentClass.PrettyNames[oSpec]) or oSpec
                         local label = "|cff00ccff" .. MSC.SpecGroupName(other) .. " |cff888888(" .. pretty .. "):|r"
+                        Lead()
                         tooltip:AddDoubleLine(label, string_format(MSC.L["|cff00ff00+%d (Upgrade)|r"], math_floor(oDelta)), 1, 1, 1, 1, 1, 1)
                         if oSC and nSC and MSC.SetBonusScores then
                             for setID in pairs(oSC) do
@@ -1434,7 +1466,8 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
             end
 
             -- [[ 6. PROJECTIONS ]]
-            if itemNewStats and (itemNewStats.IS_PROJECTED or itemNewStats.GEMS_PROJECTED) then
+            if itemNewStats and (itemNewStats.IS_PROJECTED or itemNewStats.GEMS_PROJECTED) and On("TipProjections") then
+                led = true   -- its own blank line below
                 tooltip:AddLine(" ")
                 
                 if itemNewStats.ENCHANT_TEXT then 
@@ -1519,11 +1552,13 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                 end
             end
 
+            local showStats = On("TipStatChanges")
             local function PrintList(label, list, cR, cG, cB)
+                if not showStats then return end   -- switched off (Tooltip Sections)
                 local hp, lp = false, 0
                 for _, d in ipairs(list) do
                     if lp < 8 then 
-                        if not hp then tooltip:AddLine(label, cR, cG, cB); hp = true end
+                        if not hp then Lead(); tooltip:AddLine(label, cR, cG, cB); hp = true end
                         local name = d.label or (MSC.GetCleanStatName(d.key) or d.key)
                         local level = UnitLevel("player")
                         -- Era items give hit/crit/dodge/parry/block as a flat %, not a rating:
@@ -1586,7 +1621,7 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                     PrintList(MSC.L["Item Gains:"], itemGains, 0, 1, 0)
                     PrintList(MSC.L["Item Losses:"], itemLosses, 1, 0, 0)
                     
-                    if (#itemGains > 0 or #itemLosses > 0) and (#totalGains > 0 or #totalLosses > 0) then
+                    if showStats and (#itemGains > 0 or #itemLosses > 0) and (#totalGains > 0 or #totalLosses > 0) then
                         tooltip:AddLine(" ")
                     end
 
@@ -1607,13 +1642,16 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
     if not status then geterrorhandler()(err) end
 
     -- Enchanters: the "safe to disenchant" line goes in before the resize below, so the tooltip is laid out once
-    if (tooltip == GameTooltip or tooltip == ItemRefTooltip) and MSC.Enchanting and MSC.Enchanting.AddDisenchantLine then
+    if (tooltip == GameTooltip or tooltip == ItemRefTooltip) and MSC.Enchanting and MSC.Enchanting.AddDisenchantLine
+        and MSC.TipOn("TipDisenchant") then
         pcall(MSC.Enchanting.AddDisenchantLine, tooltip, link)
     end
     -- Roster's alt upgrades, also before the one Show below (a second Show flashes Daylight UI's Rich card)
     if (tooltip == GameTooltip or tooltip == ItemRefTooltip) and MSC.RosterTooltipLines then
         MSC.RosterTooltipLines(tooltip)
     end
+    -- for the duplicate guard above when the score line is switched off
+    tooltip.SGJ_DrawnLink, tooltip.SGJ_DrawnLines = link, tooltip:NumLines()
 
     -- [[ 8. THE MAGIC SNAP ]]
     if tooltip:IsVisible() then
@@ -1632,6 +1670,12 @@ end
 -- presence as proof the modern path works left every tooltip silently blank.
 -- EvaluateAndDrawTooltip's own duplicate guard makes it safe to hook both.
 do
+    -- Tooltip Sections: the remembered draw (duplicate guard with the score line off) ends when the tooltip is cleared
+    for _, tip in ipairs({ GameTooltip, ItemRefTooltip }) do
+        if tip and tip:HasScript("OnTooltipCleared") then
+            tip:HookScript("OnTooltipCleared", function(self) self.SGJ_DrawnLink = nil; self.SGJ_DrawnLines = nil end)
+        end
+    end
     if GameTooltip:HasScript("OnTooltipSetItem") then
         GameTooltip:HookScript("OnTooltipSetItem", function(self)
             if MSC.EvaluateAndDrawTooltip then

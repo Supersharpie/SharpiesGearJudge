@@ -3968,6 +3968,7 @@ function MSC.InitSettingsView(parent)
     local cbSimple = CreateCheck(MSC.L["Shorten Stat Names"], "SimplifyStats", MSC.L["Changes 'Spell Power' to 'SP', etc."], cbCompact, 0, -5)
     local cbColor = CreateCheck(MSC.L["Colorize Stats"], "ColorizeStats", MSC.L["Applies class/role colors to text."], cbSimple, 0, -5)
     -- SpellImpact.lua (Forever only: the spell data is Forever's)
+    local cbSpellVisual, syncSpellVisual   -- the Tooltip Sections card ticks the same setting and keeps this box in step
     if MSC.IsForever then
         local cbSpell = CreateCheck(MSC.L["Show Spell Impact"], "ShowSpellImpact", MSC.L["Shows how an item changes your main spells at the highest rank you know: damage or healing per second and per mana (melee: auto-attack damage per second and damage per use). Now in yellow, with the item in green (better) or red (worse). Against a mob of your level, before talents."], cbColor, 0, -5)
         -- 3.10.0: Spell Impact only while Shift is held (the verdict still shows); greyed out while Spell Impact is off
@@ -3978,6 +3979,7 @@ function MSC.InitSettingsView(parent)
         cbSpell:HookScript("OnClick", SyncSpellShift)
         cbSpellShift:HookScript("OnShow", SyncSpellShift)
         SyncSpellShift()
+        cbSpellVisual, syncSpellVisual = cbSpell, SyncSpellShift
         -- the Spell Impact tab (SpellImpactView.lua) holds its options
         local bSpell = CreateFrame("Button", nil, cVisuals, "UIPanelButtonTemplate")
         bSpell:SetSize(190, 22); bSpell:SetPoint("TOPLEFT", cbSpellShift, "BOTTOMLEFT", 6, -4)
@@ -4134,11 +4136,10 @@ function MSC.InitSettingsView(parent)
         table_insert(MSC.PvPToggleListeners, function(on) cbPvP:SetChecked(on); PaintRaidPrep(on) end)
         otherSpecAnchor = cbPvP
     end
-    -- Dual Specialization (Forever, SoD, TBC Anniversary): a line on item
-    -- tooltips for the spec you're not in.
+    -- Dual Specialization (Forever, SoD, TBC Anniversary): a line on item tooltips for the spec you're not in.
+    -- Its checkbox is in the Tooltip Sections card (3.13.0).
     local otherSpecTip = MSC.L["With Dual Specialization, item tooltips also show if an item is an upgrade for your other spec, scored with that spec's talents and profile against the best gear you own for it (worn, bags and bank). The scoring profile is saved separately for each spec."]
     if MSC.IsForever then otherSpecTip = otherSpecTip .. " " .. MSC.L["Gear for PvP is saved separately for each spec too."] end
-    CreateCheck(MSC.L["Show Other Spec on Tooltips"], "ShowOtherSpec", otherSpecTip, otherSpecAnchor, 0, -5)
 
     -- ==========================================
     -- SECTION 5: CHARACTER PROFILE (right column)
@@ -4184,6 +4185,193 @@ function MSC.InitSettingsView(parent)
     cProfile.Last = bDeleteProfile
 
     -- ==========================================
+    -- SECTION 5b: TOOLTIP SECTIONS (full width, 3.13.0)
+    -- ==========================================
+    -- Discord request (Azula): pick which Gear Judge blocks item tooltips show, like TSM's tooltip page, with a
+    -- sample tooltip beside the boxes that follows every tick. Judge.lua reads the same settings (MSC.TipOn).
+    local PlaceCards, RenderTipPreview
+    local cTips = CreateCard(SETTINGS_CONTENT_W)
+    local hTips = CreateHeader(MSC.L["Tooltip Sections"], MSC.L["Pick which parts of Gear Judge's text show on item tooltips. The sample tooltip beside the boxes changes as you tick them."])
+    local tipNote = cTips:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    tipNote:SetPoint("TOPLEFT", hTips, "BOTTOMLEFT", 0, -6)
+    tipNote:SetWidth(SETTINGS_COL_W - 2 * SETTINGS_PAD); tipNote:SetJustifyH("LEFT")
+    tipNote:SetText("|cff888888" .. MSC.L["Untick what you don't need to keep tooltips short."] .. "|r")
+
+    local rosterDB = function() return type(SGJ_RosterDB) == "table" and type(SGJ_RosterDB.settings) == "table" and SGJ_RosterDB.settings or nil end
+    -- { key, label, tip, group }; a getter/setter pair for settings kept elsewhere (Roster's own tooltip switch)
+    local TIP_ROWS = {
+        { group = MSC.L["Essential"] },
+        { key = "TipScore", label = MSC.L["Judge's Score"] },
+        { key = "TipVerdict", label = MSC.L["Upgrade or Downgrade %"] },
+        { key = "TipItemScore", label = MSC.L["Item Score (against what you wear)"] },
+        { group = MSC.L["Helpful"] },
+        { key = "TipProfile", label = MSC.L["Verdict Profile"] },
+        { key = "TipOffSpecs", label = MSC.L["Off-spec upgrades"] },
+        { key = "ShowOtherSpec", label = MSC.L["Show Other Spec on Tooltips"], tip = otherSpecTip },
+        { key = "TipSetBonus", label = MSC.L["Set bonus gained or broken"] },
+        { key = "ShowSpellImpact", label = MSC.L["Show Spell Impact"], forever = true },
+        { key = "RosterTip", label = MSC.L["Roster: your alts' upgrades"], roster = true,
+          get = function() local r = rosterDB(); return r and r.ShowTooltip ~= false end,
+          set = function(v) local r = rosterDB(); if r then r.ShowTooltip = v and true or false end end },
+        { group = MSC.L["Extra"] },
+        { key = "TipNotes", label = MSC.L["Judge's Notes and proc estimates"] },
+        { key = "TipProjections", label = MSC.L["Projected enchant and gems"] },
+        { key = "TipStatChanges", label = MSC.L["Stat gains and losses"] },
+        { key = "TipEquipped", label = MSC.L["Equipped tag and the ring or trinket compared"] },
+        { key = "TipDisenchant", label = MSC.L["Safe to disenchant (enchanters)"] },
+    }
+    local tipChecks, rel, lastTipCheck = {}, tipNote, nil
+    local rosterLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded or IsAddOnLoaded)("SharpiesGearJudge_Roster")
+    for _, row in ipairs(TIP_ROWS) do
+        if row.group then
+            local g = cTips:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+            g:SetPoint("TOPLEFT", rel, "BOTTOMLEFT", rel.GetChecked and 4 or 0, -8)
+            g:SetText(row.group); g:SetTextColor(1, 0.82, 0)
+            rel = g
+        elseif (not row.forever or MSC.IsForever) and (not row.roster or rosterLoaded) then
+            local cb = CreateCheck(row.label, row.key, row.tip, rel, rel.GetChecked and 0 or -4, rel.GetChecked and 0 or -2, row.get)
+            if row.set then cb:HookScript("OnClick", function(self) row.set(self:GetChecked()) end) end
+            cb:HookScript("OnClick", function() if RenderTipPreview then RenderTipPreview() end end)
+            tipChecks[row.key] = cb
+            rel, lastTipCheck = cb, cb
+        end
+    end
+    -- the same setting as the Tooltip Visuals box: keep both in step
+    if cbSpellVisual and tipChecks.ShowSpellImpact then
+        tipChecks.ShowSpellImpact:HookScript("OnClick", function(self)
+            cbSpellVisual:SetChecked(self:GetChecked()); if syncSpellVisual then syncSpellVisual() end
+        end)
+        cbSpellVisual:HookScript("OnClick", function(self)
+            tipChecks.ShowSpellImpact:SetChecked(self:GetChecked()); RenderTipPreview()
+        end)
+    end
+    -- the master switches above change the sample too
+    cb2:HookScript("OnClick", function() if RenderTipPreview then RenderTipPreview() end end)
+
+    -- [[ THE SAMPLE TOOLTIP ]] a real game tooltip, filled with made-up values in Judge.lua's order and colours
+    local PREVIEW_X = SETTINGS_COL_W + SETTINGS_GAP
+    local pvTitle = cTips:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    pvTitle:SetPoint("TOPLEFT", cTips, "TOPLEFT", PREVIEW_X, -SETTINGS_PAD - 22)
+    pvTitle:SetText(MSC.L["Preview"]); pvTitle:SetTextColor(1, 0.82, 0)
+    local pvNote = cTips:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    pvNote:SetPoint("LEFT", pvTitle, "RIGHT", 6, 0)
+    pvNote:SetText("|cff888888" .. MSC.L["(sample numbers)"] .. "|r")
+    local pv = CreateFrame("GameTooltip", "SGJ_TipSectionsPreview", cTips, "GameTooltipTemplate")
+    local spacer = CreateFrame("Frame", nil, cTips)   -- the card's bottom: the taller of the boxes and the sample
+    spacer:SetPoint("TOPLEFT", cTips, "TOPLEFT", 0, 0); spacer:SetSize(1, 1)
+    cTips.Last = spacer
+
+    local SAMPLE_SPELL = { MAGE = 133, WARLOCK = 686, PRIEST = 585, DRUID = 5176, SHAMAN = 403, HUNTER = 3044,
+        PALADIN = 635, WARRIOR = 78, ROGUE = 1752 }
+    local function SpellNameOf(id)
+        if C_Spell and C_Spell.GetSpellName then local ok, n = pcall(C_Spell.GetSpellName, id); if ok and n then return n end end
+        if GetSpellInfo then local ok, n = pcall(GetSpellInfo, id); if ok and n then return n end end
+        return "?"
+    end
+    local function Stat(key, fallback)
+        local n = MSC.GetCleanStatName and MSC.GetCleanStatName(key)
+        return n or _G[key] or fallback
+    end
+    local function SampleProfile()
+        local ok, _, spec = pcall(MSC.GetCurrentWeights)
+        return (ok and spec and (MSC.ProfileName(spec) or spec)) or "?", ok and spec or nil
+    end
+    local function SampleOffSpec(mainSpec)
+        local cls = MSC.CurrentClass
+        local names = cls and cls.PrettyNames
+        if not names then return "?" end
+        for pick in pairs(MSC.GetTrackedSpecs and MSC.GetTrackedSpecs() or {}) do
+            if pick ~= mainSpec and names[pick] then return names[pick] end
+        end
+        local keys = {}
+        for k in pairs(names) do if k ~= mainSpec then keys[#keys + 1] = k end end
+        table_sort(keys)
+        return keys[1] and names[keys[1]] or "?"
+    end
+
+    RenderTipPreview = function()
+        if not cTips:IsVisible() then return end
+        local On = MSC.TipOn
+        pv:SetOwner(cTips, "ANCHOR_NONE")
+        pv:ClearAllPoints(); pv:SetPoint("TOPLEFT", pvTitle, "BOTTOMLEFT", 0, -6)
+        -- the item's own lines
+        pv:AddLine(MSC.L["Sample Ring"], 0.12, 1, 0)
+        pv:AddLine(INVTYPE_FINGER or "Finger", 1, 1, 1)
+        pv:AddLine("+9 " .. Stat("ITEM_MOD_STAMINA_SHORT", "Stamina"), 1, 1, 1)
+        pv:AddLine("+6 " .. Stat("ITEM_MOD_INTELLECT_SHORT", "Intellect"), 1, 1, 1)
+        if not (SGJ_Settings and SGJ_Settings.HideTooltips) then
+            local led = false
+            local function Lead() if not led then led = true; pv:AddLine(" ") end end
+            local profile, mainSpec = SampleProfile()
+            if On("TipScore") then Lead(); pv:AddDoubleLine(MSC.L["Judge's Score:"], "|cffffffff412.6|r", 1, 0.82, 0) end
+            if On("TipItemScore") then
+                Lead(); pv:AddDoubleLine(MSC.L["Item Score:"], "|cffffffff31.4|r" .. string_format(MSC.L[" |cff999999(worn: %.1f)|r"], 24.2), 1, 0.82, 0)
+            end
+            if On("TipProfile") then Lead(); pv:AddDoubleLine(MSC.L["Verdict Profile:"], "|cff00ccff" .. profile .. "|r", 1, 0.82, 0) end
+            if On("TipEquipped") then
+                Lead(); pv:AddDoubleLine(MSC.L["vs."], "|cff1eff00[" .. MSC.L["Your Worn Ring"] .. "]|r", 0.6, 0.6, 0.6, 1, 1, 1)
+            end
+            if On("TipNotes") then
+                Lead(); pv:AddLine(" ")
+                pv:AddLine(string_format(MSC.L["Proc damage estimated as about %d Attack Power"], 14), 0.53, 0.53, 0.53, true)
+            end
+            if On("TipVerdict") then
+                Lead(); pv:AddLine(string_format(MSC.L["|cff00ff00%s Upgrade (+%.1f / +%.1f%%)|r"], MSC.TEX_UP or "", 7.2, 1.8))
+            end
+            if On("TipSetBonus") then Lead(); pv:AddLine(string_format(MSC.L["|cff00ff00+++ GAINED: %d-pc Set Bonus! +++|r"], 2)) end
+            if MSC.IsForever and SGJ_Settings and SGJ_Settings.ShowSpellImpact then
+                pv:AddLine(" ")
+                pv:AddDoubleLine(MSC.L["Spell Impact:"], MSC.L["now > with this item"], 1, 0.82, 0, 0.6, 0.6, 0.6)
+                local _, cls = UnitClass("player")
+                local l = { a = { 120, 41.2, 1.12 }, b = { 124, 42.6, 1.16 }, heal = (cls == "PALADIN"),
+                            physical = (cls == "WARRIOR" or cls == "ROGUE") }
+                local ok, text = pcall(MSC.SpellImpactValueText, l)
+                pv:AddDoubleLine(SpellNameOf(SAMPLE_SPELL[cls] or 133), ok and text or "", 1, 1, 1, 1, 1, 1)
+            end
+            if On("TipOffSpecs") then
+                Lead(); pv:AddDoubleLine("|cff00ccff" .. SampleOffSpec(mainSpec) .. " |cff888888(" .. MSC.L["off-spec"] .. "):|r",
+                    string_format(MSC.L["|cff00ff00+%d (Upgrade)|r"], 5), 1, 1, 1, 1, 1, 1)
+            end
+            if On("ShowOtherSpec") and MSC.HasDualSpec and MSC.HasDualSpec() then
+                local ok, g = pcall(MSC.SpecGroupName, (MSC.GetActiveSpecGroup() == 1) and 2 or 1)
+                Lead(); pv:AddDoubleLine("|cff00ccff" .. (ok and g or "?") .. " |cff888888(" .. SampleOffSpec(mainSpec) .. "):|r",
+                    string_format(MSC.L["|cff00ff00+%d (Upgrade)|r"], 3), 1, 1, 1, 1, 1, 1)
+            end
+            if On("TipProjections") then
+                pv:AddLine(" "); led = true
+                pv:AddDoubleLine(MSC.L["Projected Enchant:"], MSC.L["Best Available"], 0, 1, 1, 1, 1, 1)
+            end
+            if On("TipStatChanges") then
+                Lead()
+                pv:AddLine(MSC.L["Gains:"], 0, 1, 0)
+                pv:AddDoubleLine("  " .. Stat("ITEM_MOD_INTELLECT_SHORT", "Intellect"), "+6", 1, 1, 1, 0, 1, 0)
+                pv:AddLine(MSC.L["Losses:"], 1, 0, 0)
+                pv:AddDoubleLine("  " .. Stat("ITEM_MOD_SPIRIT_SHORT", "Spirit"), "-4", 1, 1, 1, 1, 0, 0)
+            end
+            if On("TipDisenchant") then
+                pv:AddLine(MSC.L["Safe to disenchant: no upgrade for you, your off-specs or your alts."], 0.6, 0.8, 1, true)
+            end
+            if tipChecks.RosterTip and tipChecks.RosterTip:GetChecked() then
+                pv:AddLine(" ")
+                pv:AddLine("|cff00ccff" .. MSC.L["Roster upgrades:"] .. "|r")
+                pv:AddDoubleLine("  |cffc69b6d" .. MSC.L["Your alt"] .. "|r |cff888888(42)|r",
+                    "|cffaaaaaa+4% " .. MSC.L["small"] .. "|r |cff888888-|r |cff00ff00" .. MSC.L["now"] .. "|r", 1, 1, 1, 1, 1, 1)
+            end
+        end
+        pv:Show()
+        pv:SetFrameStrata(cTips:GetFrameStrata()); pv:SetFrameLevel(cTips:GetFrameLevel() + 5)
+        -- grow the card to the taller side, then re-stack the cards under it
+        local top, colBottom, pvBottom = cTips:GetTop(), lastTipCheck and lastTipCheck:GetBottom(), pv:GetBottom()
+        if top and colBottom and pvBottom then
+            spacer:SetHeight(math.max(top - colBottom, top - pvBottom, 1))
+            cTips:SetHeight(spacer:GetHeight() + SETTINGS_PAD)
+            if PlaceCards then PlaceCards() end
+        end
+    end
+    cTips:SetScript("OnShow", function() RenderTipPreview() end)
+    cTips:SetScript("OnHide", function() pv:Hide() end)
+
+    -- ==========================================
     -- SECTION 6: OFF-SPECS (full width, below both columns)
     -- ==========================================
     -- Ticks are saved for this character (MSC.SetTrackedSpec). Items are judged
@@ -4223,6 +4411,7 @@ function MSC.InitSettingsView(parent)
     -- ==========================================
     local leftCol = { cInterface, cVisuals }
     local rightCol = { cLogic, cBuffs, cProfile }
+    local wide = { cTips, cSpecs }   -- full width, below both columns
     local function Stack(col, x)
         local y = 0
         for i, c in ipairs(col) do
@@ -4235,10 +4424,14 @@ function MSC.InitSettingsView(parent)
         local yL = Stack(leftCol, 0)
         local yR = Stack(rightCol, SETTINGS_COL_W + SETTINGS_GAP)
         local top = math.max(yL, yR)
-        cSpecs:ClearAllPoints(); cSpecs:SetPoint("TOPLEFT", sChild, "TOPLEFT", 0, -top)
-        sChild:SetHeight(top + cSpecs:GetHeight() + 10)
+        for _, c in ipairs(wide) do
+            c:ClearAllPoints(); c:SetPoint("TOPLEFT", sChild, "TOPLEFT", 0, -top)
+            top = top + c:GetHeight() + SETTINGS_GAP
+        end
+        sChild:SetHeight(top - SETTINGS_GAP + 10)
     end
     Place()
+    PlaceCards = Place   -- the Tooltip Sections preview grows and shrinks as boxes are ticked
 
     -- Card heights come from their contents, which only have positions once shown: measure on the first frame, then re-stack.
     sChild:SetScript("OnUpdate", function(self)
@@ -4249,12 +4442,13 @@ function MSC.InitSettingsView(parent)
         for _, c in ipairs(cards) do c:SetHeight(c:GetTop() - c.Last:GetBottom() + SETTINGS_PAD) end
         Place()
         self:SetScript("OnUpdate", nil)
+        if RenderTipPreview then RenderTipPreview() end
     end)
 
     -- ==========================================
     -- SECTION LIST BUTTONS
     -- ==========================================
-    local navOrder = { cInterface, cVisuals, cLogic, cBuffs, cProfile, cSpecs }
+    local navOrder = { cInterface, cVisuals, cLogic, cBuffs, cProfile, cTips, cSpecs }
     local navButtons = {}
     local function CardOffset(c) local ct, st = c:GetTop(), sChild:GetTop(); return (ct and st) and (st - ct) or 0 end
     local function HighlightNav(active)
@@ -4532,11 +4726,16 @@ function MSC.ToggleMainMenu()
     f.Header:SetHeight(MAIN_TITLE_H + MAIN_TABS_H); f.Header:EnableMouse(true); f.Header:RegisterForDrag("LeftButton")
     f.Header:SetScript("OnMouseDown", NoteDown); f.Header:SetScript("OnMouseUp", StopMove)
     f.Header:SetScript("OnDragStart", StartMove); f.Header:SetScript("OnDragStop", StopMove)
-    f.Header:SetScript("OnMouseWheel", function(self, delta)
+    -- Mouse wheel scales the window (0.6-1.4). 3.13.0: the whole window, not only the title row: the footer's
+    -- "Scroll to Scale" hint sat where the wheel did nothing (Discord bug report 12-15). Lists and the 3D model
+    -- keep their own wheel (scrolling, zoom): the frame under the mouse with a wheel handler gets it first.
+    local function ScaleWheel(_, delta)
         if f.isMoving then return end
         local cur = f:GetScale(); if delta > 0 then cur = cur + 0.05 else cur = cur - 0.05 end
         if cur < 0.6 then cur = 0.6 end; if cur > 1.4 then cur = 1.4 end; f:SetScaleKeepCorner(cur)
-    end)
+    end
+    f:EnableMouseWheel(true); f:SetScript("OnMouseWheel", ScaleWheel)
+    f.Header:EnableMouseWheel(true); f.Header:SetScript("OnMouseWheel", ScaleWheel)
 
     f.Title = f.Header:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge"); f.Title:SetPoint("TOPLEFT", MAIN_PAD + 4, -10)
     f.Title:SetText("Sharpie's Gear Judge"); f.Title:SetTextColor(unpack(T.Accent))
@@ -5134,6 +5333,9 @@ function MSC.ApplySettingsDefaults()
         GearForPvP = false,    -- Forever: PvP model over every profile (MSC.ApplyForeverPvP); per spec in SpecSettings
         ShowOtherSpec = true,  -- Dual Specialization: tooltip line for the inactive spec
         ShowSpellImpact = true, -- SpellImpact.lua (Forever): spells now > with the item (on by default from 3.5.0, user)
+        -- 3.13.0 Tooltip Sections: every block on item tooltips, on by default (Judge.lua MSC.TipOn)
+        TipScore = true, TipVerdict = true, TipItemScore = true, TipProfile = true, TipOffSpecs = true, TipSetBonus = true,
+        TipNotes = true, TipProjections = true, TipStatChanges = true, TipEquipped = true, TipDisenchant = true,
         SpellImpactShiftOnly = false, -- 3.10.0: Spell Impact only while Shift is held
         ShieldTankNo2H = true, -- shield tanks never see a two-hander as an upgrade
         RaidBuffPreset = "off",

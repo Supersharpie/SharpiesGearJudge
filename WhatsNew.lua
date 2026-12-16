@@ -19,7 +19,14 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    -- v3.13.0 (with Talents 1.5.1, Roadmap 3.6.1)
+    { text = "Settings > Tooltip Sections: turn each part of Gear Judge's item tooltips on or off, with a sample tooltip that changes as you tick the boxes." },
+    { text = "The mouse wheel now resizes the Gear Judge window anywhere over it, not only over the title row." },
+    { text = "Warlock, Hunter, Mage and Bear Druid: weights updated for the December 11 hotfix. Bear weights now use Dire Bear Form from level 40.", forever = true },
+    { text = "Talents: new Affliction and Demonology solo and Destruction PvP leveling orders for the December 11 hotfix, and corrected build descriptions.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { text = "Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs an update.", plugin = "SharpiesGearJudge_Roadmap" },
     -- v3.12.0 (with Roadmap 3.6.0, Talents 1.5.0, Laboratory 3.1.7, XP 1.3.0)
+    { version = "v3.12.0" },
     { text = "Home page: a new first tab with your gear and bag upgrades, your talent build, Roadmap's best upgrades, XP, your Leveling Guide and Loot Tracker progress, and which of Sharpie's addons you have." },
     { text = "Stat Logic: click a stat to see why it is worth that: your talents, caps, later levels and your gear." },
     { text = "Minimap button: hover it for your total score, upgrades in your bags, talent points to spend and time to level. Titan Panel and ElvUI can show the score and upgrades too." },

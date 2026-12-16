@@ -1,5 +1,22 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.13.0
+
+### ✨ New
+- **Tooltip Sections** (Settings): switch each part of the item tooltip on or off: Judge's Score, Upgrade/Downgrade %, Item Score, Verdict Profile, off-spec and other-spec lines, set bonus warnings, Spell Impact, Roster's alt lines, Judge's Notes, projected enchants and gems, Gains/Losses, the Equipped tag and the safe-to-disenchant line. A sample tooltip beside the boxes changes as you tick them. Everything stays on until you untick it.
+
+### 🔧 Changes
+- **Show Other Spec on Tooltips** moved from Buff Assumptions to Tooltip Sections.
+
+### 🔧 Leveling Weights (WoW Forever)
+- Warlock: the December 11 hotfix is in the models (Drain Life ranks 1-5, Health Funnel +25%, Healthstones +25%). Every Warlock solo, dungeon and PvP leveling weight is measured again, with the new Affliction and Demonology solo and Destruction PvP builds. Talent builds: see Talents 1.5.1.
+- Hunter: Mend Pet +25% (December 11). The solo, dungeon and PvP leveling weights are measured again.
+- Mage: Ice Barrier ranks 1-3 absorb more (December 11). The solo, AoE, dungeon and PvP leveling weights are measured again.
+- Bear Druid: the Bear solo and PvP leveling weights now use Dire Bear Form from level 40 and the December 7 Thick Hide; Stamina, Hp5, Spirit and Intellect moved, Armor and Defense did not.
+
+### 🐛 Fixes
+- **Scroll to Scale:** the mouse wheel now resizes the window anywhere on it, including the footer where the hint is. Before, it only worked over the title and tab row. Lists still scroll and the character model still zooms.
+
 ## 🚀 v3.12.0
 
 ### ✨ New
