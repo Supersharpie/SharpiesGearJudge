@@ -42,6 +42,13 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.13.1 (Talents 1.5.2)
+
+- **WoW Forever weights:** Warrior, Paladin, Priest and Shaman leveling weights updated for the December 15 class changes (Mortal Strike, Spearing Strike, Holy Shock, Illumination, Soul Warding, Penance, Riptide, Purification and more). Holy Paladin raid weights follow the new Holy: Raid build.
+- **Talents, December 15:** new talent orders for 10 leveling builds and 3 level-60 builds, with rewritten build descriptions. Arms: Solo Leveling is now the fastest Warrior solo build.
+- **Spell Impact:** numbers from the December 15 game data.
+- **Fixes:** Shaman dungeon tank weights no longer value Parry far above Dodge, and two-hander Warriors without Mortal Strike value weapon speed correctly.
+
 ### 3.13.0 (Talents 1.5.1, Roadmap 3.6.1)
 
 - **Tooltip Sections:** Settings has a box for each part of Gear Judge's item tooltips, with a sample tooltip that changes as you tick them, so you can keep tooltips short.
@@ -520,7 +527,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.13.0 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.13.1 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

@@ -2934,6 +2934,10 @@ L["The mouse wheel now resizes the Gear Judge window anywhere over it, not only 
 L["Warlock, Hunter, Mage and Bear Druid: weights updated for the December 11 hotfix. Bear weights now use Dire Bear Form from level 40."] = "Hexenmeister, Jäger, Magier und Bärendruide: Gewichte für den Hotfix vom 11. Dezember aktualisiert. Bär-Gewichte nutzen ab Stufe 40 die Terrorbärengestalt."
 L["Talents: new Affliction and Demonology solo and Destruction PvP leveling orders for the December 11 hotfix, and corrected build descriptions."] = "Talente: neue Reihenfolgen für Gebrechen und Dämonologie (Solo) und Zerstörung (PvP-Leveln) nach dem Hotfix vom 11. Dezember, dazu korrigierte Build-Beschreibungen."
 L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs an update."] = "Roadmap: funktioniert mit dem neuesten QuestieDB, das nicht mehr meldet, Roadmap brauche ein Update."
+-- 3.13.1 What's New
+L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "Krieger, Paladin, Priester und Schamane: Gewichte für die Klassenänderungen vom 15. Dezember aktualisiert, und die Zauberwirkung zeigt die neuen Werte."
+L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "Talente: neue Reihenfolgen für Krieger, Paladin, Priester und Schamane nach den Klassenänderungen vom 15. Dezember, mit neu geschriebenen Build-Beschreibungen."
+L["Shaman tank weights no longer value Parry far above Dodge."] = "Die Gewichte für Schamanen-Tanks bewerten Parieren nicht mehr weit über Ausweichen."
 L["Roster upgrades:"] = "Roster-Upgrades:"
 L["small"] = "klein"
 L["now"] = "jetzt"

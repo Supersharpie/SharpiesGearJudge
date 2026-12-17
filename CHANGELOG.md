@@ -1,5 +1,22 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.13.1
+
+### 🔧 Leveling Weights (WoW Forever): December 15 class update
+- Warrior: Mortal Strike's 150% weapon damage, Spearing Strike's 15 Rage and the new Enrage are in the models. The solo, dungeon and PvP leveling weights are measured again with the new Arms and Fury talent orders (Talents 1.5.2).
+- Warrior: weapon speed on a two-hander without Mortal Strike is worth about half the Arms value from level 40 (was a third), and Spearing Strike, Bloodthrill and Improved Slam no longer add speed on top of weights that already count them.
+- Paladin: Holy Shock and Oath of Light healing, Illumination's 70% refund, Infusion of Light and Light's Vigil are in the models. The healer leveling weights and the Holy raid weights (with the new Holy: Raid build) are measured again; Illumination's share of Crit and Intellect follows the 70%.
+- Priest: Soul Warding, Penance healing and Power Infusion are in the models. The healer leveling weights are measured again with the new Discipline talent orders, and the Shadow and Smite leveling weights with them.
+- Shaman: Riptide, Purification, Tidal Focus and Mana Tide Totem are in the models. The healer leveling weights are measured again, and Purification also counts its faster Healing Wave and Chain Heal.
+- Level 60: the pre-raid weights of the Arms, Holy Paladin, Discipline Priest and Restoration Shaman raid builds are measured again for December 15. Discipline values Crit and Intellect less.
+
+### 🔧 Spell Impact (WoW Forever)
+- Numbers from the December 15 game data: Holy Shock and Penance heal for more, Riptide gets more from spell power, Mortal Strike hits for 150% weapon damage and Spearing Strike no longer costs Rage. Also the earlier hotfixes to Mend Pet, Health Funnel, Judgement of Fury, Eviscerate, Rupture, Garrote, Hemorrhage and Mutilate.
+
+### 🐛 Fixes
+- Shaman dungeon tank weights: Parry was worth far more than Dodge from level 50. It now matches Dodge.
+- Paladin dungeon tank weights: Dodge and Parry in best gear are measured again.
+
 ## 🚀 v3.13.0
 
 ### ✨ New

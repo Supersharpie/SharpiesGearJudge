@@ -2220,6 +2220,10 @@ L["The mouse wheel now resizes the Gear Judge window anywhere over it, not only 
 L["Warlock, Hunter, Mage and Bear Druid: weights updated for the December 11 hotfix. Bear weights now use Dire Bear Form from level 40."] = "흑마법사, 사냥꾼, 마법사, 곰 드루이드: 12월 11일 핫픽스에 맞춰 가중치를 업데이트했습니다. 곰 가중치는 40레벨부터 광포한 곰 변신을 기준으로 합니다."
 L["Talents: new Affliction and Demonology solo and Destruction PvP leveling orders for the December 11 hotfix, and corrected build descriptions."] = "특성: 12월 11일 핫픽스에 맞춘 고통·악마 솔로 레벨업과 파괴 PvP 레벨업의 새 특성 순서, 그리고 빌드 설명 수정."
 L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs an update."] = "Roadmap: 최신 QuestieDB와 호환되어 더 이상 Roadmap에 업데이트가 필요하다는 메시지가 나오지 않습니다."
+-- 3.13.1 What's New
+L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "전사, 성기사, 사제, 주술사: 12월 15일 직업 변경에 맞춰 가중치를 업데이트했으며, 주문 영향이 새 수치를 보여줍니다."
+L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "특성: 12월 15일 직업 변경에 맞춘 전사, 성기사, 사제, 주술사의 새 특성 순서와 새로 쓴 빌드 설명."
+L["Shaman tank weights no longer value Parry far above Dodge."] = "주술사 탱커 가중치가 더 이상 무기 막기를 회피보다 훨씬 높게 평가하지 않습니다."
 L["Roster upgrades:"] = "Roster 업그레이드:"
 L["small"] = "작음"
 L["now"] = "지금"

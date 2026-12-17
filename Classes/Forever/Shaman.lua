@@ -392,8 +392,10 @@ function Shaman:ApplyScalers(weights, currentSpec)
         Scale(weights, { "ITEM_MOD_FIRE_DAMAGE_SHORT" }, 0.44)
     end
 
-    -- Purification (Restoration t6, 5 ranks, Same as Classic): +2%/rank
-    -- universal healing done
+    -- Purification (Restoration t6, 5 ranks): +2%/rank healing done and, since the
+    -- Dec 15 2026 update, Healing Wave and Chain Heal 0.1 s faster a rank. In sheal's
+    -- dungeon capacity (40-59) the cast time adds about +0.5%/rank more, so the
+    -- leveling rows take 2.5%/rank.
     local rPurify = Rank("PURIFICATION")
     -- Healing Way (Restoration t5, 3 ranks): +8%/rank Healing Wave healing --
     -- the dominant Resto heal, so treated like a broad healing-done scaler
@@ -404,7 +406,7 @@ function Shaman:ApplyScalers(weights, currentSpec)
         -- gains the full m while Int, Spirit, Mp5 and crit gain their shares.
         if rPurify > 0 or rHealWay > 0 then
             local sHW = (level < 20) and 1.0 or ((level <= 35) and 0.68 or 0.33)
-            local m = (1 + 0.02 * rPurify) * (1 + 0.08 * rHealWay * sHW)
+            local m = (1 + 0.025 * rPurify) * (1 + 0.08 * rHealWay * sHW)
             Scale(weights, { "ITEM_MOD_SPELL_HEALING_DONE_SHORT" }, m)
             Scale(weights, { INT }, 1 + 0.40 * (m - 1))
             Scale(weights, { SPI }, 1 + 0.85 * (m - 1))

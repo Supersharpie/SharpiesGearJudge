@@ -19,6 +19,11 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    -- v3.13.1 (with Talents 1.5.2)
+    { text = "Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers.", forever = true },
+    { text = "Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { text = "Shaman tank weights no longer value Parry far above Dodge.", forever = true },
+    { version = "v3.13.0" },
     -- v3.13.0 (with Talents 1.5.1, Roadmap 3.6.1)
     { text = "Settings > Tooltip Sections: turn each part of Gear Judge's item tooltips on or off, with a sample tooltip that changes as you tick the boxes." },
     { text = "The mouse wheel now resizes the Gear Judge window anywhere over it, not only over the title row." },

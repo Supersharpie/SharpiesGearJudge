@@ -321,11 +321,13 @@ function Paladin:ApplyScalers(weights, currentSpec)
         end
 
         -- Illumination (Holy t4, 5 ranks), relative to the ranks baked into the
-        -- anchors: 0 at 20, 1 at 25, 5 from 30.
+        -- anchors: 0 at 20, 1 at 25, 5 from 30. Dec 15 2026: crits refund 70% of the
+        -- cost (was 50%), so the mana parts fitted at 50% (crit 0.39 of 1, Intellect
+        -- 0.09) grow 1.4x and the splits become crit 0.53 / 0.47, Intellect 0.88 / 0.12.
         local bIll = MSC.ForeverLevelLerp({ {20, 0}, {25, 1}, {30, 5} }, level)
         local rIll = Rank("ILLUMINATION")
-        Mul("ITEM_MOD_SPELL_CRIT_RATING_SHORT", (0.61 + 0.39 * rIll / 5) / (0.61 + 0.39 * bIll / 5))
-        Mul("ITEM_MOD_INTELLECT_SHORT", (0.91 + 0.09 * rIll / 5) / (0.91 + 0.09 * bIll / 5))
+        Mul("ITEM_MOD_SPELL_CRIT_RATING_SHORT", (0.53 + 0.47 * rIll / 5) / (0.53 + 0.47 * bIll / 5))
+        Mul("ITEM_MOD_INTELLECT_SHORT", (0.88 + 0.12 * rIll / 5) / (0.88 + 0.12 * bIll / 5))
 
         -- Reverence (Holy t2): Spirit regenerates in combat only through it. In
         -- shares of regen kept while casting: baked 0 at 15, 10% at 20, 30% from

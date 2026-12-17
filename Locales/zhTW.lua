@@ -2215,6 +2215,10 @@ L["The mouse wheel now resizes the Gear Judge window anywhere over it, not only 
 L["Warlock, Hunter, Mage and Bear Druid: weights updated for the December 11 hotfix. Bear weights now use Dire Bear Form from level 40."] = "術士、獵人、法師與熊德：權重已依 12 月 11 日熱修正更新。熊的權重從 40 級起以巨熊形態計算。"
 L["Talents: new Affliction and Demonology solo and Destruction PvP leveling orders for the December 11 hotfix, and corrected build descriptions."] = "天賦：依 12 月 11 日熱修正更新痛苦與惡魔學識單人練功、毀滅 PvP 練功的天賦順序，並修正配置說明。"
 L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs an update."] = "Roadmap：支援最新版 QuestieDB，不再提示 Roadmap 需要更新。"
+-- 3.13.1 What's New
+L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "戰士、聖騎士、牧師與薩滿：權重已依 12 月 15 日職業調整更新，法術影響也顯示新數值。"
+L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "天賦：依 12 月 15 日職業調整更新戰士、聖騎士、牧師與薩滿的天賦順序，並重寫配置說明。"
+L["Shaman tank weights no longer value Parry far above Dodge."] = "薩滿坦克權重不再把招架評得遠高於閃躲。"
 L["Roster upgrades:"] = "角色名冊升級："
 L["small"] = "小"
 L["now"] = "現在"

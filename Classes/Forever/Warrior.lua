@@ -293,35 +293,17 @@ function Warrior:ApplyScalers(weights, currentSpec)
         if extra > 0 then Mul("MSC_WEAPON_SPEED", 1 + 0.7 * extra / 6.9) end
     end
 
-    -- Mortal Strike speed gate (Arms t7, level 40, 1 rank): the 40-59 anchors
-    -- assume Mortal Strike. Without it weapon speed is worth ~1/3 (Overpower +
-    -- Slam 0.06/s against 0.18/s with MS). Leveling 2H rows only.
-    local noMS2H = isLevelingTwoH and Rank("MORTAL_STRIKE") == 0
-    if noMS2H and level >= 40 then
-        Mul("MSC_WEAPON_SPEED", 0.33)
-    end
-
-    -- Speed hooks below only apply while Mortal Strike is missing (with it the
-    -- anchors already cover them). D = typical 2H weapon DPS by level (0 below 25).
-    if noMS2H and weights["MSC_WEAPON_SPEED"] then
-        local D = 0
-        if level >= 25 then
-            D = MSC.ForeverLevelLerp({ {25, 19}, {30, 22.8}, {35, 27.3}, {39, 31.7} }, level)
-        end
-
-        -- Spearing Strike (Arms t4, level 25, 1 rank): 40% weapon damage about
-        -- every 20 s, +0.22 x D.
-        if Rank("SPEARING_STRIKE") > 0 then Add("MSC_WEAPON_SPEED", 0.22 * D) end
-
-        -- Bloodthrill (Arms t5, level 30, 5 ranks): +4%/rank Overpower chance
-        -- on hit, +0.09 x D per rank.
-        local rBT = Rank("BLOODTHRILL")
-        if rBT > 0 then Add("MSC_WEAPON_SPEED", 0.09 * D * rBT) end
-
-        -- Improved Slam (Arms t6, level 35, 2 ranks): shorter Slam cooldown,
-        -- +0.05 x D per rank.
-        local rIS = Rank("IMP_SLAM")
-        if rIS > 0 then Add("MSC_WEAPON_SPEED", 0.05 * D * rIS) end
+    -- Two-hander without Mortal Strike from 40 (2026-12-16 rebuild): the 40-59
+    -- anchors are WARRIOR_SOLO's (Mortal Strike, Bloodthrill, Improved Slam,
+    -- Weaponmaster). Mortal Strike itself is normalized, so wmodel prices speed
+    -- the same without it (0.95-1.12x); what lowers speed is the Fury two-hander
+    -- kit (Bloodthirst, no Arms speed talents): 0.65 / 0.59 / 0.54 / 0.58 / 0.41 of
+    -- the anchor at 40 / 45 / 50 / 55 / 59. Below 40 the anchors already hold
+    -- Spearing Strike, Bloodthrill and Improved Slam, so no per-talent adds (the
+    -- old ones counted them twice; the old x0.33 gate was fitted before MS was
+    -- normalized).
+    if isLevelingTwoH and level >= 40 and Rank("MORTAL_STRIKE") == 0 then
+        Mul("MSC_WEAPON_SPEED", MSC.ForeverLevelLerp({ {40, 0.63}, {59, 0.45} }, level))
     end
 
     -- Bloodthirst (Fury t7, level 40): the dual-wield rows from 40 assume it,
