@@ -10,37 +10,40 @@ Unlike addons that give items static points (e.g. "Hit = 10 pts"), SGJ understan
 
 ## 🗺️ WoW Forever Build Progress
 
-Every build and its stat weights have been re-measured on **real gear** picked from the current items, in place of an older gear estimate: leveling builds on quest rewards and dungeon gear, raid builds from a fresh level 60 (the best leveling gear) to pre-raid best in slot.
+Every build and its stat weights have been re-measured on **real gear** picked from the current items, in place of an older gear estimate: leveling builds on quest rewards and dungeon gear, raid builds from a fresh level 60 (the best leveling gear) through pre-raid best in slot (vendor gear included) to Tier 1.
 
 | Class | Solo leveling | Dungeon leveling | PvP leveling | Raid (60) | Farming (60) |
 |---|---|---|---|---|---|
-| Warrior | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | — |
-| Rogue | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | — |
-| Hunter | ✅ Done (3.10.1) | ✅ Done (3.10.1) | ✅ Done (3.10.1) | ✅ Pre-raid (3.10.1) | — |
-| Paladin | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | ✅ Done (3.10.1) |
-| Mage | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.10.1) |
-| Warlock | ✅ Done (3.9.9) | ✅ Done (3.10.0) | ✅ Done (3.10.0) | ✅ Pre-raid (3.9.4) | ✅ Done (3.10.1) |
-| Priest | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | ✅ Done (3.10.1) |
-| Shaman | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | — |
-| Druid | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Done (3.11.1) | ✅ Pre-raid (3.11.1) | ✅ Done (3.10.1) |
+| Warrior | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | — |
+| Rogue | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | — |
+| Hunter | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | — |
+| Paladin | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | ✅ Done (3.10.1) |
+| Mage | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | ✅ Done (3.10.1) |
+| Warlock | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | ✅ Done (3.10.1) |
+| Priest | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | ✅ Done (3.10.1) |
+| Shaman | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | — |
+| Druid | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Done (3.14.0) | ✅ Tier 1 (3.14.0) | ✅ Done (3.10.1) |
 
-✅ done on real gear (raid: up to pre-raid gear, **Experimental** until tried at 60) · 🔄 in progress · ⏳ planned. Raid gear past pre-raid comes once the raids open.
+✅ done on real gear (raid: a fresh 60 through pre-raid to Tier 1, **Experimental** until tried in the raids) · 🔄 in progress · ⏳ planned. Tier 1 = Onyxia, Hyjal Summit and Barrow Deeps.
 
-**December 7 class tuning pass (done, 3.11.1):** Druid, Paladin, Priest, Rogue and Shaman builds searched again and their solo, dungeon, PvP and raid weights measured again with the tuning; 19 builds got faster talent orders.
+**December 19 leveling pass (done, 3.14.0):** every leveling build checked again and every leveling weight measured again on updated leveling gear; 9 builds got better talent orders.
 
-**December 4 Hunter hotfix pass (done, 3.10.1):** every Hunter build searched again and every Hunter weight measured again with the hotfix.
-
-**December 1 hotfix pass (done, 3.9.9 and 3.10.0):** every leveling build searched again and every leveling weight measured again with the hotfix (Stamina at 15 health a point, stronger food and drinks, harder mobs): solo in 3.9.9, dungeon and PvP in 3.10.0.
-
-**Level-60 pre-raid pass (done, 3.9.4):** all 29 raid builds searched again on the current talents and the new pre-raid gear (the 8 that were hidden are back), and every raid spec's weights measured on its build; at 60 they slide with your gear from a fresh 60 to pre-raid best in slot.
-
-**PvP leveling pass (done, 3.9.1):** every class's PvP leveling build was searched again, judged on total leveling time: questing plus the world fights you run into, against opponents in the same leveling gear.
+**Level-60 raid pass (done, 3.14.0):** every raid spec's weights measured again on a fresh 60, pre-raid and Tier 1 gear, and they move between the three as your gear improves.
 
 ## 🔥 What's New
 
 > Covers Gear Judge and its plugins (Talents, Roster, Roadmap, Laboratory, XP). Plugin changes start with the plugin's name, and each heading lists the plugin versions released with it.
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
+
+### 3.14.0 (Talents 1.5.3, Roster 1.5.0, Roadmap 3.6.2, Laboratory 3.1.8)
+
+- **Tier 1 raid weights (WoW Forever):** level-60 raid weights keep adjusting past pre-raid gear, up to Tier 1 (Onyxia, Hyjal Summit, Barrow Deeps), as your gear improves, and every class's raid weights are measured again, now counting Pix Xizzix and Dungeon Set 0.5 vendor gear.
+- **Bank Alt Mode:** hides a bank character's own scores, upgrade arrows and loot alerts. Turn it on for each bank character in Settings > Interface Options.
+- **Leveling weights (WoW Forever):** every class's solo, dungeon and PvP leveling weights measured again on updated leveling gear. Bear and Shaman dungeon tank weights are steadier from level to level.
+- **Talents:** new talent order for Frost: AoE Leveling, better orders for Hunter, Rogue and Balance Druid leveling builds, Discipline: PvP Leveling takes Improved Mana Burn, and the build list's numbers are measured again.
+- **Roster:** a character in Bank Alt Mode isn't listed on item tooltips or as a receiver in the BoE Finder. The items it holds still are.
+- **Fixes:** Feral Cat and Bear raid weights corrected, Defense no longer reads as 0 on some clients (Gear Judge, Laboratory and Roadmap), and Stat Logic describes every stat.
 
 ### 3.13.1 (Talents 1.5.2)
 
@@ -256,7 +259,7 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 - **Level-60 weights for every class**, worked out with each build's own talents: damage and tank profiles from the wowsims Forever simulator, healer profiles from a healing model in which healers downrank as they do in game.
 - **Profiles that match how you play:** Raid, Solo Leveling, Dungeon Leveling, PvP Leveling, AoE Farming and PvP, named after the builds in the Talents plugin (for example "Arms: Raid", "Holy: Dungeon Leveling").
 - **Leveling weights level by level** for every Forever spec, from 10 to 59, built from the talents, spells and gear stats each spec actually has at that level. Your actual talents adjust them, and so does your gear (`/sgj gearpoint`).
-- **Hit and defense targets follow your level.** While leveling that's 5% hit (4% spell hit) against same-level mobs. With **Gear for Raiding** on, the targets slide toward the raid caps (8% hit, 17% spell hit, 440 Defense, uncrushable) from level 50.
+- **Hit and defense targets follow your level.** While leveling that's 5% hit (4% spell hit) against same-level mobs. With **Gear for Raiding** on, the targets rise step by step toward the raid caps (8% hit, 17% spell hit, 440 Defense, uncrushable) from level 50.
 - **Gear for PvP:** Stamina, armor and burst count for more, and hit stays at the player-vs-player caps. The first time a realm looks like a PvP realm, Gear Judge offers to turn it on.
 - **Relics are rated**, and new race/class combinations are supported.
 
@@ -267,7 +270,7 @@ The Judge watches your stats in real time and penalizes gear that would drop you
 1. **Weight scalers (proactive):** hit and defense weights shrink as you approach your caps, so every item is scored with your current needs in mind.
 2. **Cap Guardian (reactive):** if you're at or above a cap and a swap would drop you below it, the item gets a score penalty and a tooltip warning.
 
-- **Tank defense:** 490 at 70 on TBC, 440 at 60 on Era, and on Forever a slide to 440 from level 50 (with Gear for Raiding on). Only applies when your profile weights defense.
+- **Tank defense:** 490 at 70 on TBC, 440 at 60 on Era, and on Forever it rises gradually to 440 from level 50 (with Gear for Raiding on). Only applies when your profile weights defense.
 - **Judged without buffs:** caps and thresholds read your gear and talents, not the food, elixirs or party buffs you happen to have on.
 - **Buff Assumptions (all versions):** turn on **Assume Raid Buffed** or **Assume World Buffed** to credit the buffs you'd have in a group, raid or with world buffs.
 - **Hybrid live preview:** tooltips answer *"if I swap this piece, where does my hit land?"* without you equipping it.
@@ -382,12 +385,12 @@ Your active profile, your cap rings (hit, defense and the like, picked for your 
 | `/sgj import`           | Import weights (Pawn strings, Sixty Upgrades)                       |
 | `/sgj simple`           | Toggle shortened stat names in tooltips                             |
 | `/sgj colors`           | Toggle stat colors in tooltips                                      |
-| `/sgj whatsnew`         | Show the What's New window again                                    |
+| `/sgj whatsnew`         | Show what changed in this version, on the Home page                 |
 | `/sgj equip`            | Equip the biggest upgrade in your bags (one item per use)           |
 | `/sgj pvp`              | Toggle **Gear for PvP** (WoW Forever)                               |
 | `/sgj jc`               | Toggle Jewelcrafter gem evaluation (TBC)                            |
 | `/sgj hitcheck`         | Show your hit, where it comes from, and your targets (WoW Forever)  |
-| `/sgj gearpoint`        | Show where your gear sits between your gear points (WoW Forever: fresh level 60 and pre-raid) |
+| `/sgj gearpoint`        | Show where your gear sits between your gear points (WoW Forever: fresh level 60, pre-raid and Tier 1) |
 | `/sgj talents`          | Show the talents Gear Judge reads and the profile it picks          |
 | `/sgj dualspec`         | Show what Gear Judge reads for each spec                            |
 | `/sgj realm`            | Show what the PvP realm check reads                                 |
@@ -407,6 +410,7 @@ Open **Settings** from the Gear Judge window or with `/sgj config`.
 - **Hide Minimap Button** — Remove the minimap icon.
 - **Hide Tooltip Verdict** — Disable SGJ lines on item tooltips.
 - **Show Only via Shift Key** — Verdicts appear only while holding Shift.
+- **Bank Alt Mode (This Character Only)** — Off by default, saved per character. Hides that character's own scores, upgrade arrows and loot alerts; Roster's upgrade lines for your other characters and the disenchant mark still show.
 - **Mute Error Sounds** — Stop the error sound when clicking invalid items.
 - **Disable Conflict Check** — Stop the chat warning about Pawn/Zygor.
 - **Show Bag Upgrade Arrows** — **On by default.** Green/red arrows on bag items.
@@ -434,7 +438,7 @@ Gear is always judged without the buffs you happen to have on. These add the one
 - **Assume Raid Buffed** with a **Raid Buff Preset** — Off / Full Raid / 5-Player Group (Era, Forever) or Off / 25-Man Full / 10-Man Minimal (TBC).
 - **Assume World Buffed** with a **World Buff Preset** — Off / Full World Buffed / DM Tribute Only.
 - **Assume Consumables** — Assume temporary weapon buffs like Sharpening Stones or Weightstones.
-- **Gear for Raiding** (WoW Forever, on by default) — Only changes scores at levels 50-59 (at 60 the raid caps always apply). On: hit and tank defense count up to the raid caps, and your leveling weights slide toward your level-60 weights. Off: gear is judged for leveling until 60; turn it off if you won't raid. Greyed out while Gear for PvP is on.
+- **Gear for Raiding** (WoW Forever, on by default) — Only changes scores at levels 50-59 (at 60 the raid caps always apply). On: hit and tank defense count up to the raid caps, and your leveling weights shift gradually toward your level-60 weights. Off: gear is judged for leveling until 60; turn it off if you won't raid. Greyed out while Gear for PvP is on.
 - **Gear for PvP** (WoW Forever, off by default) — Score gear for fighting other players. Saved for each spec.
 
 Your own racials are always applied.
@@ -527,7 +531,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.13.1 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.14.0 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

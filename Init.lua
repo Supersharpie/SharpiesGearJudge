@@ -58,7 +58,23 @@ if not UnitDefense then
 end
 
 local addonName, MSC = ...
-_G[addonName] = MSC 
+_G[addonName] = MSC
+
+-- Defense as (base, modifier). Some Forever clients answer UnitDefense with 0 while UnitDefenseSkill (the skills
+-- window's source) has the real value (bug report 12-17), so that one comes first. The values can be secret in a
+-- fight, so the check runs in pcall and the caller sanitizes.
+function MSC.UnitDefense(unit)
+    unit = unit or "player"
+    if type(UnitDefenseSkill) == "function" then
+        local ok, b, m = pcall(UnitDefenseSkill, unit)
+        if ok then
+            local okc, real = pcall(function() return type(b) == "number" and b > 0 end)
+            if okc and real then return b, m end
+        end
+    end
+    if type(UnitDefense) == "function" then return UnitDefense(unit) end
+    return 0, 0
+end
 
 -- =============================================================
 -- 0. GAME VERSION DETECTION

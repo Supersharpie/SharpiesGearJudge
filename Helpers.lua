@@ -19,7 +19,6 @@ local UnitClass = UnitClass
 local UnitLevel = UnitLevel
 local UnitRace = UnitRace
 local UnitStat = UnitStat
-local UnitDefense = UnitDefense
 local GetInventoryItemLink = GetInventoryItemLink
 local GetItemStats = GetItemStats
 
@@ -204,7 +203,7 @@ function MSC:GetPlayerStat(statType)
         elseif statType == "SPELL_HIT" then local j = MSC.GetJudgingStats(); val = math_max(0, MSC.SanitizeStat(GetSpellHitModifier()) - j.buffSpellHitPct) + j.assumedSpellHitPct
         elseif statType == "CRIT" then val = MSC.SanitizeStat(GetCritChance())
         elseif statType == "SPELL_CRIT" then val = MSC.SanitizeStat(GetSpellCritChance(2))
-        elseif statType == "DEFENSE" then local b, m = UnitDefense("player"); val = MSC.SanitizeStat(b) + MSC.SanitizeStat(m)
+        elseif statType == "DEFENSE" then local b, m = MSC.UnitDefense("player"); val = MSC.SanitizeStat(b) + MSC.SanitizeStat(m)
         elseif statType == "HEALING" then val = MSC.SanitizeStat(GetSpellBonusHealing())
         elseif statType == "SPELL_POWER" then val = MSC.SanitizeStat(GetSpellBonusDamage(2))
         end
@@ -214,7 +213,7 @@ function MSC:GetPlayerStat(statType)
         elseif statType == "SPELL_HIT" then val = MSC.GetGearHitRating("SPELL") or MSC.SanitizeStat(GetCombatRating(8))
         elseif statType == "CRIT" then val = MSC.SanitizeStat(GetCombatRating(9))
         elseif statType == "SPELL_CRIT" then val = MSC.SanitizeStat(GetCombatRating(11))
-        elseif statType == "DEFENSE" then local b, m = UnitDefense("player"); val = MSC.SanitizeStat(b) + MSC.SanitizeStat(m)
+        elseif statType == "DEFENSE" then local b, m = MSC.UnitDefense("player"); val = MSC.SanitizeStat(b) + MSC.SanitizeStat(m)
         elseif statType == "HEALING" then val = MSC.SanitizeStat(GetSpellBonusHealing())
         elseif statType == "SPELL_POWER" then val = MSC.SanitizeStat(GetSpellBonusDamage(2))
         end
@@ -1922,6 +1921,23 @@ local function IsClassProfile(key)
     local custom = SharpiesGearJudgeDB and SharpiesGearJudgeDB.customWeights
     return ((custom and custom[key]) or (cls.Weights and cls.Weights[key]) or (cls.LevelingWeights and cls.LevelingWeights[key])
         or (cls.Profiles and cls.Profiles[key]) or (cls.LevelingBrackets and cls.LevelingBrackets[key])) and true or false
+end
+
+-- Bank Alt Mode: a character whose own upgrades don't matter (no scores, arrows or loot alerts for it; Roster's
+-- lines for your other characters stay). Saved by GUID, which is there even when the game gives no realm name.
+-- Roster reads SGJ_Settings.BankAlts too, so a bank alt isn't listed on your other characters either.
+function MSC.IsBankAlt()
+    local all = SGJ_Settings and SGJ_Settings.BankAlts
+    local guid = all and UnitGUID and UnitGUID("player")
+    return (guid and all[guid]) and true or false
+end
+function MSC.SetBankAlt(on)
+    local guid = UnitGUID and UnitGUID("player")
+    if not SGJ_Settings or not guid then return end
+    SGJ_Settings.BankAlts = SGJ_Settings.BankAlts or {}
+    SGJ_Settings.BankAlts[guid] = on and true or nil
+    -- redraws the arrows; the new scoring revision also drops Roster's saved tooltip lists
+    if MSC.OnScoringSettingsChanged then MSC.OnScoringSettingsChanged() end
 end
 
 -- This character's ticked profiles ({ [key] = true }).

@@ -12,12 +12,12 @@ Mage.Weights = {
     -- Spell Power sits at 2.0; Hit and Crit are per 1%. In a three-minute fight with raid buffs Frost and Arcane don't run
     -- out of mana, so Intellect counts mostly for its crit; Fire does run short.
     -- Frost: Raid (Frost 32 / Arcane 19, Ice Lance, Fingers of Frost and Winter's Chill; bosses can't be frozen).
-    ["FROST_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FROST_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=27.9, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=16.2, ["ITEM_MOD_INTELLECT_SHORT"]=0.38, ["ITEM_MOD_SPIRIT_SHORT"]=0.06, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.14 },
+    ["FROST_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FROST_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=26.2, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=15.9, ["ITEM_MOD_INTELLECT_SHORT"]=0.32, ["ITEM_MOD_SPIRIT_SHORT"]=0.06, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.06 },
     -- Fire: Raid (Fire 35 / Frost 16). About 11% behind Frost in the sim; Fireball's mana cost makes Intellect, Spirit and Mp5 count.
-    ["FIRE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=27.8, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=21.2, ["ITEM_MOD_INTELLECT_SHORT"]=1.97, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=2.17, ["ITEM_MOD_SPIRIT_SHORT"]=0.92 },
+    ["FIRE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=26.6, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=21.0, ["ITEM_MOD_INTELLECT_SHORT"]=0.79, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.79, ["ITEM_MOD_SPIRIT_SHORT"]=0.53 },
     -- Arcane: Raid (Arcane 32 / Fire 16 / Frost 3, Arcane Blast and Arcane Missiles). About 2% behind Frost; Intellect
     -- counts more than on Frost (Arcane Mind).
-    ["ARCANE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=27.5, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=20.5, ["ITEM_MOD_INTELLECT_SHORT"]=1.69, ["ITEM_MOD_SPIRIT_SHORT"]=0.39, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.14, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.5, ["ITEM_MOD_ARCANE_DAMAGE_SHORT"]=1.5 },
+    ["ARCANE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=27.8, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=20.4, ["ITEM_MOD_INTELLECT_SHORT"]=1.66, ["ITEM_MOD_SPIRIT_SHORT"]=0.12, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.07, ["ITEM_MOD_FIRE_DAMAGE_SHORT"]=0.49, ["ITEM_MOD_ARCANE_DAMAGE_SHORT"]=1.51 },
     -- FROST_AOE: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the MAGE_AOE_FARM build's
     -- talents at the main farm spot, mobs 3 levels below you, its best farm gear set), 2026-11-29 Farm pass.
     -- Gathers up to 15 mobs: Frost Nova, Blizzard with Improved Blizzard and Permafrost, Cone of Cold (Fingers of Frost

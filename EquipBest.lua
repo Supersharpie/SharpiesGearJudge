@@ -64,6 +64,7 @@ end
 -- text can load after the item); not kept while an item's data is still missing.
 local listCache, listStamp
 function MSC.ListBagUpgrades()
+    if MSC.IsBankAlt() then return nil end   -- Bank Alt Mode: the Home page leaves the line out
     if not (MSC.WornGearLoaded and MSC.WornGearLoaded()) then return nil end
     local weights, specName = MSC.GetCurrentWeights()
     if not weights then return nil end

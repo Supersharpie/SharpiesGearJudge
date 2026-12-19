@@ -20,14 +20,14 @@ Paladin.Weights = {
     -- Retribution: Raid (Retribution 30 / Holy 17 / Protection 4, two-hander), 70% raid boss / 30% dungeon boss, Attack
     -- Power 1.5. Hit and Crit lead; Expertise is worth about as much as Hit under the cap (each dodge removed is a full
     -- swing and its seal).
-    ["RET_STANDARD"] = { ["ITEM_MOD_HIT_RATING_SHORT"]=51.7, ["ITEM_MOD_CRIT_RATING_SHORT"]=47.5, ["ITEM_MOD_STRENGTH_SHORT"]=3.58, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=2.65, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=20.7, ["ITEM_MOD_SPELL_POWER_SHORT"]=3.01, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=3.01, ["ITEM_MOD_INTELLECT_SHORT"]=2.16, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.1, ["ITEM_MOD_SPIRIT_SHORT"]=0.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=8.0, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=2.8, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=40.85, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=53.2 },
+    ["RET_STANDARD"] = { ["ITEM_MOD_HIT_RATING_SHORT"]=56.2, ["ITEM_MOD_CRIT_RATING_SHORT"]=45.9, ["ITEM_MOD_STRENGTH_SHORT"]=3.58, ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=2.58, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=20.7, ["ITEM_MOD_SPELL_POWER_SHORT"]=3.0, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=3.0, ["ITEM_MOD_INTELLECT_SHORT"]=2.17, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.15, ["ITEM_MOD_SPIRIT_SHORT"]=0.01, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=7.1, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=3.6, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=40.46, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=53.1 },
 
     -- Holy: Raid (raid buffs, long / potion / burst fights) from our healing model, Oath of Light counted. Downranking
     -- allowed: Forever gives every rank the full coefficient. A Paladin healer runs short of mana before casting time, so
     -- Intellect and Mp5 rank above +healing; Crit returns mana through Illumination.
     -- Spell Power is the damage value only: an item's Spell Power also heals, and MSC.GetItemScore adds that at the
     -- Healing weight, so a raid healer's Spell Power weight is 0 (it was 2.0, which counted Spell Power twice).
-    ["HOLY_RAID"] = { ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=28.2, ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=3.4, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=5.5, ["ITEM_MOD_SPIRIT_SHORT"]=1.2, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
+    ["HOLY_RAID"] = { ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=34.3, ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=3.5, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=5.1, ["ITEM_MOD_SPIRIT_SHORT"]=1.1, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
 
     -- Protection: Raid (Protection 35 / Retribution 16) from the simulator's tank mode, as the Warrior's and Druid's raid
     -- tanks: threat 35% / damage
@@ -37,7 +37,7 @@ Paladin.Weights = {
     -- melee hit, at most one trigger every 1.5 s).
     -- Threat is half Holy (Spell Power) and half melee (Hit, Crit). A 3-minute boss never runs a tank dry, so Intellect and
     -- Mp5 keep only a small floor for longer fights.
-    ["PROT_DEEP"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=19.7, ["ITEM_MOD_PARRY_RATING_SHORT"]=20.8, ["ITEM_MOD_BLOCK_RATING_SHORT"]=11.7, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=3.28, ["ITEM_MOD_ARMOR_SHORT"]=0.17, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=0.8, ["ITEM_MOD_AGILITY_SHORT"]=1.8, ["ITEM_MOD_STRENGTH_SHORT"]=0.57, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.24, ["ITEM_MOD_SPELL_POWER_SHORT"]=1.03, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=1.03, ["ITEM_MOD_HIT_RATING_SHORT"]=14.5, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=5.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=6.8, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=3.4, ["ITEM_MOD_INTELLECT_SHORT"]=1.44, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.29, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=8.54, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=32.7 },
+    ["PROT_DEEP"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_DODGE_RATING_SHORT"]=19.1, ["ITEM_MOD_PARRY_RATING_SHORT"]=20.3, ["ITEM_MOD_BLOCK_RATING_SHORT"]=12.1, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=3.15, ["ITEM_MOD_ARMOR_SHORT"]=0.17, ["ITEM_MOD_BLOCK_VALUE_SHORT"]=0.77, ["ITEM_MOD_AGILITY_SHORT"]=1.76, ["ITEM_MOD_STRENGTH_SHORT"]=0.57, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.25, ["ITEM_MOD_SPELL_POWER_SHORT"]=1.04, ["ITEM_MOD_HOLY_DAMAGE_SHORT"]=1.04, ["ITEM_MOD_HIT_RATING_SHORT"]=14.1, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=5.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=6.8, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=3.5, ["ITEM_MOD_INTELLECT_SHORT"]=1.34, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=1.3, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=8.3, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=32.2 },
 
     -- PROT_AOE: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the PALADIN_PROT_CONSECRATOR build's
     -- talents at the main farm spot, mobs 3 levels below you, its best farm gear set), 2026-11-29 Farm pass.

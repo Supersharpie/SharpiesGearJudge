@@ -19,6 +19,15 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    -- v3.14.0 (with Talents 1.5.3, Roster 1.5.0, Roadmap 3.6.2, Laboratory 3.1.8)
+    { text = "Raid weights now keep adjusting past pre-raid gear, up to Tier 1, as your gear improves, and every class's raid weights are measured again, now with Pix Xizzix and Dungeon Set 0.5 vendor gear.", forever = true },
+    { text = "New Bank Alt Mode (Settings > Interface Options) hides a bank character's own scores, upgrade arrows and loot alerts." },
+    { text = "Every class: leveling weights measured again on updated leveling gear.", forever = true },
+    { text = "Feral Cat and Bear raid weights corrected (the simulation under-counted their weapon damage).", forever = true },
+    { text = "Defense no longer reads as 0 on clients where the game's Defense value comes back empty, in Gear Judge, the Lab and the Roadmap." },
+    { text = "Talents: new talent order for the Mage AoE Leveling build, with Flamestrike pulls from level 16 and Blizzard pulls from 22.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { text = "Talents: better talent orders for Hunter, Rogue and Balance Druid leveling builds, and Discipline PvP leveling takes Improved Mana Burn.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { version = "v3.13.1" },
     -- v3.13.1 (with Talents 1.5.2)
     { text = "Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers.", forever = true },
     { text = "Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions.", forever = true, plugin = "SharpiesGearJudge_Talents" },

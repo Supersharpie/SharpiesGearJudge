@@ -14,7 +14,7 @@ Priest.Weights = {
     -- Spell Power / Healing sit at 2.0; Hit and Crit per 1%.
     -- Shadow: Raid (Shadow 32 / Discipline 19). Spirit and Mp5 come out at almost nothing (the fight never runs a Shadow
     -- priest dry); Intellect is its crit and a little mana.
-    ["SHADOW_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=21.6, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=24.3, ["ITEM_MOD_INTELLECT_SHORT"]=0.49, ["ITEM_MOD_STAMINA_SHORT"]=0.1 },
+    ["SHADOW_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_SHADOW_DAMAGE_SHORT"]=2.0, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=20.7, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=24.2, ["ITEM_MOD_INTELLECT_SHORT"]=0.49, ["ITEM_MOD_STAMINA_SHORT"]=0.1 },
     -- The healer profiles come from our healing model (the sim can't heal): a raid fight's healing done with the mana you
     -- have, casting lower ranks where they save mana. Holy: Raid (Spiritual Guidance and Prayer of Mending) leans on Mp5 and
     -- Intellect: Spirit regenerates less past the first 50 points, so a level-60 healer runs short. Crit is the model's own value.
@@ -23,7 +23,7 @@ Priest.Weights = {
     ["HOLY_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=3.61, ["ITEM_MOD_SPIRIT_SHORT"]=2.2, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=4.77, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=14.6, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
     -- Discipline: Raid (Penance, Divine Aegis and Power Infusion): crits shield through Divine Aegis, so Crit leads, and the
     -- mana stats count about twice what they did before Spirit's regeneration changed.
-    ["DISC_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=5.51, ["ITEM_MOD_SPIRIT_SHORT"]=2.47, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=7.2, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=18.4, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
+    ["DISC_RAID"] = { ["ITEM_MOD_SPELL_HEALING_DONE_SHORT"]=2.0, ["ITEM_MOD_SPELL_POWER_SHORT"]=0.0, ["ITEM_MOD_INTELLECT_SHORT"]=7.13, ["ITEM_MOD_SPIRIT_SHORT"]=3.16, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=9.34, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=32.7, ["ITEM_MOD_STAMINA_SHORT"]=0.5 },
     -- SHADOW_FARM: from the farm model (SimStudio models/shared/farm_profiles.py, data/farm_weights.json: the PRIEST_SHADOW_FARM build's
     -- talents at the main farm spot, mobs 3 levels below you, its best farm gear set), 2026-11-29 Farm pass.
     -- Chains of 3 mobs (no gather): Shadow Word: Pain and Devouring Plague on each, Mind Flay, Vampiric Embrace heals

@@ -17,10 +17,10 @@ Druid.Weights = {
     -- equipped weapon's DPS at the form's speed (devs on the Forever bug tracker, #208/#220), so Weapon DPS is worth
     -- about 9.6 Attack Power per point: everything but Rip, Ferocious Bite and Rake, which scale off Attack Power only
     -- (Rake +5% of attack power on its hit and each tick, from beta logs; re-run 2026-10-13 on the merged upstream sim).
-    ["CAT_RAID"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=3.64, ["ITEM_MOD_STRENGTH_SHORT"]=3.6, ["ITEM_MOD_INTELLECT_SHORT"]=0.03, ["ITEM_MOD_SPIRIT_SHORT"]=0.0, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.0, ["ITEM_MOD_HIT_RATING_SHORT"]=18.7, ["ITEM_MOD_CRIT_RATING_SHORT"]=35.5, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=13.2, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=18.9, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=14.88 },
+    ["CAT_RAID"] = { ["ITEM_MOD_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"]=1.5, ["ITEM_MOD_AGILITY_SHORT"]=3.92, ["ITEM_MOD_STRENGTH_SHORT"]=3.6, ["ITEM_MOD_INTELLECT_SHORT"]=0.0, ["ITEM_MOD_SPIRIT_SHORT"]=0.0, ["ITEM_MOD_MANA_REGENERATION_SHORT"]=0.04, ["ITEM_MOD_HIT_RATING_SHORT"]=24.9, ["ITEM_MOD_CRIT_RATING_SHORT"]=41.3, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=13.2, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=23.6, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=21.2 },
     -- Balance: Raid (Balance 33 / Restoration 18, the Eclipse rotation), Spell Power 2.0. Starfire carries most of the
     -- damage, so Arcane damage takes most of the Spell Power value.
-    ["BALANCE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_ARCANE_DAMAGE_SHORT"]=1.25, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=0.75, ["ITEM_MOD_INTELLECT_SHORT"]=0.32, ["ITEM_MOD_STAMINA_SHORT"]=0.1, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=18.1, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=15.4 },
+    ["BALANCE_RAID"] = { ["ITEM_MOD_SPELL_POWER_SHORT"]=2.0, ["ITEM_MOD_ARCANE_DAMAGE_SHORT"]=1.25, ["ITEM_MOD_NATURE_DAMAGE_SHORT"]=0.75, ["ITEM_MOD_INTELLECT_SHORT"]=0.32, ["ITEM_MOD_STAMINA_SHORT"]=0.1, ["ITEM_MOD_HIT_SPELL_RATING_SHORT"]=17.4, ["ITEM_MOD_SPELL_CRIT_RATING_SHORT"]=15.1 },
     -- Restoration: Raid (Balance 11 / Feral 5 / Restoration 35) from our healing model (the simulator can't heal), Healing 2.0.
     -- HoTs can crit in Forever, so Crit counts; Spirit and Mp5 lead the mana stats (a level-60 healer runs short of mana).
     -- Spell Power is the damage value only: an item's Spell Power also heals, and MSC.GetItemScore adds that at the
@@ -31,7 +31,7 @@ Druid.Weights = {
     -- is item armor (Dire Bear Form multiplies it by 4.6); armor keeps paying up to the 75% cap, far past what pre-raid
     -- gear reaches.
     -- Weapon DPS is 14x Attack Power: Dire Bear swings the equipped weapon's DPS every 2.5 s.
-    ["BEAR_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_ARMOR_SHORT"]=0.35, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.11, ["ITEM_MOD_DODGE_RATING_SHORT"]=11.0, ["ITEM_MOD_AGILITY_SHORT"]=1.2, ["ITEM_MOD_STRENGTH_SHORT"]=1.23, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.56, ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"]=0.56, ["ITEM_MOD_HIT_RATING_SHORT"]=10.4, ["ITEM_MOD_CRIT_RATING_SHORT"]=8.7, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=7.9, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=26.2, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=3.4 },
+    ["BEAR_RAID"] = { ["ITEM_MOD_STAMINA_SHORT"]=3.0, ["ITEM_MOD_ARMOR_SHORT"]=0.35, ["ITEM_MOD_DEFENSE_SKILL_RATING_SHORT"]=2.01, ["ITEM_MOD_DODGE_RATING_SHORT"]=10.3, ["ITEM_MOD_AGILITY_SHORT"]=1.18, ["ITEM_MOD_STRENGTH_SHORT"]=0.85, ["ITEM_MOD_ATTACK_POWER_SHORT"]=0.38, ["ITEM_MOD_FERAL_ATTACK_POWER_SHORT"]=0.38, ["ITEM_MOD_HIT_RATING_SHORT"]=11.1, ["ITEM_MOD_CRIT_RATING_SHORT"]=8.6, ["ITEM_MOD_DAMAGE_PER_SECOND_SHORT"]=5.4, ["ITEM_MOD_EXPERTISE_RATING_SHORT"]=26.7, ["ITEM_MOD_WEAPON_SKILL_RATING_SHORT"]=3.03 },
 
     -- Hybrid (not modelled): its healing stats moved to the Healing 20 scale (Healing 0.8 -> 20, x25), so the feral and
     -- defensive weights get the same x25 to keep the old balance: Strength 2.0 -> 50, Stamina 1.0 -> 25,

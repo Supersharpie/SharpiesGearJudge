@@ -176,7 +176,7 @@ SlashCmdList["SHARPIESGEARJUDGE"] = function(msg)
                 print(MSC.L["|cff00ff00SGJ gear point:|r your gear isn't read yet, try again in a moment"])
             elseif MSC.IsEra or not gp.t1 then
                 -- Era, and Forever's named steps (2026-11-29: fresh60 -> pre): the sets the gear sits between
-                local TIER = { pre = MSC.L["pre-raid"], P2 = MSC.L["Phase 2"], fresh60 = MSC.L["fresh level 60"] }
+                local TIER = { pre = MSC.L["pre-raid"], P2 = MSC.L["Phase 2"], fresh60 = MSC.L["fresh level 60"], t1 = MSC.L["Tier 1"] }
                 if a == b then
                     -- outside the measured sets: the weights hold at the nearest one
                     local msg = power < a.power and "|cff00ff00SGJ gear point:|r %s, gear power %.0f, below the %s set (%.0f): using that set's weights"
@@ -1029,7 +1029,8 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
     if MSC.BeautifyTooltip then MSC:BeautifyTooltip(tooltip) end
 
     -- [[ 4. VALIDATE ITEM (synchronous -- no item data needed) ]]
-    if not link or not IsEquippableItem(link) or not MSC.IsItemUsable(link) then
+    -- Bank Alt Mode: nothing is scored for this character; it gets the same two lines as gear it can't wear
+    if not link or not IsEquippableItem(link) or MSC.IsBankAlt() or not MSC.IsItemUsable(link) then
         -- gear this character can't wear can still be safe to disenchant (enchanters)
         if link and (tooltip == GameTooltip or tooltip == ItemRefTooltip) then
             local added = false

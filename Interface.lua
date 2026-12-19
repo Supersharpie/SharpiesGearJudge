@@ -1347,7 +1347,7 @@ function MSC.UpdateAllQuestOverlays()
         local itemName, _, _, _, _, _, _, _, equipLoc = GetItemInfo(link)
         
         if itemName and equipLoc and equipLoc ~= "" and equipLoc ~= "INVTYPE_NON_EQUIP" then
-            if MSC.IsItemUsable(link) then
+            if MSC.IsItemUsable(link) and not MSC.IsBankAlt() then
                 local slotID = MSC.GetComparisonSlot(link, equipLoc, weights, specName)
                 if slotID then
                     local newScore, oldScore = MSC:EvaluateUpgrade(link, slotID, weights, specName)
@@ -1414,7 +1414,7 @@ function MSC.UpdateMerchantOverlays()
                     if not itemName then
                         -- Await GET_ITEM_INFO_RECEIVED
                     elseif equipLoc and equipLoc ~= "" and equipLoc ~= "INVTYPE_NON_EQUIP" then
-                        if MSC.IsItemUsable(link) then 
+                        if MSC.IsItemUsable(link) and not MSC.IsBankAlt() then
                             local slotID = MSC.GetComparisonSlot(link, equipLoc, weights, specName)
                             if slotID then
                                  local newScore, oldScore = MSC:EvaluateUpgrade(link, slotID, weights, specName)
@@ -1476,7 +1476,7 @@ function MSC.UpdateLootRollOverlays()
                     local itemName, _, _, _, _, _, _, _, equipLoc = GetItemInfo(link)
                     
                     if itemName and equipLoc and equipLoc ~= "" and equipLoc ~= "INVTYPE_NON_EQUIP" then
-                        if MSC.IsItemUsable(link) then
+                        if MSC.IsItemUsable(link) and not MSC.IsBankAlt() then
                             local slotID = MSC.GetComparisonSlot(link, equipLoc, weights, specName)
                             if slotID then
                                 local newScore, oldScore = MSC:EvaluateUpgrade(link, slotID, weights, specName)
@@ -1518,7 +1518,7 @@ end
 -- yourself doesn't need a red arrow). Uncached items are requested and the
 -- window redraws on GET_ITEM_INFO_RECEIVED.
 function MSC.IsCraftUpgrade(link, weights, specName)
-    if not link or not weights then return false end
+    if not link or not weights or MSC.IsBankAlt() then return false end
     if not GetItemInfo(link) then
         -- Enchant/spell links (Enchanting, Beast Training) never resolve to an item
         if link:find("|Hitem:") and MSC_ScannerTooltip then pcall(MSC_ScannerTooltip.SetHyperlink, MSC_ScannerTooltip, link) end
@@ -1846,6 +1846,10 @@ end
 function MSC.GetBagArrowVerdict(link, weights, specName, bag, slot)
     -- 3.11.0: no arrow until the worn gear has loaded (the bags redraw when item data arrives)
     if not MSC.WornGearLoaded() then return nil end
+    -- Bank Alt Mode: no arrows for this character's own gear, only the disenchant mark
+    if MSC.IsBankAlt() then
+        return link and MSC.Enchanting and MSC.Enchanting.SafeToDisenchant(link, bag, slot) and "DE" or nil
+    end
     local v = BaseBagVerdict(link, weights, specName)
     if v ~= "UP" and link and GetItemInfo(link) and OffSpecUpgrade(link, specName) then return "OFF" end
     if v ~= "UP" and link and MSC.Enchanting and MSC.Enchanting.SafeToDisenchant(link, bag, slot) then return "DE" end
@@ -1858,6 +1862,7 @@ end
 -- worn gear hasn't loaded. An item whose data hasn't arrived yet isn't counted, and the count isn't kept.
 local upgradeCount, upgradeStamp
 function MSC.CountBagUpgrades()
+    if MSC.IsBankAlt() then return nil end
     if not (MSC.WornGearLoaded and MSC.WornGearLoaded()) then return nil end
     local ok, weights, specName = pcall(MSC.GetCurrentWeights)
     if not (ok and weights) then return nil end
@@ -2634,7 +2639,7 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
                 local b = pool[i]
                 local spec = b and b.spec
                 local overlayType
-                if weights and spec and type(spec.link) == "function" then
+                if weights and not MSC.IsBankAlt() and spec and type(spec.link) == "function" then
                     local ok, link = pcall(spec.link)
                     if ok and type(link) == "string" then
                         local itemName, _, _, _, _, _, _, _, equipLoc = GetItemInfo(link)
@@ -2713,7 +2718,7 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
             local pool = pane and pane.stack and pane.stack.pools and pane.stack.pools.line
             if pool then for i = 1, #pool do if pool[i] then SetRowArrow(pool[i], false) end end end
             local weights, specName = MSC.GetCurrentWeights()
-            if not weights then return end
+            if not weights or MSC.IsBankAlt() then return end
             -- 3.9.0: Enchanting recipes have no item link; the arrow marks the best recipe in the list for each
             -- of your slots instead (MSC.Enchanting.BestRecipes: the biggest gain over what's on it now).
             local enchantBest
@@ -2768,7 +2773,20 @@ local function GetStatReason(stat, class, profileName)
     if string_find(stat, "INTELLECT") then return MSC.L["Increases Mana Pool and Spell Crit"] end
     if string_find(stat, "SPIRIT") then return MSC.L["Increases Out-of-Combat and Spell5 Regen"] end
     if string_find(stat, "ATTACK_POWER") then return MSC.L["Increases Raw Physical Damage Output"] end
-    if string_find(stat, "DAMAGE_PER_SECOND") then return MSC.L["Increases Baseline Weapon Damage"] end
+    if stat == "MSC_WEAPON_DPS_MELEE" then return MSC.L["Increases Melee Weapon Damage"] end
+    if stat == "MSC_WEAPON_DPS_OH" then return MSC.L["Increases Off-Hand Weapon Damage"] end
+    if string_find(stat, "DAMAGE_PER_SECOND") or stat == "MSC_WEAPON_DPS" or stat == "MSC_WAND_DPS" then return MSC.L["Increases Baseline Weapon Damage"] end
+    if stat == "ITEM_MOD_HEALTH_SHORT" then return MSC.L["Increases total Health Pool"] end
+    if stat == "ITEM_MOD_MANA_SHORT" then return MSC.L["Increases total Mana Pool"] end
+    if string_find(stat, "HEALTH_REG") then return MSC.L["Restores Health every 5 seconds"] end
+    if string_find(stat, "SPELL_DAMAGE_DONE") then return MSC.L["Increases Scaling Damage of Spells"] end
+    if string_find(stat, "^ITEM_MOD_%a+_DAMAGE_SHORT$") then return MSC.L["Increases Damage of one Spell School"] end
+    if string_find(stat, "WEAPON_SKILL") then return MSC.L["Improves Accuracy with your Weapon type"] end
+    if string_find(stat, "WEAPON_SPEED") then return MSC.L["Time between Weapon swings"] end
+    if stat == "MSC_THORNS_DAMAGE" then return MSC.L["Damages Enemies that hit you"] end
+    if stat == "MSC_BLOCK_DAMAGE" then return MSC.L["Damages the Attacker when you Block"] end
+    if stat == "MSC_THORNS_AOE" then return MSC.L["Damages nearby Enemies when you Block"] end
+    if stat == "MSC_STRUCK_HEAL" then return MSC.L["Restores Health when you are hit"] end
     if string_find(stat, "EXPERTISE") then return MSC.L["Reduces chance Target Parries or Dodges"] end
     if string_find(stat, "ARMOR_PENETRATION") then return MSC.L["Ignores a portion of Target's Armor"] end
     if string_find(stat, "MELEE_HIT") or string_find(stat, "RANGED_HIT") or (string_find(stat, "HIT") and not string_find(stat, "SPELL")) then return MSC.L["Reduces chance to Miss Physical attacks"] end
@@ -3198,7 +3216,7 @@ function GetClassRings(class, stats, weights, profileKey)
             if isSkill then
 				if label == "Current Defense" then
 					-- 1. Safely grab ONLY the base leveled skill
-					local baseDefRaw, defBonus = UnitDefense("player")
+					local baseDefRaw, defBonus = MSC.UnitDefense("player")
 					local baseDef = MSC.SanitizeStat(baseDefRaw)
 					
 					-- Fallback in case the API fires before the player is fully loaded
@@ -3208,8 +3226,9 @@ function GetClassRings(class, stats, weights, profileKey)
 					
 					-- 2. Add your true base skill to the addon's evaluated gear skill
 					local skillAdded = math_floor(val / scalar)
-					-- Era gear gives +Defense skill, not rating: the game's bonus already holds it
-					if MSC.IsEra then skillAdded = MSC.SanitizeStat(defBonus) end
+					-- Era gear gives +Defense skill, not rating: the game's bonus already holds it. Forever's GetCombatRating(2)
+					-- returns 0, so the bonus is used there too, and whenever the rating gives nothing.
+					if MSC.IsVanillaRules or skillAdded == 0 then skillAdded = MSC.SanitizeStat(defBonus) end
 					currentDisplay = baseDef + skillAdded
 					
 					-- 3. Calculate the shortfall gap based on your true total
@@ -3946,7 +3965,10 @@ function MSC.InitSettingsView(parent)
     cb2:HookScript("OnClick", SyncShiftCheck)
     cbShift:HookScript("OnShow", SyncShiftCheck)
     SyncShiftCheck()
-    local cb3 = CreateCheck(MSC.L["Mute Error Sounds"], "MuteSounds", MSC.L["Stops the error sound when clicking invalid items."], cbShift, -20, -5)
+    -- saved per character (MSC.SetBankAlt), not with the account settings
+    local cbBankAlt = CreateCheck(MSC.L["Bank Alt Mode (This Character Only)"], "BankAlts", MSC.L["For a bank character: hides its own scores, upgrade arrows and loot alerts. Roster's upgrade lines for your other characters and the disenchant mark still show. Your other characters keep their settings."], cbShift, -20, -5, MSC.IsBankAlt)
+    cbBankAlt:HookScript("OnClick", function(self) MSC.SetBankAlt(self:GetChecked()) end)
+    local cb3 = CreateCheck(MSC.L["Mute Error Sounds"], "MuteSounds", MSC.L["Stops the error sound when clicking invalid items."], cbBankAlt, 0, -5)
     local cb4 = CreateCheck(MSC.L["Disable Conflict Check"], "DisableConflictCheck", MSC.L["Stops the chat warning about Pawn/Zygor."], cb3, 0, -5)
     local cbBagArrows = CreateCheck(MSC.L["Show Bag Upgrade Arrows"], "ShowBagArrows", MSC.L["Shows green upgrade arrows on items in your bags."], cb4, 0, -5)
     cbBagArrows:HookScript("OnClick", function() MSC.BagCacheDirty = true; if RequestUpdate then RequestUpdate() end end)
@@ -4124,7 +4146,7 @@ function MSC.InitSettingsView(parent)
         cbRaidPrep:SetScript("OnEnter", function(self)
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:SetText(raidTip, nil, nil, nil, nil, true)
-            GameTooltip:AddLine(MSC.L["On: from level 50 your gear is judged more and more like a raider's at 60. Hit and tank defense count up to the raid caps (8% hit, 17% spell hit, 440 defense, uncrushable), and your leveling weights slide toward your level-60 weights (90% of the way at 59)."], 0.4, 1, 0.4, true)
+            GameTooltip:AddLine(MSC.L["On: from level 50 your gear is judged more and more like a raider's at 60. Hit and tank defense count up to the raid caps (8% hit, 17% spell hit, 440 defense, uncrushable), and your leveling weights shift gradually toward your level-60 weights (90% of the way at 59)."], 0.4, 1, 0.4, true)
             GameTooltip:AddLine(MSC.L["Off: gear is judged only for leveling until you reach 60. Turn it off if you won't raid, or if you want the best leveling gear right up to 60."], 1, 0.82, 0, true)
             if MSC.IsGearingForPvP() then
                 GameTooltip:AddLine(MSC.L["Not used while Gear for PvP is on: hit and defense stay at the player-vs-player targets."], 1, 0.4, 0.4, true)
@@ -5699,7 +5721,7 @@ SlashCmdList["SGJ_SCALAR"] = function()
     local rawRB, rawRP, rawRN = UnitRangedAttackPower("player")
     local totalRangedAP = MSC.SanitizeStat(rawRB) + MSC.SanitizeStat(rawRP) + MSC.SanitizeStat(rawRN)
 
-    local defBase, defModifier = UnitDefense("player")
+    local defBase, defModifier = MSC.UnitDefense("player")
     local totalDefense = MSC.SanitizeStat(defBase) + MSC.SanitizeStat(defModifier)
 
     local _armorBase, _armorEffectiveBase, armorTotal = UnitArmor("player")

@@ -178,7 +178,7 @@ end
 local watcher = CreateFrame("Frame")
 watcher:RegisterEvent("CHAT_MSG_LOOT")
 watcher:SetScript("OnEvent", function(_, _, msg)
-    if not (SGJ_Settings and SGJ_Settings.ShowLootToast ~= false) then return end
+    if not (SGJ_Settings and SGJ_Settings.ShowLootToast ~= false) or MSC.IsBankAlt() then return end
     if type(msg) ~= "string" or (MSC_IsSecret and MSC_IsSecret(msg)) then return end
     if not IsOwnLoot(msg) then return end
     local link = msg:match("|c%x+|Hitem:.-|h.-|h|r") or msg:match("|Hitem:.-|h.-|h")

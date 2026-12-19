@@ -1,5 +1,30 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.14.0
+
+### ✨ New
+- **Tier 1 raid weights (WoW Forever):** level-60 raid weights now keep adjusting past pre-raid best in slot, up to Tier 1 (Onyxia, Hyjal Summit, Barrow Deeps), as your gear improves. `/sgj gearpoint` names the step you are at.
+- **Bank Alt Mode** (Settings > Interface Options, saved per character): hides a bank character's own scores, upgrade arrows and loot alerts. Roster's upgrade lines for your other characters and the disenchant mark still show.
+
+### 🔧 Raid Weights (WoW Forever)
+- Every class's raid weights are measured again on the updated simulation and real raid gear, from a fresh level 60 through pre-raid to Tier 1. Biggest moves: Discipline Priest and Restoration Shaman mana stats, Fire Mage Intellect and Mp5, Arms Expertise and Hunter Crit.
+- Pre-raid gear now includes Pix Xizzix's wares and the Dungeon Set 0.5 vendor pieces, so the raid weights count them from pre-raid up to Tier 1.
+
+### 🔧 Leveling Weights (WoW Forever)
+- Every class except Mage: the solo, dungeon and PvP leveling weights are measured again on updated leveling gear. Biggest moves: Stamina counts for less around level 10 for most melee, and for more on Rogues at 25-35 and Warlocks in the 50s. For Mage, only the dungeon weights change.
+- Druid: the Bear dungeon weights no longer jump in the 30s, because Lacerate is only used where it helps.
+- Shaman: the dungeon tank weights are steadier from one level to the next.
+- Warlock: the Demonology and Destruction solo and PvP leveling weights now measure the wand, Crit and Hit in the model, as Affliction does. Their wand weight drops once Drain Life takes over in the mid 20s.
+- Priest: the healer leveling weights value Spell Power the way the Druid and Shaman healer weights do (no more spike at level 20), and heal spells grow with your level as in the game data. Discipline raid weights are measured again with it.
+- Priest: Mana Burn and Dispel Magic are in the duel model, and the Priest PvP leveling weights are measured again.
+- Mage: the AoE solo and AoE PvP leveling weights are measured again, with corrected Mage health and more realistic leveling gear and pull sizes. Hit is worth more at most levels.
+- Mage: the Frost, Fire and Arcane solo and PvP leveling weights are measured again on the corrected health. Stamina is worth more, and the wand counts for less in Frost and Fire.
+
+### 🐛 Fixes
+- Feral Cat and Bear raid weights corrected (the simulation under-counted their weapon damage).
+- Defense no longer reads as 0 on clients where the game's Defense value comes back empty: Gear Judge reads it the way the Skills window does, and the Defense cap ring counts it on WoW Forever too.
+- Stat Logic: Hp5, Melee Weapon DPS and other stats that had no description (off-hand and wand DPS, spell school damage, weapon skill, weapon speed, thorns and block effects) now show one.
+
 ## 🚀 v3.13.1
 
 ### 🔧 Leveling Weights (WoW Forever): December 15 class update
