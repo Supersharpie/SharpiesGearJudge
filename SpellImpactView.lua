@@ -14,7 +14,10 @@ local ipairs, pairs, select, tonumber = ipairs, pairs, select, tonumber
 
 local VIEW_KEY = "ViewSpellImpact"
 local LEFT_W, RIGHT_W = 220, 260
-local ROW_H = 22
+-- 3.15.0: with Short ranks (on by default) a row is one line with short ranks ("R4") and narrower number columns;
+-- without it two: the full name and rank, the numbers under them
+local function Compact() return MSC.SpellImpactOptions().shortRank and true or false end
+local function RowH() return Compact() and 22 or 36 end
 local MAX_COMPARE = 12
 
 local ROLE_NAMES = { auto = "From profile", dmg = "Spells", heal = "Heals", melee = "Melee", bear = "Bear" }
@@ -162,9 +165,11 @@ local function InitView(parent)
         cbEff, -2, function() return O().extraTargets end, function(v) O().extraTargets = v end)
     local cbRank = Check(T("Show spell rank"), T("Shows each spell's rank next to its name."),
         cbExtra, -2, function() return O().showRank end, function(v) O().showRank = v end)
+    local cbShort = Check(T("Short ranks (R4)"), T("Writes ranks as R4 and the most efficient rank as eff., so each spell fits on one line in the table. Off: Rank 4, with the numbers on a second line."),
+        cbRank, -2, function() return O().shortRank end, function(v) O().shortRank = v end)
 
     local note = Lc:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    note:SetPoint("TOPLEFT", cbRank, "BOTTOMLEFT", 2, -16); note:SetWidth(innerL); note:SetJustifyH("LEFT")
+    note:SetPoint("TOPLEFT", cbShort, "BOTTOMLEFT", 2, -16); note:SetWidth(innerL); note:SetJustifyH("LEFT")
     note:SetTextColor(0.7, 0.7, 0.7)
     note:SetText(T("Before talents: they move both numbers the same, so better or worse stays right. Mana cost and cast time come from the game, with your rank and talents."))
 
@@ -248,14 +253,24 @@ local function InitView(parent)
     f:HookScript("OnHide", function() pick:Hide() end)
 
     -- column headers
-    local COLS = { { key = "Per cast", x = -128 }, { key = "Per sec", x = -70 }, { key = "Per mana", x = -14 } }
+    local COLS = { { key = "Per cast", short = "/cast", x = -128, cx = -102 }, { key = "Per sec", short = "/sec", x = -70, cx = -58 },
+        { key = "Per mana", short = "/mana", x = -14, cx = -14 } }
+    local COL_W, COL_CW = 56, 44
+    local heads = {}
     local hdr = CreateFrame("Frame", nil, Cc); hdr:SetHeight(16)
     hdr:SetPoint("TOPLEFT", 14, -74); hdr:SetPoint("TOPRIGHT", -36, -74)
     local hSpell = hdr:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); hSpell:SetPoint("LEFT", 26, 0); hSpell:SetText(T("Spell"))
     hSpell:SetTextColor(unpack(Th.Muted))
     for _, c in ipairs(COLS) do
-        local fs = hdr:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); fs:SetPoint("RIGHT", c.x, 0)
-        fs:SetWidth(56); fs:SetJustifyH("RIGHT"); fs:SetText(T(c.key)); fs:SetTextColor(unpack(Th.Muted))
+        local fs = hdr:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        fs:SetJustifyH("RIGHT"); fs:SetTextColor(unpack(Th.Muted)); fs:SetWordWrap(false)
+        heads[#heads + 1] = fs
+    end
+    local function LayoutHeads(compact)
+        for k, c in ipairs(COLS) do
+            local fs = heads[k]; fs:ClearAllPoints(); fs:SetPoint("RIGHT", compact and c.cx or c.x, 0)
+            fs:SetWidth(compact and COL_CW or COL_W); fs:SetText(T(compact and c.short or c.key))
+        end
     end
 
     local bg = CreateFrame("Frame", nil, Cc, "BackdropTemplate")
@@ -275,8 +290,7 @@ local function InitView(parent)
     local rows = {}
     local function MatrixRow(i)
         if rows[i] then return rows[i] end
-        local r = CreateFrame("Frame", nil, child); r:SetHeight(ROW_H)
-        r:SetPoint("TOPLEFT", 0, -(i - 1) * ROW_H); r:SetPoint("RIGHT", child, "RIGHT", 0, 0)
+        local r = CreateFrame("Frame", nil, child)
         r.Stripe = r:CreateTexture(nil, "BACKGROUND"); r.Stripe:SetAllPoints(); r.Stripe:SetColorTexture(1, 1, 1, (i % 2 == 0) and 0.03 or 0)
         r.Check = CreateFrame("CheckButton", nil, r, "UICheckButtonTemplate"); r.Check:SetSize(20, 20); r.Check:SetPoint("LEFT", 0, 0)
         r.Check:SetScript("OnClick", function(self)
@@ -284,12 +298,13 @@ local function InitView(parent)
             if r.key then o.hidden[r.key] = (not self:GetChecked()) or nil end
         end)
         r.Icon = r:CreateTexture(nil, "ARTWORK"); r.Icon:SetSize(16, 16); r.Icon:SetPoint("LEFT", 22, 0)
-        r.Name = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); r.Name:SetPoint("LEFT", r.Icon, "RIGHT", 4, 0)
-        r.Name:SetPoint("RIGHT", r, "RIGHT", -184, 0); r.Name:SetJustifyH("LEFT"); r.Name:SetWordWrap(false)
+        r.Name = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); r.Name:SetJustifyH("LEFT"); r.Name:SetWordWrap(false)
+        -- one-line rows: the rank in its own text before the numbers, so a long name is cut and the rank never is
+        r.Rank = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); r.Rank:SetJustifyH("RIGHT"); r.Rank:SetWordWrap(false)
         r.Vals = {}
-        for k, c in ipairs(COLS) do
-            local fs = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); fs:SetPoint("RIGHT", c.x, 0)
-            fs:SetWidth(56); fs:SetJustifyH("RIGHT"); fs:SetTextColor(unpack(Th.Value))
+        for k in ipairs(COLS) do
+            local fs = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            fs:SetJustifyH("RIGHT"); fs:SetTextColor(unpack(Th.Value))
             r.Vals[k] = fs
         end
         -- hover: the game's spell tooltip, then cast time and cost
@@ -317,13 +332,36 @@ local function InitView(parent)
         hMat:SetText(string_format(T("Live Spell Matrix: %s"), pretty))
         local lines = MSC.SpellImpactLines(nil, nil, nil, nil, weights, specName, true)
         local o = MSC.SpellImpactOptions()
+        local compact, h = Compact(), RowH()
+        LayoutHeads(compact)
         for i, l in ipairs(lines) do
             local r = MatrixRow(i)
+            if r.compact ~= compact then
+                r.compact = compact
+                r:ClearAllPoints(); r:SetHeight(h)
+                r:SetPoint("TOPLEFT", 0, -(i - 1) * h); r:SetPoint("RIGHT", child, "RIGHT", 0, 0)
+                r.Name:ClearAllPoints(); r.Rank:ClearAllPoints()
+                if compact then
+                    r.Rank:SetPoint("RIGHT", r, "RIGHT", COLS[1].cx - COL_CW - 4, 0)
+                    r.Name:SetPoint("LEFT", 42, 0); r.Name:SetPoint("RIGHT", r.Rank, "LEFT", -3, 0)
+                else
+                    r.Name:SetPoint("TOPLEFT", 42, -5); r.Name:SetPoint("TOPRIGHT", -4, -5)
+                end
+                for k, c in ipairs(COLS) do
+                    local fs = r.Vals[k]; fs:ClearAllPoints()
+                    if compact then fs:SetPoint("RIGHT", c.cx, 0) else fs:SetPoint("BOTTOMRIGHT", c.x, 5) end
+                    fs:SetWidth(compact and COL_CW or COL_W)
+                end
+            end
             r.line, r.key = l, l.key
             r.Check:SetShown(not l.efficient)
             r.Check:SetChecked(not o.hidden[l.key])
             r.Icon:SetTexture(SpellIcon(l.spellId))
-            r.Name:SetText(MSC.SpellImpactLabel(l))
+            if compact then
+                r.Name:SetText(l.name or l.key); r.Rank:SetText(MSC.SpellImpactRankPart(l) or ""); r.Rank:Show()
+            else
+                r.Name:SetText(MSC.SpellImpactLabel(l)); r.Rank:SetText(""); r.Rank:Hide()
+            end
             local F = MSC.SpellImpactFormat
             if l.white then
                 r.Vals[1]:SetText("-"); r.Vals[2]:SetText(F(l.a[1])); r.Vals[3]:SetText("-")
@@ -334,7 +372,7 @@ local function InitView(parent)
         end
         for i = #lines + 1, #rows do rows[i]:Hide(); rows[i].line = nil end
         empty:SetShown(#lines == 0)
-        child:SetHeight(math_max(10, #lines * ROW_H))
+        child:SetHeight(math_max(10, #lines * h))
     end
 
     -- ==========================================

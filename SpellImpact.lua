@@ -80,7 +80,7 @@ cacheFrame:SetScript("OnEvent", MSC.ResetSpellImpactCache)
 -- =============================================================
 -- OPTIONS (SGJ_Settings.SpellImpact; the Spell Impact tab, SpellImpactView.lua)
 -- =============================================================
-local DEFAULTS = { maxRows = 3, target = 0, efficient = false, extraTargets = false, showRank = true }
+local DEFAULTS = { maxRows = 3, target = 0, efficient = false, extraTargets = false, showRank = true, shortRank = true }
 function MSC.SpellImpactOptions()
     if not SGJ_Settings then return DEFAULTS end
     local o = SGJ_Settings.SpellImpact
@@ -602,15 +602,26 @@ function MSC.SpellImpactFormat(v, small)
     return Fmt(v, Decimals(v, small))
 end
 
+-- A line's rank text, grey: "(Rank 4)", "(Rank 2, most efficient)"; with Short ranks (on by default) "R4", "R2 eff." (3.15.0,
+-- Discord request: the rank was cut off). nil when the rank isn't shown.
+function MSC.SpellImpactRankPart(l)
+    local rank, short = l.rank or "", MSC.SpellImpactOptions().shortRank
+    if short then
+        local n = rank:match("%d+")
+        if n then rank = string.format(MSC.L["R%d"], tonumber(n)) end
+        if l.efficient then return "|cff888888" .. (rank ~= "" and rank .. " " or "") .. MSC.L["eff."] .. "|r" end
+    elseif l.efficient then
+        return "|cff888888(" .. rank .. ", " .. MSC.L["most efficient"] .. ")|r"
+    end
+    if MSC.SpellImpactOptions().showRank and rank ~= "" then
+        return short and "|cff888888" .. rank .. "|r" or "|cff888888(" .. rank .. ")|r"
+    end
+end
+
 -- A line's left text: the spell's name, its rank (option) and a mark for the most efficient rank
 function MSC.SpellImpactLabel(l)
-    local name = l.name or l.key
-    if l.efficient then
-        name = name .. " |cff888888(" .. (l.rank or "") .. ", " .. MSC.L["most efficient"] .. ")|r"
-    elseif MSC.SpellImpactOptions().showRank and l.rank and l.rank ~= "" then
-        name = name .. " |cff888888(" .. l.rank .. ")|r"
-    end
-    return name
+    local part = MSC.SpellImpactRankPart(l)
+    return (l.name or l.key) .. (part and " " .. part or "")
 end
 
 -- The last item a tooltip judged (the Spell Impact tab compares it)

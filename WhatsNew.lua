@@ -19,6 +19,22 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    -- v3.15.0
+    { text = "Spell Impact: every spell's rank now shows in the Live Spell Matrix, short (R4) so each spell fits on one line. Turn off Short ranks in the tab for the full text.", forever = true },
+    { version = "Roster 1.5.1" },
+    { text = "Roster: the BoE Finder now lists items with different random suffixes (\"of the Bear\", \"of the Eagle\" ...) separately.", forever = true, plugin = "SharpiesGearJudge_Roster" },
+    { version = "Talents 1.6.1" },
+    { text = "Talents: the early points from the Legacy perk Talented count now, in Flex Points and in the level shown for each talent.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { version = "Roadmap 3.7.1" },
+    { text = "Roadmap: the Wish List beside the Auction House now scales with the Auction House window when you scale it on its own (with BlizzMove, for example).", forever = true, plugin = "SharpiesGearJudge_Roadmap" },
+    -- Talents 1.6.0 and Roadmap 3.7.0 (show with the next core release)
+    { version = "Talents 1.6.0" },
+    { text = "Talents: a new talent window you can turn on in Talent Builds (Use Gear Judge's talent window). Its Flex Points button marks the points your build would hardly miss.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { text = "Talents: already have talents? The builds closest to your points are marked Closest, and hovering a talent your build doesn't take shows which points you can give up for it.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { version = "Roadmap 3.7.0" },
+    { text = "Roadmap: take items off your Wish List at the Auction House, or open the full list from there.", forever = true, plugin = "SharpiesGearJudge_Roadmap" },
+    { text = "Roadmap: gear from content that isn't in the game yet, such as Ahn'Qiraj and Naxxramas, no longer shows.", forever = true, plugin = "SharpiesGearJudge_Roadmap" },
+    { version = "v3.14.0" },
     -- v3.14.0 (with Talents 1.5.3, Roster 1.5.0, Roadmap 3.6.2, Laboratory 3.1.8)
     { text = "Raid weights now keep adjusting past pre-raid gear, up to Tier 1, as your gear improves, and every class's raid weights are measured again, now with Pix Xizzix and Dungeon Set 0.5 vendor gear.", forever = true },
     { text = "New Bank Alt Mode (Settings > Interface Options) hides a bank character's own scores, upgrade arrows and loot alerts." },

@@ -36,6 +36,19 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.15.0 (Talents 1.6.1, Roster 1.5.1, Roadmap 3.7.1)
+
+- **Spell Impact (WoW Forever):** every spell's rank now shows in the Live Spell Matrix. A new **Short ranks** option (on by default) writes them as R4 so each spell fits on one line.
+- **Talents (WoW Forever):** the early points from the Legacy perk Talented count now, in Flex Points and in the level shown for each talent.
+- **Roster (WoW Forever):** the BoE Finder now lists items with different random suffixes ("of the Bear", "of the Eagle" ...) separately.
+- **Roadmap (WoW Forever):** the Wish List beside the Auction House now scales with the Auction House window when you scale it on its own (with BlizzMove, for example).
+
+### Talents 1.6.0 and Roadmap 3.7.0
+
+- **Talents (WoW Forever):** an optional talent window of our own, with all three trees side by side. Its **Flex Points** button marks the points your build would hardly miss.
+- **Talents (WoW Forever):** already have talents? The builds closest to your points are marked **Closest**, and hovering a talent your build doesn't take shows which points you can give up for it.
+- **Roadmap (WoW Forever):** take items off your Wish List at the Auction House, or open the full list from there. Gear from content that isn't in the game yet no longer shows.
+
 ### 3.14.0 (Talents 1.5.3, Roster 1.5.0, Roadmap 3.6.2, Laboratory 3.1.8)
 
 - **Tier 1 raid weights (WoW Forever):** level-60 raid weights keep adjusting past pre-raid gear, up to Tier 1 (Onyxia, Hyjal Summit, Barrow Deeps), as your gear improves, and every class's raid weights are measured again, now counting Pix Xizzix and Dungeon Set 0.5 vendor gear.
@@ -531,7 +544,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.14.0 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.15.0 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

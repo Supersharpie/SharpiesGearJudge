@@ -1,5 +1,10 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.15.0
+
+### ✨ New
+- **Spell Impact (WoW Forever):** the Live Spell Matrix always shows each spell's rank. The name was cut off before the rank, so ranks of the same spell looked alike. New **Short ranks** option in the Spell Impact tab (on by default): ranks are short (R4, R2 eff.) in the table and the tooltip, and each spell fits on one line with narrower number columns. With it off, each spell takes two lines: the full name and rank, then the numbers. `/sgj spells`
+
 ## 🚀 v3.14.0
 
 ### ✨ New
