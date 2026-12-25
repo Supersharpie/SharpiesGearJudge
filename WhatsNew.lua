@@ -19,6 +19,20 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    { version = "v3.15.1" },
+    -- v3.15.1
+    { text = "Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed.", forever = true },
+    { text = "Mage: Spell Impact and leveling weights follow the December 22 spell changes, and Arcane and Fire raid weights are measured again.", forever = true },
+    { version = "Talents 1.6.2" },
+    { text = "Talents: new Mage talent orders for Frost AoE and Fire leveling (solo and PvP) and for Arcane raid.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { text = "Talents: the build panel scales with the talent window when you scale it with BlizzMove, and the mouse wheel scales Gear Judge's own talent window.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { version = "Roadmap 3.8.0" },
+    { text = "Roadmap: the Wish List at the Auction House now works with ForeverForge Auction's window too.", forever = true, plugin = "SharpiesGearJudge_Roadmap" },
+    -- Roadmap 3.7.2 (released 12-21, shown since this core release)
+    { version = "Roadmap 3.7.2" },
+    { text = "Roadmap: 33 more quests with gear rewards, mostly level 54-60 in Mount Hyjal, and a Hyjal Summit row for the Tier 1 helms and shoulders.", forever = true, plugin = "SharpiesGearJudge_Roadmap" },
+    { text = "Roadmap: quests list all their gear rewards now (24 items were missing), with corrected levels and factions.", forever = true, plugin = "SharpiesGearJudge_Roadmap" },
+    { version = "v3.15.0" },
     -- v3.15.0
     { text = "Spell Impact: every spell's rank now shows in the Live Spell Matrix, short (R4) so each spell fits on one line. Turn off Short ranks in the tab for the full text.", forever = true },
     { version = "Roster 1.5.1" },

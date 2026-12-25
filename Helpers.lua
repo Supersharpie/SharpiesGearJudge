@@ -612,12 +612,19 @@ end
 -- the live value).
 local GEAR_TOTAL_SLOTS = { 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 }
 local gearTotals, gearTotalsKey = nil, nil
+-- Set bonuses that give hit are flat percents in Forever ("Improves your chance to hit by 2%", spell auras 54 / 55), so
+-- GetHitModifier() / GetSpellHitModifier() already hold them. gearSetHit is that part of the totals, in rating (10 = 1%),
+-- for MSC:GetForeverHitPercent to count once (2026-12-23, player report: Devilsaur's 2% read as 4%).
+-- Not flat hit: Necropile (122) gives real Hit Rating, Plagueheart Stitchings (1884) only estimates a Menace bonus.
+local SET_HIT_NOT_FLAT = { [122] = true, [1884] = true }
+local gearSetHit = { hit = 0, spell = 0 }
 function MSC.GetGearStatTotals()
     local links = {}
     for i, slot in ipairs(GEAR_TOTAL_SLOTS) do links[i] = GetInventoryItemLink("player", slot) or "-" end
     local key = table.concat(links, ";")
     if gearTotals and gearTotalsKey == key then return gearTotals end
     local totals, setCounts = {}, {}
+    local setHit = { hit = 0, spell = 0 }
     for i, slot in ipairs(GEAR_TOTAL_SLOTS) do
         local link = links[i]
         if link ~= "-" then
@@ -635,10 +642,14 @@ function MSC.GetGearStatTotals()
         for reqCount, bonus in pairs((MSC.SetBonusScores and MSC.SetBonusScores[setID]) or {}) do
             if count >= reqCount and type(bonus) == "table" and bonus.stats then
                 for k, v in pairs(bonus.stats) do totals[k] = (totals[k] or 0) + v end
+                if not SET_HIT_NOT_FLAT[setID] then
+                    setHit.hit = setHit.hit + (bonus.stats.ITEM_MOD_HIT_RATING_SHORT or 0)
+                    setHit.spell = setHit.spell + (bonus.stats.ITEM_MOD_HIT_SPELL_RATING_SHORT or 0)
+                end
             end
         end
     end
-    gearTotals, gearTotalsKey = totals, key
+    gearTotals, gearTotalsKey, gearSetHit = totals, key, setHit
     return totals
 end
 
@@ -1057,6 +1068,10 @@ function MSC:GetForeverHitPercent(kind)
         modifier = MSC.SanitizeStat(GetSpellHitModifier and GetSpellHitModifier() or 0)
     else
         modifier = MSC.SanitizeStat(GetHitModifier and GetHitModifier() or 0)
+    end
+    -- set bonuses: a flat hit % the game's number holds too, already counted in the gear's rating above
+    if gear then
+        modifier = math_max(0, modifier - (gearSetHit.hit + (kind == "SPELL" and gearSetHit.spell or 0)) / 10)
     end
     -- talents and racials: hit % from live buffs comes off, assumed buffs add theirs
     local j = MSC.GetJudgingStats()

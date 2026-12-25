@@ -509,6 +509,10 @@ L["Damages the Attacker when you Block"] = "방패로 막을 때 공격자에게
 L["Damages nearby Enemies when you Block"] = "방패로 막을 때 주변 적에게 피해"
 L["Restores Health when you are hit"] = "공격받을 때 생명력 회복"
 L["Increases Crit Chance, Dodge, and Armor"] = "치명타율, 회피, 방어도 증가"
+L["Increases Attack Power in Cat and Bear Form"] = "표범 및 곰 변신 시 전투력 증가"
+L["Increases melee Attack Power"] = "근접 전투력 증가"
+L["Increases Attack Power in Cat Form, Crit Chance, Dodge, and Armor"] = "표범 변신 시 전투력, 치명타율, 회피, 방어도 증가"
+L["Increases Attack Power, Crit Chance, Dodge, and Armor"] = "전투력, 치명타율, 회피, 방어도 증가"
 L["Increases Damage mitigated by Shield"] = "방패로 경감하는 피해 증가"
 L["Increases Mana Pool and Spell Crit"] = "최대 마나와 주문 극대화율 증가"
 L["Increases Out-of-Combat and Spell5 Regen"] = "비전투 및 5초 규칙 중 회복량 증가"
@@ -2245,6 +2249,15 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "전사, 성기사, 사제, 주술사: 12월 15일 직업 변경에 맞춰 가중치를 업데이트했으며, 주문 영향이 새 수치를 보여줍니다."
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "특성: 12월 15일 직업 변경에 맞춘 전사, 성기사, 사제, 주술사의 새 특성 순서와 새로 쓴 빌드 설명."
 L["Shaman tank weights no longer value Parry far above Dodge."] = "주술사 탱커 가중치가 더 이상 무기 막기를 회피보다 훨씬 높게 평가하지 않습니다."
+-- 3.15.1 What's New (Talents 1.6.2, Roadmap 3.8.0)
+L["Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed."] = "세트 효과의 적중이 두 번 계산되어(데빌사우루스 두 부위가 적중 2% 대신 4%로 표시) 적중 상한에 너무 일찍 도달했습니다. 수정되었습니다."
+L["Mage: Spell Impact and leveling weights follow the December 22 spell changes, and Arcane and Fire raid weights are measured again."] = "마법사: 주문 영향과 레벨업 가중치가 12월 22일 주문 변경을 따르며, 비전과 화염 공격대 가중치를 다시 측정했습니다."
+L["Talents: new Mage talent orders for Frost AoE and Fire leveling (solo and PvP) and for Arcane raid."] = "특성: 냉기 광역과 화염 레벨업(솔로 및 PvP), 비전 공격대용 새 마법사 특성 순서."
+L["Talents: the build panel scales with the talent window when you scale it with BlizzMove, and the mouse wheel scales Gear Judge's own talent window."] = "특성: BlizzMove로 특성 창 크기를 조절하면 빌드 패널도 함께 바뀌며, 마우스 휠로 Gear Judge 자체 특성 창의 크기를 조절할 수 있습니다."
+L["Roadmap: the Wish List at the Auction House now works with ForeverForge Auction's window too."] = "로드맵: 경매장의 위시리스트가 이제 ForeverForge Auction 창과도 함께 작동합니다."
+-- Roadmap 3.7.2 What's New
+L["Roadmap: 33 more quests with gear rewards, mostly level 54-60 in Mount Hyjal, and a Hyjal Summit row for the Tier 1 helms and shoulders."] = "로드맵: 장비를 보상으로 주는 퀘스트 33개를 추가했습니다(대부분 하이잘 산의 54-60레벨 퀘스트). 티어 1 투구와 어깨를 위한 하이잘 정상 항목도 추가했습니다."
+L["Roadmap: quests list all their gear rewards now (24 items were missing), with corrected levels and factions."] = "로드맵: 이제 퀘스트의 모든 장비 보상이 표시됩니다(아이템 24개가 빠져 있었음). 레벨과 진영도 바로잡았습니다."
 -- Roadmap 3.7.1 What's New
 L["Roadmap: the Wish List beside the Auction House now scales with the Auction House window when you scale it on its own (with BlizzMove, for example)."] = "로드맵: 경매장 창의 크기를 따로 조절하면(예: BlizzMove) 옆의 위시리스트도 같은 크기로 바뀝니다."
 -- Talents 1.6.0 and Roadmap 3.7.0 What's New

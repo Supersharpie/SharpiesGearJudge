@@ -297,6 +297,10 @@ L["You currently have 0 of this stat from gear."] = "У вас сейчас 0 э
 L["Empty Slot"] = "Пустое гнездо"
 L["Increases Attack Power and Block Value"] = "Увеличивает силу атаки и показатель блока"
 L["Increases Crit Chance, Dodge, and Armor"] = "Увеличивает шанс крит. удара, уклонение и броню"
+L["Increases Attack Power in Cat and Bear Form"] = "Увеличивает силу атаки в облике кошки и медведя"
+L["Increases melee Attack Power"] = "Увеличивает силу атаки в ближнем бою"
+L["Increases Attack Power in Cat Form, Crit Chance, Dodge, and Armor"] = "Увеличивает силу атаки в облике кошки, шанс крит. удара, уклонение и броню"
+L["Increases Attack Power, Crit Chance, Dodge, and Armor"] = "Увеличивает силу атаки, шанс крит. удара, уклонение и броню"
 L["Increases total Health Pool"] = "Увеличивает максимальный запас здоровья"
 L["Increases Mana Pool and Spell Crit"] = "Увеличивает максимальный запас маны и шанс крит. удара заклинаний"
 L["Increases Out-of-Combat and Spell5 Regen"] = "Увеличивает регенерацию вне боя и ману раз в 5 сек."
@@ -2996,6 +3000,15 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "Воин, паладин, жрец и шаман: веса обновлены под изменения классов 15 декабря, а «Влияние на заклинания» показывает новые значения."
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "Таланты: новые порядки для воина, паладина, жреца и шамана после изменений классов 15 декабря, с переписанными описаниями билдов."
 L["Shaman tank weights no longer value Parry far above Dodge."] = "Веса шамана-танка больше не ставят парирование намного выше уклонения."
+-- 3.15.1 What's New (Talents 1.6.2, Roadmap 3.8.0)
+L["Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed."] = "Меткость от комплектов считалась дважды (две вещи из набора девизавра показывали 4% меткости вместо 2%), поэтому предел меткости достигался слишком рано. Исправлено."
+L["Mage: Spell Impact and leveling weights follow the December 22 spell changes, and Arcane and Fire raid weights are measured again."] = "Маг: Влияние на заклинания и веса для прокачки учитывают изменения заклинаний от 22 декабря, а рейдовые веса Тайной магии и Огня измерены заново."
+L["Talents: new Mage talent orders for Frost AoE and Fire leveling (solo and PvP) and for Arcane raid."] = "Таланты: новые порядки талантов мага для прокачки Лед AoE и Огонь (соло и PvP) и для Тайной магии в рейде."
+L["Talents: the build panel scales with the talent window when you scale it with BlizzMove, and the mouse wheel scales Gear Judge's own talent window."] = "Таланты: панель билда меняет масштаб вместе с окном талантов, если масштабировать его через BlizzMove, а колесо мыши меняет масштаб собственного окна талантов Gear Judge."
+L["Roadmap: the Wish List at the Auction House now works with ForeverForge Auction's window too."] = "Roadmap: список желаний на аукционе теперь работает и с окном ForeverForge Auction."
+-- Roadmap 3.7.2 What's New
+L["Roadmap: 33 more quests with gear rewards, mostly level 54-60 in Mount Hyjal, and a Hyjal Summit row for the Tier 1 helms and shoulders."] = "Roadmap: ещё 33 задания с экипировкой в награду, в основном 54-60 уровня на горе Хиджал, и строка «Вершина Хиджала» для шлемов и наплечников 1-го тира."
+L["Roadmap: quests list all their gear rewards now (24 items were missing), with corrected levels and factions."] = "Roadmap: у заданий теперь показаны все награды-экипировка (не хватало 24 предметов), а уровни и фракции исправлены."
 -- Roadmap 3.7.1 What's New
 L["Roadmap: the Wish List beside the Auction House now scales with the Auction House window when you scale it on its own (with BlizzMove, for example)."] = "Roadmap: список желаний рядом с аукционом теперь меняет масштаб вместе с окном аукциона, если масштабировать его отдельно (например, через BlizzMove)."
 -- Talents 1.6.0 and Roadmap 3.7.0 What's New

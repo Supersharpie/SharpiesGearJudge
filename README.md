@@ -36,6 +36,19 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.15.1 (Talents 1.6.2, Roadmap 3.8.0)
+
+- **Hit from set bonuses (WoW Forever):** hit from a set bonus was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early and hit on other gear was valued too low.
+- **Mage (WoW Forever):** Spell Impact and the leveling weights follow the December 22 spell changes, and the Arcane and Fire raid weights are measured again.
+- **Talents, Mage (WoW Forever):** new talent orders for Frost: AoE Leveling, Frost: AoE PvP Leveling, Fire: Solo and PvP Leveling, and Arcane: Raid.
+- **Talents (WoW Forever):** the build panel scales with the talent window when you scale it with BlizzMove, and the mouse wheel scales Gear Judge's own talent window.
+- **Roadmap (WoW Forever):** the Wish List at the Auction House now works with ForeverForge Auction's window too.
+
+### Roadmap 3.7.2
+
+- **Roadmap (WoW Forever):** 33 more quests with gear rewards, mostly level 54-60 in Mount Hyjal, and a Hyjal Summit row for the Tier 1 helms and shoulders you get by turning in raid drops.
+- **Roadmap (WoW Forever):** quests list all their gear rewards now (24 items were missing), with corrected levels and factions.
+
 ### 3.15.0 (Talents 1.6.1, Roster 1.5.1, Roadmap 3.7.1)
 
 - **Spell Impact (WoW Forever):** every spell's rank now shows in the Live Spell Matrix. A new **Short ranks** option (on by default) writes them as R4 so each spell fits on one line.
@@ -544,7 +557,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.15.0 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.15.1 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

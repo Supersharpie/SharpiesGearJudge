@@ -298,6 +298,10 @@ L["You currently have 0 of this stat from gear."] = "Du hast derzeit 0 von diese
 L["Empty Slot"] = "Leerer Platz"
 L["Increases Attack Power and Block Value"] = "Erhöht Angriffskraft und Blockwert"
 L["Increases Crit Chance, Dodge, and Armor"] = "Erhöht Krit-Chance, Ausweichen und Rüstung"
+L["Increases Attack Power in Cat and Bear Form"] = "Erhöht die Angriffskraft in Katzen- und Bärengestalt"
+L["Increases melee Attack Power"] = "Erhöht die Nahkampf-Angriffskraft"
+L["Increases Attack Power in Cat Form, Crit Chance, Dodge, and Armor"] = "Erhöht Angriffskraft in Katzengestalt, Krit-Chance, Ausweichen und Rüstung"
+L["Increases Attack Power, Crit Chance, Dodge, and Armor"] = "Erhöht Angriffskraft, Krit-Chance, Ausweichen und Rüstung"
 L["Increases total Health Pool"] = "Erhöht gesamte Gesundheit"
 L["Increases Mana Pool and Spell Crit"] = "Erhöht maximales Mana und Zauberkrit"
 L["Increases Out-of-Combat and Spell5 Regen"] = "Erhöht O5CR und Mana pro 5 Sek"
@@ -2959,6 +2963,15 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "Krieger, Paladin, Priester und Schamane: Gewichte für die Klassenänderungen vom 15. Dezember aktualisiert, und die Zauberwirkung zeigt die neuen Werte."
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "Talente: neue Reihenfolgen für Krieger, Paladin, Priester und Schamane nach den Klassenänderungen vom 15. Dezember, mit neu geschriebenen Build-Beschreibungen."
 L["Shaman tank weights no longer value Parry far above Dodge."] = "Die Gewichte für Schamanen-Tanks bewerten Parieren nicht mehr weit über Ausweichen."
+-- 3.15.1 What's New (Talents 1.6.2, Roadmap 3.8.0)
+L["Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed."] = "Trefferwertung aus Setboni wurde doppelt gezählt (zwei Teufelssaurier-Teile zeigten 4 % Treffer statt 2 %), daher war die Trefferobergrenze zu früh erreicht. Behoben."
+L["Mage: Spell Impact and leveling weights follow the December 22 spell changes, and Arcane and Fire raid weights are measured again."] = "Magier: Zauberwirkung und Levelgewichte folgen den Zauberänderungen vom 22. Dezember, und die Schlachtzugsgewichte für Arkan und Feuer wurden neu gemessen."
+L["Talents: new Mage talent orders for Frost AoE and Fire leveling (solo and PvP) and for Arcane raid."] = "Talente: neue Magier-Reihenfolgen für Frost-AoE und Feuer beim Leveln (solo und PvP) sowie für Arkan im Schlachtzug."
+L["Talents: the build panel scales with the talent window when you scale it with BlizzMove, and the mouse wheel scales Gear Judge's own talent window."] = "Talente: Das Build-Fenster skaliert mit dem Talentfenster, wenn du es mit BlizzMove skalierst, und das Mausrad skaliert das eigene Talentfenster von Gear Judge."
+L["Roadmap: the Wish List at the Auction House now works with ForeverForge Auction's window too."] = "Roadmap: Die Wunschliste im Auktionshaus funktioniert jetzt auch mit dem Fenster von ForeverForge Auction."
+-- Roadmap 3.7.2 What's New
+L["Roadmap: 33 more quests with gear rewards, mostly level 54-60 in Mount Hyjal, and a Hyjal Summit row for the Tier 1 helms and shoulders."] = "Roadmap: 33 weitere Quests mit Ausrüstung als Belohnung, meist Stufe 54-60 in Hyjal, und eine Zeile Hyjalgipfel für die Tier-1-Helme und -Schultern."
+L["Roadmap: quests list all their gear rewards now (24 items were missing), with corrected levels and factions."] = "Roadmap: Quests zeigen jetzt alle ihre Ausrüstungsbelohnungen (24 Gegenstände fehlten), mit korrigierten Stufen und Fraktionen."
 -- Roadmap 3.7.1 What's New
 L["Roadmap: the Wish List beside the Auction House now scales with the Auction House window when you scale it on its own (with BlizzMove, for example)."] = "Roadmap: Die Wunschliste neben dem Auktionshaus skaliert jetzt mit, wenn du das Auktionshausfenster eigenständig skalierst (zum Beispiel mit BlizzMove)."
 -- Talents 1.6.0 and Roadmap 3.7.0 What's New

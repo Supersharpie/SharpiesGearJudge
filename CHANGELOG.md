@@ -1,5 +1,18 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.15.1
+
+### 🐛 Fixes
+- **Hit from set bonuses (WoW Forever):** hit from a set bonus was counted twice, so two Devilsaur pieces showed 4% hit instead of 2%. The hit cap was reached too early for anyone wearing such a set, and hit on other gear was valued too low.
+- **Stat Logic descriptions:** Agility now says it gives Attack Power for Rogues, Hunters and Druids (in Cat Form), and Strength no longer mentions Block Value for them. The weights already counted this; only the text was wrong.
+
+### 🔧 Mage (WoW Forever)
+- Spell Impact shows the December 22 spell changes.
+- Leveling weights are measured again on the December 22 spells and the new AoE talent orders. Arcane: Spirit and Mp5 are worth more from the mid 20s.
+- Frost solo, PvP and dungeon leveling weights count the cooldown Ice Lance and Fire Blast share: in the 50s Crit is worth about a quarter less, and Hit a little less. For Frost AoE leveling, Stamina is worth more, mostly from the mid 30s to 55.
+- Fire solo and PvP leveling weights follow the new Fire talent orders: Crit is worth more, mostly from 35 to 55.
+- Arcane and Fire raid weights are measured again, Arcane with the new Arcane: Raid talents.
+
 ## 🚀 v3.15.0
 
 ### ✨ New

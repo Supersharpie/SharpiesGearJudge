@@ -297,6 +297,10 @@ L["You currently have 0 of this stat from gear."] = "Você atualmente possui 0 d
 L["Empty Slot"] = "Espaço Vazio"
 L["Increases Attack Power and Block Value"] = "Aumenta o Poder de Ataque e Valor de Bloqueio"
 L["Increases Crit Chance, Dodge, and Armor"] = "Aumenta Chance de Crítico, Esquiva e Armadura"
+L["Increases Attack Power in Cat and Bear Form"] = "Aumenta o Poder de Ataque na Forma de Felino e de Urso"
+L["Increases melee Attack Power"] = "Aumenta o Poder de Ataque corpo a corpo"
+L["Increases Attack Power in Cat Form, Crit Chance, Dodge, and Armor"] = "Aumenta o Poder de Ataque na Forma de Felino, Chance de Crítico, Esquiva e Armadura"
+L["Increases Attack Power, Crit Chance, Dodge, and Armor"] = "Aumenta o Poder de Ataque, Chance de Crítico, Esquiva e Armadura"
 L["Increases total Health Pool"] = "Aumenta a Vida máxima"
 L["Increases Mana Pool and Spell Crit"] = "Aumenta a Mana máxima e Crítico de Feitiço"
 L["Increases Out-of-Combat and Spell5 Regen"] = "Aumenta a Regeneração fora de combate e Mp5"
@@ -2964,6 +2968,15 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "Guerreiro, Paladino, Sacerdote e Xamã: pesos atualizados para as mudanças de classe de 15 de dezembro, e o Impacto nos feitiços mostra os novos valores."
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "Talentos: novas ordens para Guerreiro, Paladino, Sacerdote e Xamã após as mudanças de classe de 15 de dezembro, com descrições de builds reescritas."
 L["Shaman tank weights no longer value Parry far above Dodge."] = "Os pesos de Xamã tanque não valorizam mais Aparo muito acima de Esquiva."
+-- 3.15.1 What's New (Talents 1.6.2, Roadmap 3.8.0)
+L["Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed."] = "O acerto dos bônus de conjunto era contado duas vezes (duas peças de Demossauro mostravam 4% de acerto em vez de 2%), então o limite de acerto era atingido cedo demais. Corrigido."
+L["Mage: Spell Impact and leveling weights follow the December 22 spell changes, and Arcane and Fire raid weights are measured again."] = "Mago: Impacto nos feitiços e os pesos de evolução seguem as mudanças de feitiços de 22 de dezembro, e os pesos de raide de Arcano e Fogo foram medidos de novo."
+L["Talents: new Mage talent orders for Frost AoE and Fire leveling (solo and PvP) and for Arcane raid."] = "Talentos: novas ordens de talentos de Mago para Gelo AoE e Fogo na evolução (solo e JxJ) e para Arcano em raide."
+L["Talents: the build panel scales with the talent window when you scale it with BlizzMove, and the mouse wheel scales Gear Judge's own talent window."] = "Talentos: o painel da build acompanha a escala da janela de talentos quando você a redimensiona com o BlizzMove, e a roda do mouse redimensiona a janela de talentos do próprio Gear Judge."
+L["Roadmap: the Wish List at the Auction House now works with ForeverForge Auction's window too."] = "Roadmap: a lista de desejos na casa de leilões agora também funciona com a janela do ForeverForge Auction."
+-- Roadmap 3.7.2 What's New
+L["Roadmap: 33 more quests with gear rewards, mostly level 54-60 in Mount Hyjal, and a Hyjal Summit row for the Tier 1 helms and shoulders."] = "Roadmap: mais 33 missões com recompensas de equipamento, a maioria de nível 54-60 no Monte Hyjal, e uma linha Pico Hyjal para os elmos e ombreiras de tier 1."
+L["Roadmap: quests list all their gear rewards now (24 items were missing), with corrected levels and factions."] = "Roadmap: as missões agora mostram todas as suas recompensas de equipamento (faltavam 24 itens), com níveis e facções corrigidos."
 -- Roadmap 3.7.1 What's New
 L["Roadmap: the Wish List beside the Auction House now scales with the Auction House window when you scale it on its own (with BlizzMove, for example)."] = "Roadmap: a lista de desejos ao lado da casa de leilões agora acompanha a escala da janela quando você a redimensiona separadamente (com o BlizzMove, por exemplo)."
 -- Talents 1.6.0 and Roadmap 3.7.0 What's New

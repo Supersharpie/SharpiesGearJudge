@@ -509,6 +509,10 @@ L["Damages the Attacker when you Block"] = "格擋時對攻擊者造成傷害"
 L["Damages nearby Enemies when you Block"] = "格擋時對附近敵人造成傷害"
 L["Restores Health when you are hit"] = "被擊中時恢復生命力"
 L["Increases Crit Chance, Dodge, and Armor"] = "提高致命一擊機率、閃躲與護甲"
+L["Increases Attack Power in Cat and Bear Form"] = "提高獵豹與熊形態下的攻擊強度"
+L["Increases melee Attack Power"] = "提高近戰攻擊強度"
+L["Increases Attack Power in Cat Form, Crit Chance, Dodge, and Armor"] = "提高獵豹形態下的攻擊強度、致命一擊機率、閃躲與護甲"
+L["Increases Attack Power, Crit Chance, Dodge, and Armor"] = "提高攻擊強度、致命一擊機率、閃躲與護甲"
 L["Increases Damage mitigated by Shield"] = "提高盾牌減免的傷害"
 L["Increases Mana Pool and Spell Crit"] = "提高法力上限與法術致命一擊"
 L["Increases Out-of-Combat and Spell5 Regen"] = "提高非戰鬥與施法中的法力恢復"
@@ -2240,6 +2244,15 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "戰士、聖騎士、牧師與薩滿：權重已依 12 月 15 日職業調整更新，法術影響也顯示新數值。"
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "天賦：依 12 月 15 日職業調整更新戰士、聖騎士、牧師與薩滿的天賦順序，並重寫配置說明。"
 L["Shaman tank weights no longer value Parry far above Dodge."] = "薩滿坦克權重不再把招架評得遠高於閃躲。"
+-- 3.15.1 What's New (Talents 1.6.2, Roadmap 3.8.0)
+L["Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed."] = "套裝效果的命中被計算了兩次（兩件魔暴龍裝備顯示4%命中而非2%），導致太早達到命中上限。已修正。"
+L["Mage: Spell Impact and leveling weights follow the December 22 spell changes, and Arcane and Fire raid weights are measured again."] = "法師：法術影響與練等權重依照12月22日的法術調整，秘法與火焰的團隊權重也已重新測量。"
+L["Talents: new Mage talent orders for Frost AoE and Fire leveling (solo and PvP) and for Arcane raid."] = "天賦：冰霜範圍與火焰練等（單人與PvP）以及秘法團隊的新法師天賦順序。"
+L["Talents: the build panel scales with the talent window when you scale it with BlizzMove, and the mouse wheel scales Gear Judge's own talent window."] = "天賦：用 BlizzMove 縮放天賦視窗時，配置面板會跟著縮放，滑鼠滾輪也可縮放 Gear Judge 自己的天賦視窗。"
+L["Roadmap: the Wish List at the Auction House now works with ForeverForge Auction's window too."] = "路線圖：拍賣場的願望清單現在也能搭配 ForeverForge Auction 的視窗使用。"
+-- Roadmap 3.7.2 What's New
+L["Roadmap: 33 more quests with gear rewards, mostly level 54-60 in Mount Hyjal, and a Hyjal Summit row for the Tier 1 helms and shoulders."] = "路線圖：新增33個有裝備獎勵的任務，大多是海加爾山的54-60級任務，並新增「海加爾山之巔」一列，列出第一階套裝的頭盔與護肩。"
+L["Roadmap: quests list all their gear rewards now (24 items were missing), with corrected levels and factions."] = "路線圖：任務現在會列出所有裝備獎勵（先前缺少24件物品），並修正等級與陣營。"
 -- Roadmap 3.7.1 What's New
 L["Roadmap: the Wish List beside the Auction House now scales with the Auction House window when you scale it on its own (with BlizzMove, for example)."] = "路線圖：單獨縮放拍賣場視窗時（例如使用 BlizzMove），旁邊的願望清單現在會跟著縮放。"
 -- Talents 1.6.0 and Roadmap 3.7.0 What's New

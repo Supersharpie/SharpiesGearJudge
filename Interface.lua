@@ -2767,8 +2767,17 @@ end)
 
 local function GetStatReason(stat, class, profileName)
     if not profileName then profileName = "" end
-    if string_find(stat, "STRENGTH") then return MSC.L["Increases Attack Power and Block Value"] end
-    if string_find(stat, "AGILITY") then return MSC.L["Increases Crit Chance, Dodge, and Armor"] end
+    -- Agility gives Attack Power to Rogues and Hunters, and to Druids in Cat Form; they block with no shield
+    if string_find(stat, "STRENGTH") then
+        if class == "DRUID" then return MSC.L["Increases Attack Power in Cat and Bear Form"] end
+        if class == "ROGUE" or class == "HUNTER" then return MSC.L["Increases melee Attack Power"] end
+        return MSC.L["Increases Attack Power and Block Value"]
+    end
+    if string_find(stat, "AGILITY") then
+        if class == "DRUID" then return MSC.L["Increases Attack Power in Cat Form, Crit Chance, Dodge, and Armor"] end
+        if class == "ROGUE" or class == "HUNTER" then return MSC.L["Increases Attack Power, Crit Chance, Dodge, and Armor"] end
+        return MSC.L["Increases Crit Chance, Dodge, and Armor"]
+    end
     if string_find(stat, "STAMINA") then return MSC.L["Increases total Health Pool"] end
     if string_find(stat, "INTELLECT") then return MSC.L["Increases Mana Pool and Spell Crit"] end
     if string_find(stat, "SPIRIT") then return MSC.L["Increases Out-of-Combat and Spell5 Regen"] end
