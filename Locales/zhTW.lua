@@ -1336,6 +1336,8 @@ L["With Dual Specialization (level 40), item tooltips also show if an item is an
 L["Off-Specs"] = "副專精"
 L["Tick the profiles this character also plays, such as a healing or tank set for dungeons. Item tooltips then show when an item is an upgrade for them, compared against the best gear you own for that profile: what you wear, your bags, and your bank as seen on your last visit. Leveling profiles follow your level. Saved for each character; the Roster plugin shows them for your alts too (log in on the alt once after ticking)."] = "勾選這個角色也會玩的設定檔，例如副本用的治療或坦克裝備。之後物品提示會在物品對它們是升級時顯示，並與你擁有的該設定檔最佳裝備比較：身上穿的、背包，以及你上次造訪時的銀行。練等設定檔會隨你的等級變化。每個角色分別儲存；Roster 插件也會為你的分身顯示它們（勾選後登入該分身一次）。"
 L["Off-spec upgrades are judged against the best gear you own for them (worn, bags and bank)."] = "副專精的升級會與你擁有的最佳對應裝備比較（身上、背包及銀行）。"
+L["Off-specs: no upgrade over the best gear you own."] = "副專精：沒有比你擁有的最佳裝備更好。"
+L["Off-spec lines: first tick the profiles you also play under Off-Specs, below."] = "副專精顯示：請先在下方的副專精中勾選你也會玩的配置。"
 L["off-spec"] = "副專精"
 L["With Dual Specialization, item tooltips also show if an item is an upgrade for your other spec, scored with that spec's talents and profile against the best gear you own for it (worn, bags and bank). The scoring profile is saved separately for each spec."] = "擁有雙天賦專精時，物品提示也會顯示該物品對你另一個專精是否為升級，並以該專精的天賦與設定檔評分，與你擁有的該專精最佳裝備比較（身上、背包及銀行）。評分設定檔會為每個專精分別儲存。"
 L["Gear for PvP is saved separately for each spec too."] = "為PvP配裝也會為每個專精分別儲存。"

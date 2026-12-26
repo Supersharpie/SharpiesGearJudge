@@ -539,9 +539,9 @@ English, plus German (**deDE**), Spanish (**esES**, **esMX**), French (**frFR**)
 ```
 Item tooltip / bag link
     → Parsers/Parse.lua (scan stats, procs, sockets, set headers)
-    → Helpers.lua (raw stats, ProcDB, gem/enchant projection)
-    → Evaluator.lua (character score, upgrade delta, cap guardian)
-    → Judge.lua / Interface.lua (draw tooltip verdict or bag arrow)
+    → Engine/Helpers.lua (raw stats, ProcDB, gem/enchant projection)
+    → Engine/Evaluator.lua (character score, upgrade delta, cap guardian)
+    → UI/Judge.lua / UI/Interface.lua (draw tooltip verdict or bag arrow)
 ```
 
 Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted caps are applied in the scoring engine — not as flat per-stat multipliers on individual items.

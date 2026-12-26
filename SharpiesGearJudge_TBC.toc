@@ -10,7 +10,7 @@ Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
 Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
 Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
 
-Localization.lua
+Locales/Localization.lua
 Locales/deDE.lua
 Locales/frFR.lua
 Locales/esES.lua
@@ -21,10 +21,10 @@ Locales/koKR.lua
 Locales/zhTW.lua
 ## Locales/zhCN.lua
 
-Init.lua
-CacheManager.lua
-TooltipManager.lua
-ConflictManager.lua
+Core\Init.lua
+Core\CacheManager.lua
+Core\TooltipManager.lua
+Core\ConflictManager.lua
 Data\Database.lua
 Data\Sets\Data_Sets_TBC.lua
 Data\Enchants\Enchants_TBC.lua
@@ -32,10 +32,10 @@ Data\Buffs\Buffs_TBC.lua
 Parsers\Parse.lua
 Parsers\PawnParser.lua
 Parsers\SixtyUpgradesParser.lua
-Helpers.lua
-RaidBuffs.lua
-Dynamic_Engine.lua
-Evaluator.lua
+Engine\Helpers.lua
+Engine\RaidBuffs.lua
+Engine\Dynamic_Engine.lua
+Engine\Evaluator.lua
 
 Classes\TBC\Warrior.lua
 Classes\TBC\Paladin.lua
@@ -47,13 +47,13 @@ Classes\TBC\Shaman.lua
 Classes\TBC\Hunter.lua
 Classes\TBC\Druid.lua
 
-Interface.lua
-Skin.lua
-LootToast.lua
-EquipBest.lua
-WhatsNew.lua
-AddonPanel.lua
-Home.lua
-Judge.lua
-SGJ_API.lua
+UI\Interface.lua
+UI\Skin.lua
+UI\LootToast.lua
+UI\EquipBest.lua
+UI\WhatsNew.lua
+UI\AddonPanel.lua
+UI\Home.lua
+UI\Judge.lua
+Core\SGJ_API.lua
 

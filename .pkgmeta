@@ -1,0 +1,10 @@
+package-as: SharpiesGearJudge
+
+manual-changelog:
+  filename: RELEASE_NOTES.md
+  markup-type: markdown
+
+ignore:
+  - RELEASE_NOTES.md
+  - Research
+  - docs

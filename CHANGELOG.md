@@ -1,5 +1,15 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.16.0
+
+### 🐛 Fixes
+- **Spell Power in Gains and Losses (WoW Forever):** the Spell Power on "of Healing" items was missing from the tooltip's Gains and Losses for damage casters. Swapping such a weapon for a staff with the same Spell Power showed it as a gain. The upgrade score was already right.
+- **Off-spec upgrades:** item tooltips now say when an item is no upgrade for any off-spec you ticked. Before, there was no line at all, so it looked like the ticks did nothing.
+- **Tooltip Sections:** the sample tooltip shows an off-spec line only once you tick a profile under Off-Specs, and tells you to do that first. Before, it always showed one. The sample also fits its card now: its right side was cut off, and it covered the Off-Specs boxes when you scrolled down.
+
+### 🔧 Behind the scenes
+- The addon's files are sorted into Core, Engine and UI folders, and notes that aren't part of the addon are no longer in the download. Nothing changes in game. Restart the game (not just /reload) once after updating.
+
 ## 🚀 v3.15.1
 
 ### 🐛 Fixes
