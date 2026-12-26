@@ -2246,6 +2246,11 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "戰士、聖騎士、牧師與薩滿：權重已依 12 月 15 日職業調整更新，法術影響也顯示新數值。"
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "天賦：依 12 月 15 日職業調整更新戰士、聖騎士、牧師與薩滿的天賦順序，並重寫配置說明。"
 L["Shaman tank weights no longer value Parry far above Dodge."] = "薩滿坦克權重不再把招架評得遠高於閃躲。"
+-- 3.16.0 What's New (Talents 1.6.3)
+L["Tooltips: Gains and Losses now show the Spell Power on healing items for damage casters. The upgrade score was already right."] = "滑鼠提示：增益與損失現在會為傷害施法者顯示治療裝備上的法術能量。升級分數原本就正確。"
+L["Off-Specs: item tooltips now say when an item is no upgrade for any off-spec you ticked."] = "副專精：物品提示現在會在物品對你勾選的任何副專精都不是升級時註明。"
+L["Talents: hover a talent your build takes later to see what a point in it is worth, and from which level."] = "天賦：將滑鼠移到你的配置之後才會點的天賦上，可看到其中一點的價值，以及從幾級開始。"
+L["Talents: Flex Points no longer marks a talent as cheap to move when another talent in your build needs it."] = "天賦：當配置中的另一個天賦需要某個天賦時，彈性點數不再把它標示為可便宜移動的點數。"
 -- 3.15.1 What's New (Talents 1.6.2, Roadmap 3.8.0)
 L["Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed."] = "套裝效果的命中被計算了兩次（兩件魔暴龍裝備顯示4%命中而非2%），導致太早達到命中上限。已修正。"
 L["Mage: Spell Impact and leveling weights follow the December 22 spell changes, and Arcane and Fire raid weights are measured again."] = "法師：法術影響與練等權重依照12月22日的法術調整，秘法與火焰的團隊權重也已重新測量。"

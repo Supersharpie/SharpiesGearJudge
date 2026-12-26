@@ -19,6 +19,13 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    { version = "v3.16.0" },
+    -- v3.16.0
+    { text = "Tooltips: Gains and Losses now show the Spell Power on healing items for damage casters. The upgrade score was already right.", forever = true },
+    { text = "Off-Specs: item tooltips now say when an item is no upgrade for any off-spec you ticked." },
+    { version = "Talents 1.6.3" },
+    { text = "Talents: hover a talent your build takes later to see what a point in it is worth, and from which level.", forever = true, plugin = "SharpiesGearJudge_Talents" },
+    { text = "Talents: Flex Points no longer marks a talent as cheap to move when another talent in your build needs it.", forever = true, plugin = "SharpiesGearJudge_Talents" },
     { version = "v3.15.1" },
     -- v3.15.1
     { text = "Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed.", forever = true },

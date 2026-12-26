@@ -36,6 +36,13 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.16.0 (Talents 1.6.3)
+
+- **Spell Power in Gains and Losses (WoW Forever):** the Spell Power on "of Healing" items was missing from the tooltip's Gains and Losses for damage casters. The upgrade score was already right.
+- **Off-spec upgrades:** item tooltips now say when an item is no upgrade for any off-spec you ticked, and the Tooltip Sections sample only shows an off-spec line once you tick one.
+- **Files sorted into folders:** nothing changes in game, but restart the game (not just /reload) once after updating.
+- **Talents (WoW Forever):** hover a talent your build takes later to see what a point in it is worth, and from which level. Flex Points no longer marks a talent as cheap to move when another talent in your build needs it.
+
 ### 3.15.1 (Talents 1.6.2, Roadmap 3.8.0)
 
 - **Hit from set bonuses (WoW Forever):** hit from a set bonus was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early and hit on other gear was valued too low.
@@ -557,7 +564,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.15.1 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.16.0 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

@@ -2251,6 +2251,11 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "전사, 성기사, 사제, 주술사: 12월 15일 직업 변경에 맞춰 가중치를 업데이트했으며, 주문 영향이 새 수치를 보여줍니다."
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "특성: 12월 15일 직업 변경에 맞춘 전사, 성기사, 사제, 주술사의 새 특성 순서와 새로 쓴 빌드 설명."
 L["Shaman tank weights no longer value Parry far above Dodge."] = "주술사 탱커 가중치가 더 이상 무기 막기를 회피보다 훨씬 높게 평가하지 않습니다."
+-- 3.16.0 What's New (Talents 1.6.3)
+L["Tooltips: Gains and Losses now show the Spell Power on healing items for damage casters. The upgrade score was already right."] = "툴팁: 이제 피해 시전자에게도 이득/손실 목록에 치유 아이템의 주문력이 표시됩니다. 업그레이드 점수는 이미 정확했습니다."
+L["Off-Specs: item tooltips now say when an item is no upgrade for any off-spec you ticked."] = "보조 전문화: 이제 아이템 툴팁에 체크한 보조 전문화 어느 것에도 업그레이드가 아닐 때 그렇게 표시됩니다."
+L["Talents: hover a talent your build takes later to see what a point in it is worth, and from which level."] = "특성: 빌드가 나중에 찍는 특성에 마우스를 올리면 그 특성 1포인트의 가치와 몇 레벨부터인지 볼 수 있습니다."
+L["Talents: Flex Points no longer marks a talent as cheap to move when another talent in your build needs it."] = "특성: 빌드의 다른 특성이 필요로 하는 특성은 이제 유연한 포인트에서 옮기기 쉬운 포인트로 표시되지 않습니다."
 -- 3.15.1 What's New (Talents 1.6.2, Roadmap 3.8.0)
 L["Hit from set bonuses was counted twice (two Devilsaur pieces showed 4% hit instead of 2%), so the hit cap was reached too early. Fixed."] = "세트 효과의 적중이 두 번 계산되어(데빌사우루스 두 부위가 적중 2% 대신 4%로 표시) 적중 상한에 너무 일찍 도달했습니다. 수정되었습니다."
 L["Mage: Spell Impact and leveling weights follow the December 22 spell changes, and Arcane and Fire raid weights are measured again."] = "마법사: 주문 영향과 레벨업 가중치가 12월 22일 주문 변경을 따르며, 비전과 화염 공격대 가중치를 다시 측정했습니다."
