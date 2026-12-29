@@ -36,6 +36,14 @@ Every build and its stat weights have been re-measured on **real gear** picked f
 >
 > **WoW Forever players:** Blizzard is still changing classes with hotfixes and patches, so builds, talent orders and weights change often too. Each update brings them in line with the latest changes, and some can be a step behind for a few days after a patch.
 
+### 3.16.1 (Roadmap 3.8.1)
+
+- **Wearing your off-spec set:** an item could look like a main-spec upgrade while you had something better in your bags. The tooltip now adds "You already own better" and names the item, and loot alerts and loot roll arrows skip it. The score and % still compare with what you wear.
+- **Off-spec upgrades:** fixed a few wrong answers for rings, trinkets, items with different suffixes, and weapons that need a partner from your bank.
+- **Set bonuses (WoW Forever):** the Dungeon Set 0.5 versions sold by Mokvar and Deliana, the item level 60-61 Tier 1 pieces and some PvP cloth gloves now count toward their set.
+- **Roadmap (WoW Forever):** the Vendors row now has the 144 Dungeon Set 0.5 pieces from Mokvar and Deliana, and Pix Xizzix's gear in Booty Bay with its token cost.
+- **Roadmap (WoW Forever):** the Wish List at the Auction House now finds auctions for any item with a suffix, such as any cloak "of the Bear".
+
 ### 3.16.0 (Talents 1.6.3)
 
 - **Spell Power in Gains and Losses (WoW Forever):** the Spell Power on "of Healing" items was missing from the tooltip's Gains and Losses for damage casters. The upgrade score was already right.
@@ -564,7 +572,7 @@ Set bonuses, meta requirements, weapon specialization, and raid-buff-adjusted ca
 ## Credits
 
 - **Author:** SuperSharpie
-- **Version:** 3.16.0 (Classic Era, TBC Anniversary & WoW Forever)
+- **Version:** 3.16.1 (Classic Era, TBC Anniversary & WoW Forever)
 - **GitHub:** [Supersharpie/SharpiesGearJudge](https://github.com/Supersharpie/SharpiesGearJudge)
 - **Discord:** [Join the Theorycrafting Hub](https://discord.gg/aYmhmtGxYs)
 - **Feedback:** Found a weight that feels off? Drop by the Discord or open an issue on GitHub!

@@ -1336,6 +1336,7 @@ L["With Dual Specialization (level 40), item tooltips also show if an item is an
 L["Off-Specs"] = "副專精"
 L["Tick the profiles this character also plays, such as a healing or tank set for dungeons. Item tooltips then show when an item is an upgrade for them, compared against the best gear you own for that profile: what you wear, your bags, and your bank as seen on your last visit. Leveling profiles follow your level. Saved for each character; the Roster plugin shows them for your alts too (log in on the alt once after ticking)."] = "勾選這個角色也會玩的設定檔，例如副本用的治療或坦克裝備。之後物品提示會在物品對它們是升級時顯示，並與你擁有的該設定檔最佳裝備比較：身上穿的、背包，以及你上次造訪時的銀行。練等設定檔會隨你的等級變化。每個角色分別儲存；Roster 插件也會為你的分身顯示它們（勾選後登入該分身一次）。"
 L["Off-spec upgrades are judged against the best gear you own for them (worn, bags and bank)."] = "副專精的升級會與你擁有的最佳對應裝備比較（身上、背包及銀行）。"
+L["You already own better: %s"] = "你已擁有更好的裝備：%s"
 L["Off-specs: no upgrade over the best gear you own."] = "副專精：沒有比你擁有的最佳裝備更好。"
 L["Off-spec lines: first tick the profiles you also play under Off-Specs, below."] = "副專精顯示：請先在下方的副專精中勾選你也會玩的配置。"
 L["off-spec"] = "副專精"
@@ -2246,6 +2247,11 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "戰士、聖騎士、牧師與薩滿：權重已依 12 月 15 日職業調整更新，法術影響也顯示新數值。"
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "天賦：依 12 月 15 日職業調整更新戰士、聖騎士、牧師與薩滿的天賦順序，並重寫配置說明。"
 L["Shaman tank weights no longer value Parry far above Dodge."] = "薩滿坦克權重不再把招架評得遠高於閃躲。"
+-- 3.16.1 What's New (Roadmap 3.8.1)
+L["Wearing your off-spec set? Tooltips now say You already own better when better gear for your main spec is in your bags or bank, and loot alerts skip the item."] = "正穿著副專精的套裝嗎？當背包或銀行裡有更適合主專精的裝備時，滑鼠提示現在會顯示「你已擁有更好的裝備」，戰利品提醒也會略過該物品。"
+L["Set bonuses now count for the Dungeon Set 0.5 versions sold by Mokvar and Deliana, the item level 60-61 Tier 1 pieces and some PvP cloth gloves."] = "套裝獎勵現在會計入 Mokvar 與 Deliana 販售的地城套裝 0.5 版本、物品等級 60-61 的 T1 部位，以及部分 PvP 布甲手套。"
+L["Roadmap: the Vendors row now has the Dungeon Set 0.5 pieces from Mokvar and Deliana, and Pix Xizzix's gear in Booty Bay with its token cost."] = "路線圖：「商人」列現在包含 Mokvar 與 Deliana 的地城套裝 0.5 部位，以及藏寶海灣 Pix Xizzix 的裝備與其代幣價格。"
+L["Roadmap: the Wish List at the Auction House now finds auctions for any item with a suffix, such as any cloak of the Bear."] = "路線圖：拍賣場的願望清單現在能找到任何帶有指定後綴物品的拍賣，例如任何「熊之」披風。"
 -- 3.16.0 What's New (Talents 1.6.3)
 L["Tooltips: Gains and Losses now show the Spell Power on healing items for damage casters. The upgrade score was already right."] = "滑鼠提示：增益與損失現在會為傷害施法者顯示治療裝備上的法術能量。升級分數原本就正確。"
 L["Off-Specs: item tooltips now say when an item is no upgrade for any off-spec you ticked."] = "副專精：物品提示現在會在物品對你勾選的任何副專精都不是升級時註明。"

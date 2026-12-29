@@ -352,15 +352,19 @@ function MSC.GetComparisonSlot(itemLink, equipLoc, weights, specName, baselineGe
         local s1, s2 = 11, 12
         if equipLoc == "INVTYPE_TRINKET" then s1, s2 = 13, 14 end
         
-        local l1 = baselineGear and baselineGear[s1] or GetInventoryItemLink("player", s1)
-        local l2 = baselineGear and baselineGear[s2] or GetInventoryItemLink("player", s2)
+        -- an empty slot of a given set stays empty (3.16.1: the worn item was read instead)
+        local l1, l2
+        if baselineGear then l1, l2 = baselineGear[s1], baselineGear[s2]
+        else l1, l2 = GetInventoryItemLink("player", s1), GetInventoryItemLink("player", s2) end
         
-        if itemLink == l1 then return s2 end
-        if itemLink == l2 then return s1 end
+        -- unique first: a second copy of a unique ring can only replace the first
         if SharesUnique(itemLink, l1) then return s1 end
         if SharesUnique(itemLink, l2) then return s2 end
+        if itemLink == l1 then return s2 end
+        if itemLink == l2 then return s1 end
 
-        if MSC.SlotCache[cacheKey] then return MSC.SlotCache[cacheKey] end
+        -- worn gear only: a given set differs from item to item (each leaves itself out)
+        if not baselineGear and MSC.SlotCache[cacheKey] then return MSC.SlotCache[cacheKey] end
 
         if not l1 then return s1 end
         if not l2 then return s2 end
@@ -371,14 +375,15 @@ function MSC.GetComparisonSlot(itemLink, equipLoc, weights, specName, baselineGe
         local score2 = MSC.GetItemScore(stats2, weights, specName, s2)
         
         local winner = (score2 < score1) and s2 or s1
-        MSC.SlotCache[cacheKey] = winner
+        if not baselineGear then MSC.SlotCache[cacheKey] = winner end
         return winner
     end
 
     if equipLoc == "INVTYPE_WEAPON" then
         if MSC.CanDualWield() then
-            local l1 = baselineGear and baselineGear[16] or GetInventoryItemLink("player", 16)
-            local l2 = baselineGear and baselineGear[17] or GetInventoryItemLink("player", 17)
+            local l1, l2
+            if baselineGear then l1, l2 = baselineGear[16], baselineGear[17]
+            else l1, l2 = GetInventoryItemLink("player", 16), GetInventoryItemLink("player", 17) end
             
             if itemLink == l1 then return 17 end
             if itemLink == l2 then return 16 end
@@ -392,7 +397,7 @@ function MSC.GetComparisonSlot(itemLink, equipLoc, weights, specName, baselineGe
                     -- weapon, so a strong one-hander was only ever compared
                     -- with a weak off-hand, never with a weak main hand.
                     local key = cacheKey .. "|" .. itemLink
-                    if MSC.SlotCache[key] then return MSC.SlotCache[key] end
+                    if not baselineGear and MSC.SlotCache[key] then return MSC.SlotCache[key] end
                     local function HandScore(link, slot, otherHand)
                         local s = MSC.GetItemScore(MSC.SafeGetItemStats(link, slot, weights, specName), weights, specName, slot)
                         return s + ((MSC.GetWeaponSpecBonus and MSC:GetWeaponSpecBonus(link, MSC.CurrentClass, specName, weights, slot, otherHand)) or 0)
@@ -400,7 +405,7 @@ function MSC.GetComparisonSlot(itemLink, equipLoc, weights, specName, baselineGe
                     local gainMH = HandScore(itemLink, 16, l2) - HandScore(l1, 16, l2)
                     local gainOH = HandScore(itemLink, 17, l1) - HandScore(l2, 17, l1)
                     local winner = (gainOH > gainMH) and 17 or 16
-                    MSC.SlotCache[key] = winner
+                    if not baselineGear then MSC.SlotCache[key] = winner end
                     return winner
                 end
             end
@@ -1326,6 +1331,14 @@ function MSC.EvaluateAndDrawTooltip(tooltip)
                 end
             else 
                 Verdict(MSC.L["|cff888888= Sidegrade (0.0)|r"], 0.6, 0.6, 0.6)
+            end
+            -- The verdict is against what you wear; say so when something you own beats this item (MSC.BetterOwned)
+            if showVerdict and delta > MSC.VERDICT_EPS then
+                local ok, better = pcall(MSC.BetterOwned, link, slotId, newScore, weights, specName)
+                if ok and better then
+                    local text = string_format(MSC.L["You already own better: %s"], better)
+                    if rich then MSC.Rich.Text(tooltip, text) else tooltip:AddLine(text, 1, 0.82, 0, true) end
+                end
             end
 
             -- A one-hander for a dual-wielder can go in either hand: the

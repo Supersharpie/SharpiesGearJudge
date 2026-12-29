@@ -121,7 +121,16 @@ end
 function MSC:BuildEvalCacheKey(newItemLink, targetSlotID, specName, baselineGear)
     local cacheType = baselineGear and "S" or "L"
     local rev = MSC.ScoringRevision or 0
-    local fp = baselineGear and MSC:BuildGearFingerprint(baselineGear) or "live"
+    local fp = "live"
+    if baselineGear then
+        -- Full item strings (two suffixes of one item differ), and the owned gear a weapon's partner is picked from
+        local parts = { MSC.OwnedRevision or 0 }
+        for slotID = 1, 19 do
+            local l = baselineGear[slotID]
+            parts[#parts + 1] = l and (l:match("item:[%-?%d:]+") or l) or ""
+        end
+        fp = table.concat(parts, "#")
+    end
     -- Full item string so random-suffix / enchanted / gemmed copies don't share an entry.
     local itemId = newItemLink:match("item:[%-?%d:]+") or GetItemInfoInstant(newItemLink) or 0
     return itemId .. "|" .. (targetSlotID or 0) .. "|" .. (specName or "Default") .. "|" .. cacheType .. "|" .. rev .. "|" .. fp .. MSC.SpecGroupTag()
@@ -709,7 +718,9 @@ function MSC:EvaluateUpgrade(newItemLink, targetSlotID, weights, specName, basel
 					Scratch_Gear[17] = nil
 					contextMsg = MSC.L["|cffff0000(Not 2Hander)|r"]
 				else
-					local bestBagOH = MSC:GetBestOffHandInBags(weights, specName)
+					local bestBagOH
+					if baselineGear then bestBagOH = MSC.BestOwnedPartner(17, weights, specName, newItemLink)
+					else bestBagOH = MSC:GetBestOffHandInBags(weights, specName) end
 					if bestBagOH then
 						Scratch_Gear[17] = bestBagOH
 						pairedFromBags = true
@@ -730,7 +741,9 @@ function MSC:EvaluateUpgrade(newItemLink, targetSlotID, weights, specName, basel
 			local isCurrent2H = (currLoc == "INVTYPE_2HWEAPON" or currLoc == "INVTYPE_STAFF" or currLoc == "INVTYPE_POLEARM")
 			
 			if isCurrent2H then
-				local bestBagMH = MSC:GetBestMainHandInBags(weights, specName)
+				local bestBagMH
+				if baselineGear then bestBagMH = MSC.BestOwnedPartner(16, weights, specName, newItemLink)
+				else bestBagMH = MSC:GetBestMainHandInBags(weights, specName) end
 				if bestBagMH then
 					Scratch_Gear[16] = bestBagMH
 					pairedFromBags = true
@@ -1053,6 +1066,18 @@ function MSC.OwnedScanComplete(weights, specName)
     return (hit and hit.key == key and hit.weights == weights) and true or false
 end
 
+-- 3.16.1: the best owned weapon or off-hand (worn, bags, bank) for the other hand when an item is judged against the best
+-- gear you own and that set holds a two-hander. It read the bags only, and could pair a weapon with itself.
+function MSC.BestOwnedPartner(slotId, weights, specName, exclude)
+    local best, bestScore, skipped
+    for _, e in ipairs(ScoredOwned(weights, specName)) do
+        local score = (slotId == 17) and e.oh or (slotId == 16 and e.mh) or nil
+        if not skipped and e.link == exclude then skipped = true
+        elseif score and (not bestScore or score > bestScore) and MSC.IsWeaponTrained(e.link) then best, bestScore = e.link, score end
+    end
+    return best
+end
+
 -- Shield tanks keep a shield (same rule as EvaluateUpgrade).
 local function NoTwoHanders(specName)
     if SGJ_Settings and SGJ_Settings.ShieldTankNo2H == false then return false end
@@ -1107,4 +1132,41 @@ function MSC.GetBestOwnedGear(weights, specName, exclude)
         gear[16], gear[17] = pairMH and pairMH.link, pairOH and pairOH.link
     end
     return gear
+end
+
+-- 3.16.1: the main profile is compared with worn gear, so with an off-spec set on, an item could show as an upgrade while
+-- something better sat in the bags (2026-12-28, a player report). For an item that is an upgrade over worn (newScore, its
+-- score there): the link of a better item you own (bags, last seen bank), or nil.
+-- notOwned: the item isn't yours yet (a loot roll), so a copy you already own isn't left out.
+-- equalToo: an owned item with the same score counts too (alerts: no point in a second one).
+local PAIR_SLOTS = { [11] = { 11, 12 }, [12] = { 11, 12 }, [13] = { 13, 14 }, [14] = { 13, 14 }, [16] = { 16, 17 }, [17] = { 16, 17 } }
+function MSC.BetterOwned(link, slotId, newScore, weights, specName, notOwned, equalToo)
+    if not (link and slotId and newScore and weights and specName) or MSC.HandSlotIgnored(slotId) then return nil end
+    local _, _, _, _, _, _, _, _, loc = GetItemInfo(link)
+    local gear = loc and MSC.GetBestOwnedGear(weights, specName, not notOwned and link or nil)
+    if not gear then return nil end
+    -- Still an upgrade for the best set you own (a second ring, say): then it is a real upgrade
+    local gearSlot = MSC.GetComparisonSlot(link, loc, weights, specName, gear)
+    if not gearSlot then return nil end
+    local n, o = MSC:EvaluateUpgrade(link, gearSlot, weights, specName, gear)
+    if n > o + MSC.VERDICT_EPS then return nil end
+
+    local worn = {}
+    for _, s in ipairs(OWNED_SLOTS) do
+        local l = GetInventoryItemLink("player", s)
+        if l then worn[l] = true end
+    end
+    local best, bestScore
+    for _, s in ipairs(PAIR_SLOTS[slotId] or { slotId }) do
+        local own = gear[s]
+        if own and not worn[own] and MSC.IsWeaponTrained(own) then
+            -- judged as its own tooltip judges it, so the item named always shows a higher score than this one's
+            local ownSlot = MSC.GetComparisonSlot(own, select(9, GetItemInfo(own)), weights, specName)
+            local score = ownSlot and MSC:EvaluateUpgrade(own, ownSlot, weights, specName)
+            if score and score > newScore + (equalToo and -MSC.VERDICT_EPS or MSC.VERDICT_EPS) and (not bestScore or score > bestScore) then
+                best, bestScore = own, score
+            end
+        end
+    end
+    return best
 end

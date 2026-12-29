@@ -1482,7 +1482,9 @@ function MSC.UpdateLootRollOverlays()
                                 local newScore, oldScore = MSC:EvaluateUpgrade(link, slotID, weights, specName)
                                 if newScore and oldScore then
                                     if (newScore > (oldScore + MSC.VERDICT_EPS)) then
-                                        overlayType = "UP"
+                                        -- 3.16.1: no arrow when you already own something better for this profile
+                                        local okB, better = pcall(MSC.BetterOwned, link, slotID, newScore, weights, specName, true, true)
+                                        if not (okB and better) then overlayType = "UP" end
                                     elseif (oldScore > (newScore + MSC.VERDICT_EPS)) then
                                         overlayType = "DOWN"
                                     end
@@ -2024,11 +2026,21 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
     local CheckAddOnLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
 
 -- [[ HELPER: THE DRAWING ENGINE ]]
-    local function EvaluateAndDraw(button, link)
+    -- isRoll: a loot roll, where the green arrow is left out when you already own something better (as on the game's own
+    -- roll window); the blue off-spec arrow can still show
+    local function EvaluateAndDraw(button, link, isRoll)
         local verdict
         if link and not (SGJ_Settings and SGJ_Settings.ShowBagArrows == false) then
             local weights, specName = MSC.GetCurrentWeights()
             verdict = MSC.GetBagArrowVerdict(link, weights, specName)
+            if isRoll and verdict == "UP" then
+                local ok, better = pcall(function()
+                    local slot = MSC.GetComparisonSlot(link, select(9, GetItemInfo(link)), weights, specName)
+                    local newScore = slot and MSC:EvaluateUpgrade(link, slot, weights, specName)
+                    return newScore and MSC.BetterOwned(link, slot, newScore, weights, specName, true, true)
+                end)
+                if ok and better then verdict = OffSpecUpgrade(link, specName) and "OFF" or nil end
+            end
         end
         MSC.SetBagArrow(button, verdict)
     end
@@ -2161,7 +2173,7 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
                                         MSC.SetBagArrow(bar.button, nil)
                                         return
                                     end
-                                    EvaluateAndDraw(bar.button, bar.button.link)
+                                    EvaluateAndDraw(bar.button, bar.button.link, true)
                                 end
                             end
                         end
@@ -2184,7 +2196,7 @@ BagHookFrame:SetScript("OnEvent", function(self, event)
                             -- Match the frame to the roll ID that triggered the event
                             if frame:IsShown() and frame.rollid == id and frame.link and frame.icon_frame then
                                 -- frame.icon_frame is the square icon container
-                                EvaluateAndDraw(frame.icon_frame, frame.link)
+                                EvaluateAndDraw(frame.icon_frame, frame.link, true)
                             end
                         end
                     end

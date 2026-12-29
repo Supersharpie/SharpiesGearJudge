@@ -57,6 +57,9 @@ local function Judge(link)
     if not slot then return nil end
     local newScore, oldScore = MSC:EvaluateUpgrade(link, slot, weights, specName)
     if not newScore or not oldScore or newScore <= oldScore + MSC.VERDICT_EPS then return nil end
+    -- 3.16.1: no alert when you already own something better for this profile (your off-spec set is on, say)
+    local ok, better = pcall(MSC.BetterOwned, link, slot, newScore, weights, specName, false, true)
+    if ok and better then return nil end
     return { link = link, slot = slot, gain = newScore - oldScore,
              pct = oldScore > 0 and (newScore - oldScore) / oldScore * 100 or nil }
 end

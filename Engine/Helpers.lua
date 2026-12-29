@@ -331,6 +331,10 @@ local function WipeScoresFromScans()
     if MSC.EvaluationCache then wipe(MSC.EvaluationCache) end
     if MSC.EquippedSlotScoreCache then wipe(MSC.EquippedSlotScoreCache) end
     MSC.EquippedScoreCache = nil
+    -- the best gear you own is picked from these scores too
+    if MSC.BaselineScoreCache then wipe(MSC.BaselineScoreCache) end
+    if MSC.SlotCache then wipe(MSC.SlotCache) end
+    MSC.OwnedRevision = (MSC.OwnedRevision or 0) + 1
 end
 function MSC.DropRecentScans()
     local cutoff = GetTime() - RECENT_SCAN_WINDOW

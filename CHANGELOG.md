@@ -1,5 +1,12 @@
 # Sharpie's Gear Judge - Version History
 
+## 🚀 v3.16.1
+
+### 🐛 Fixes
+- **Wearing your off-spec set:** an item could look like a main-spec upgrade while you had something better in your bags, because upgrades are compared with what you wear. The tooltip now adds "You already own better" and names the item, and loot alerts and loot roll arrows skip it. The score and % still compare with what you wear.
+- **Off-spec upgrades:** fixed a few wrong answers: rings and trinkets could be compared with the wrong one of the two you own, two versions of an item with different suffixes could share one result, and a weapon or off-hand that needs a partner now looks in your bank too.
+- **Set bonuses (WoW Forever):** some versions of set pieces weren't counted toward their set: the Dungeon Set 0.5 variants sold by Mokvar and Deliana, the item level 60-61 Tier 1 pieces, and some PvP cloth gloves. Their set bonuses now count in scores and tooltips.
+
 ## 🚀 v3.16.0
 
 ### 🐛 Fixes

@@ -1346,6 +1346,7 @@ L["With Dual Specialization (level 40), item tooltips also show if an item is an
 L["Off-Specs"] = "보조 전문화"
 L["Tick the profiles this character also plays, such as a healing or tank set for dungeons. Item tooltips then show when an item is an upgrade for them, compared against the best gear you own for that profile: what you wear, your bags, and your bank as seen on your last visit. Leveling profiles follow your level. Saved for each character; the Roster plugin shows them for your alts too (log in on the alt once after ticking)."] = "이 캐릭터가 함께 플레이하는 프로필을 선택하세요. 예를 들어 던전용 치유 세트나 방어 세트입니다. 그러면 아이템 툴팁에 해당 아이템이 그 프로필에 업그레이드가 될 때 표시되며, 그 프로필용으로 가진 가장 좋은 장비와 비교합니다: 착용 중인 장비, 가방, 그리고 마지막으로 방문했을 때의 은행. 레벨업 프로필은 레벨에 따라 바뀝니다. 캐릭터마다 저장되며, Roster 플러그인은 부캐릭터에서도 이를 보여 줍니다(선택한 뒤 부캐릭터로 한 번 접속하세요)."
 L["Off-spec upgrades are judged against the best gear you own for them (worn, bags and bank)."] = "보조 전문화 업그레이드는 그 전문화용으로 가진 가장 좋은 장비(착용, 가방, 은행)와 비교합니다."
+L["You already own better: %s"] = "이미 더 좋은 아이템을 보유 중: %s"
 L["Off-specs: no upgrade over the best gear you own."] = "보조 전문화: 보유한 최고 장비보다 나은 업그레이드가 아닙니다."
 L["Off-spec lines: first tick the profiles you also play under Off-Specs, below."] = "보조 전문화 표시: 먼저 아래 보조 전문화에서 함께 플레이하는 프로필을 선택하세요."
 L["off-spec"] = "보조 전문화"
@@ -2251,6 +2252,11 @@ L["Roadmap: works with the newest QuestieDB, which no longer says Roadmap needs 
 L["Warrior, Paladin, Priest and Shaman: weights updated for the December 15 class changes, and Spell Impact shows the new numbers."] = "전사, 성기사, 사제, 주술사: 12월 15일 직업 변경에 맞춰 가중치를 업데이트했으며, 주문 영향이 새 수치를 보여줍니다."
 L["Talents: new Warrior, Paladin, Priest and Shaman talent orders for the December 15 class changes, with rewritten build descriptions."] = "특성: 12월 15일 직업 변경에 맞춘 전사, 성기사, 사제, 주술사의 새 특성 순서와 새로 쓴 빌드 설명."
 L["Shaman tank weights no longer value Parry far above Dodge."] = "주술사 탱커 가중치가 더 이상 무기 막기를 회피보다 훨씬 높게 평가하지 않습니다."
+-- 3.16.1 What's New (Roadmap 3.8.1)
+L["Wearing your off-spec set? Tooltips now say You already own better when better gear for your main spec is in your bags or bank, and loot alerts skip the item."] = "보조 전문화 세트를 착용 중인가요? 주 전문화에 더 좋은 장비가 가방이나 은행에 있으면 이제 툴팁에 '이미 더 좋은 아이템을 보유 중'이라고 표시되고, 전리품 알림은 그 아이템을 건너뜁니다."
+L["Set bonuses now count for the Dungeon Set 0.5 versions sold by Mokvar and Deliana, the item level 60-61 Tier 1 pieces and some PvP cloth gloves."] = "이제 Mokvar와 Deliana가 판매하는 던전 세트 0.5 버전, 아이템 레벨 60-61 티어 1 부위, 일부 PvP 천 장갑에도 세트 효과가 계산됩니다."
+L["Roadmap: the Vendors row now has the Dungeon Set 0.5 pieces from Mokvar and Deliana, and Pix Xizzix's gear in Booty Bay with its token cost."] = "로드맵: 이제 상인 줄에 Mokvar와 Deliana의 던전 세트 0.5 부위와 무법항에 있는 Pix Xizzix의 장비가 토큰 비용과 함께 표시됩니다."
+L["Roadmap: the Wish List at the Auction House now finds auctions for any item with a suffix, such as any cloak of the Bear."] = "로드맵: 경매장의 위시리스트가 이제 접미사가 붙은 모든 아이템(예: 곰의 망토 아무거나)의 경매를 찾습니다."
 -- 3.16.0 What's New (Talents 1.6.3)
 L["Tooltips: Gains and Losses now show the Spell Power on healing items for damage casters. The upgrade score was already right."] = "툴팁: 이제 피해 시전자에게도 이득/손실 목록에 치유 아이템의 주문력이 표시됩니다. 업그레이드 점수는 이미 정확했습니다."
 L["Off-Specs: item tooltips now say when an item is no upgrade for any off-spec you ticked."] = "보조 전문화: 이제 아이템 툴팁에 체크한 보조 전문화 어느 것에도 업그레이드가 아닐 때 그렇게 표시됩니다."

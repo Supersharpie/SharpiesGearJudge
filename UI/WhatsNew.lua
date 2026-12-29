@@ -19,6 +19,13 @@ local L = MSC.L
 local DISCORD_URL = "https://discord.gg/aYmhmtGxYs"
 
 local WHATS_NEW = {
+    { version = "v3.16.1" },
+    -- v3.16.1
+    { text = "Wearing your off-spec set? Tooltips now say You already own better when better gear for your main spec is in your bags or bank, and loot alerts skip the item." },
+    { text = "Set bonuses now count for the Dungeon Set 0.5 versions sold by Mokvar and Deliana, the item level 60-61 Tier 1 pieces and some PvP cloth gloves.", forever = true },
+    { version = "Roadmap 3.8.1" },
+    { text = "Roadmap: the Vendors row now has the Dungeon Set 0.5 pieces from Mokvar and Deliana, and Pix Xizzix's gear in Booty Bay with its token cost.", forever = true, plugin = "SharpiesGearJudge_Roadmap" },
+    { text = "Roadmap: the Wish List at the Auction House now finds auctions for any item with a suffix, such as any cloak of the Bear.", forever = true, plugin = "SharpiesGearJudge_Roadmap" },
     { version = "v3.16.0" },
     -- v3.16.0
     { text = "Tooltips: Gains and Losses now show the Spell Power on healing items for damage casters. The upgrade score was already right.", forever = true },
